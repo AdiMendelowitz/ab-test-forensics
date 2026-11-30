@@ -1,0 +1,24 @@
+{
+  "package": "Open Power System Data, Data Package Time series",
+  "package_version": "2020-10-06",
+  "doi": "10.25832/time_series/2020-10-06",
+  "source": "data/raw/opsd/time_series_60min_singleindex.csv",
+  "source_file_name": "time_series_60min_singleindex.csv",
+  "source_sha256": "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8",
+  "timestamp_column": "utc_timestamp",
+  "load_column": "DE_load_actual_entsoe_transparency",
+  "column_names": [
+    "utc_timestamp",
+    "DE_load_actual_entsoe_transparency"
+  ],
+  "source_column_count": 300,
+  "year": 2018,
+  "row_count": 8760,
+  "first_timestamp": "2018-01-01T00:00:00Z",
+  "last_timestamp": "2018-12-31T23:00:00Z",
+  "missing_count": 0,
+  "slice_file": "data/raw/opsd/opsd_de_load_2018.csv",
+  "slice_sha256": "3e69aaee5868ceeeca311b4e51f12e7159fb819e86ec2b386810f17d7c09d25f",
+  "attribution": "Open Power System Data. 2020. Data Package Time series. Version 2020-10-06. https://doi.org/10.25832/time_series/2020-10-06. Primary data from various sources.",
+  "expected_rows_override": null
+}
