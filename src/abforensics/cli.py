@@ -478,7 +478,7 @@ def _cmd_simulate_case03(root, seed, *, synthetic=False):
         return 2
     try:
         manifest = write_synthetic(root, SURROGATE_SEED if seed is None else seed)
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         print(exc, file=sys.stderr)
         return 1
     print(

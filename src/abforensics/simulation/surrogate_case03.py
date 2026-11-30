@@ -46,7 +46,7 @@ def hour_of_week(utc: pd.DatetimeIndex) -> np.ndarray:
     if utc.tz is None or str(utc.tz) != "UTC":
         raise ValueError("hour_of_week needs a tz-aware UTC index")
     local = utc.tz_convert("Europe/Berlin")
-    return np.asarray(local.dayofweek * 24 + local.hour, dtype=int)
+    return np.asarray(local.day_of_week * 24 + local.hour, dtype=int)
 
 
 def simulate_residual(params: dict, hours: int, burn_in: int, rng: np.random.Generator):
@@ -90,8 +90,8 @@ def simulate_load(
 def fit_residual_acf(slice_csv: Path, params: dict, expected_sha256: str) -> dict | None:
     """Autocorrelation of the fit's residuals at lags 24 and 168, or None without the slice.
 
-    Least-squares residuals are orthogonal to lags 1 to 74 by construction, so the lag-24 value
-    is near zero whatever the fit's adequacy and only the lag-168 value is informative."""
+    Least-squares residuals are orthogonal to lags 1 to 74, so the lag-24 value is small but
+    not exactly zero (it also involves lags 75 to 98); the lag-168 value is the informative one."""
     slice_csv = Path(slice_csv)
     if not slice_csv.is_file():
         return None
@@ -121,7 +121,7 @@ def write_synthetic(root: Path, seed: int) -> dict:
     frame = simulate_load(params, seed=seed)
     out = root / "data/generated/case03_synthetic"
     out.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(out / "load_2019.csv", index=False, lineterminator="\n")
+    frame.to_csv(out / "load_2019.csv", index=False, lineterminator="\n", float_format="%.10g")
     manifest = {
         "source": "simulated",
         "generator": "surrogate_case03",
