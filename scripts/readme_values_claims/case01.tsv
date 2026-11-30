@@ -1,0 +1,597 @@
+case	token	readme_line	source_kind	artefact	locator	status	source_shown
+case01	50	7	csv-cell	results/case01/rollout/oc_rollout_s1_distribution.csv	row 300 column percentile	matched	50
+case01	50	7	csv-cell	results/case01/rollout/oc_rollout_s1_distribution.csv	row 300 column percentile	matched	50
+case01	21	7	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	280,000	7	csv-cell	results/case01/rollout/oc_rollout_canary.csv	row 4 column products	matched	280000
+case01	14	7	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	22.4%	7	csv-cell	results/case01/oc_scenarios.csv	row 10 column rejection_rate_ci_low	matched	0.223894228
+case01	14	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	+6.4%	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	7	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 19 output 1 line 0	matched	share of products whose 7-day window had not closed at dashboard time: {'control': 0.499,
+case01	95%	7	csv-cell	results/case01/oc_scenarios.csv	row 10 column coverage_ci_low	matched	0.9461287122
+case01	+1.6%	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	+11.5%	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	0.009	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	35%	7	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 0.8, mates 0.0, pair 0.0, words 1.5)
+case01	0.38	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 5 output 0 line 0	matched	SRM check at assignment level: compatible with planned allocation. control=140,164 (expect
+case01	85.6	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 7 output 0 line 0	matched	SRM check at scan level: MISMATCH with planned allocation. control=119,182 (expected 116,9
+case01	+1.9%	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
+case01	−2.2%	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
+case01	+6.1%	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
+case01	0.36	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
+case01	5,000	7	csv-cell	results/case01/oc_loss_sweep.csv	row 26 column B	matched	5000
+case01	14	7	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	89.5%	7	csv-cell	results/case01/oc_loss_sweep.csv	row 26 column coverage	matched	0.8952
+case01	0.4	7	csv-cell	results/case01/oc_loss_sweep.csv	row 26 column coverage_mc_se	matched	0.004331673118
+case01	85.8%	7	csv-cell	results/case01/oc_loss_sweep.csv	row 26 column coverage_vs_itt	matched	0.8584
+case01	0.5	7	csv-cell	results/case01/oc_loss_sweep.csv	row 26 column coverage_vs_itt_mc_se	matched	0.004930505856
+case01	94.7%	7	csv-cell	results/case01/oc_deficit_sweep.csv	row 15 column coverage	matched	0.947
+case01	0.3	7	csv-cell	results/case01/oc_scenarios.csv	row 18 column coverage_vs_itt_mc_se	matched	0.003168311853
+case01	10.7%	7	csv-cell	results/case01/oc_contrasts.csv	row 5 column a_value	matched	0.1066
+case01	0.4	7	csv-cell	results/case01/oc_contrasts.csv	row 5 column paired_mc_se	matched	0.004289339307
+case01	5%	7	csv-cell	results/case01/oc_contrasts.csv	row 5 column b_value	matched	0.0498
+case01	10.2%	7	csv-cell	results/case01/oc_scenarios.csv	row 13 column rule_ship_rate_ci_low	matched	0.1022288005
+case01	0.4	7	csv-cell	results/case01/oc_scenarios.csv	row 13 column rule_ship_rate_mc_se	matched	0.004438994481
+case01	2.6%	7	csv-cell	results/case01/oc_scenarios.csv	row 13 column mean_estimate	matched	0.02576359947
+case01	0.2	7	csv-cell	results/case01/oc_scenarios.csv	row 9 column positive_rejection_rate_mc_se	matched	0.002267290894
+case01	20260928	7	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 code line 11	matched	def p95_ratio_interval(frame, n_boot=2000, seed=20260928):
+case01	7	16	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	7	20	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	15%	21	unmatched			unmatched	weak evidence: evidence 1.5 bits (value 0.5, mates 0.0, pair 0.0, words 1.0)
+case01	+2.55%	21	csv-cell	results/case01/oc_scenarios.csv	row 18 column true_effect_itt	matched	0.02549994189
+case01	+3.0%	21	csv-cell	results/case01/oc_scenarios.csv	row 18 column tau_reached_scanner	matched	0.03
+case01	76%	21	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case01	7	22	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	21	25	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	1	25	unmatched			unmatched	weak evidence: evidence 1.6 bits (value 1.1, mates 0.0, pair 0.0, words 0.5)
+case01	14	25	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	21	25	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	95%	31	csv-cell	results/case01/oc_loss_sweep.csv	row 5 column coverage	matched	0.947
+case01	0	31	csv-cell	results/case01/oc_loss_sweep.csv	row 5 column n_undefined	matched	0
+case01	+1.0%	32	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	95%	32	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	97.5%	32	csv-cell	results/case01/power_itt_case01.csv	row 20 column power_vs_zero	matched	0.9752
+case01	2.24	32	unmatched			unmatched	no artefact value rounds to this token
+case01	+1.0%	34	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	+0.3	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 26 output 0 line 2	matched	margin +0.3 points absolute: pass
+case01	+5%	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 4	matched	finished products whose return window closed by analysis_time population, finished product
+case01	+10%	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 5	matched	margin +10% relative (breach-only): inconclusive; no breach on the matured cohort so far
+case01	95%	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	95%	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	95%	36	unmatched			unmatched	weak evidence: evidence 1.5 bits (value 1.0, mates 0.0, pair 0.0, words 0.5)
+case01	+10%	36	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 0.4, mates 0.8, pair 0.0, words 1.0)
+case01	18%	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	14	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	4,500	36	unmatched			unmatched	no artefact value rounds to this token
+case01	5%	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	80%	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 2 line 0	matched	p95 ratio, all segments: +0.3% [-0.2%, +0.8%] against margin +5%: pass (measured share of
+case01	33,000	36	unmatched			unmatched	no artefact value rounds to this token
+case01	+10%	36	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 0.4, mates 0.4, pair 0.0, words 1.5)
+case01	+1.0%	36	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	+18.8%	36	csv-cell	results/case01/oc_loss_sweep.csv	row 7 column rule_ship_rate	matched	0.1876
+case01	1.96	38	unmatched			unmatched	no artefact value rounds to this token
+case01	2.24	38	unmatched			unmatched	no artefact value rounds to this token
+case01	+1.0%	38	csv-cell	results/case01/oc_loss_sweep.csv	row 16 column coverage_vs_itt_ci_high	matched	0.9517249141
+case01	3.0%	38	csv-cell	results/case01/oc_loss_sweep.csv	row 16 column true_effect	matched	0.03
+case01	2.5%	38	csv-cell	results/case01/oc_loss_sweep.csv	row 16 column true_effect_itt	matched	0.02549994189
+case01	3.85%	38	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	1.96	38	unmatched			unmatched	no artefact value rounds to this token
+case01	6.0%	38	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case01	7.7%	38	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case01	1.96	38	unmatched			unmatched	no artefact value rounds to this token
+case01	8.3%	38	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case01	2.45	38	unmatched			unmatched	no artefact value rounds to this token
+case01	14	38	csv-cell	results/case01/rollout/oc_rollout_canary.csv	row 3 column last_day	matched	14
+case01	2.00	38	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 1.0, pair 0.0, words 0.0)
+case01	21	38	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	2.5%	38	csv-cell	results/case01/oc_loss_sweep.csv	row 16 column true_effect_itt	matched	0.02549994189
+case01	140,000	40	csv-cell	results/case01/power_table.csv	row 6 column n_per_arm	matched	140000
+case01	6%	40	csv-cell	results/case01/rollout/oc_rollout_s1_distribution.csv	row 362 column relative_estimate	matched	0.06119034431
+case01	81%	40	csv-cell	results/case01/power_itt_case01.csv	row 44 column power_vs_ship_margin	matched	0.8056
+case01	+1.0%	40	csv-cell	results/case01/power_itt_case01.csv	row 42 column power_vs_zero	matched	0.9960
+case01	6%	40	csv-cell	results/case01/rollout/oc_rollout_s1_distribution.csv	row 132 column relative_estimate	matched	0.05838406628
+case01	65.5%	40	csv-cell	results/case01/power_table.csv	row 6 column power_vs_ship_margin	matched	0.6551
+case01	80%	40	csv-cell	results/case01/power_table.csv	row 9 column power_vs_ship_margin	matched	0.7991
+case01	197,000	40	csv-cell	results/case01/power_table.csv	row 9 column n_per_arm	matched	197000
+case01	140,000	40	csv-cell	results/case01/power_table.csv	row 6 column n_per_arm	matched	140000
+case01	65.5%	40	csv-cell	results/case01/power_table.csv	row 6 column power_vs_ship_margin	matched	0.6551
+case01	+3.0%	40	csv-cell	results/case01/oc_scenarios.csv	row 10 column tau_reached_scanner	matched	0.03
+case01	+2.55%	40	csv-cell	results/case01/oc_loss_sweep.csv	row 8 column true_effect_itt	matched	0.02549994189
+case01	11.1%	40	csv-cell	results/case01/oc_contrasts.csv	row 3 column b_value	matched	0.1108
+case01	0.4	40	csv-cell	results/case01/oc_contrasts.csv	row 3 column paired_mc_se	matched	0.003788139121
+case01	11.1%	40	csv-cell	results/case01/oc_contrasts.csv	row 3 column b_value	matched	0.1108
+case01	14%	40	csv-cell	results/case01/oc_contrasts.csv	row 3 column a_value	matched	0.1402
+case01	+2.55%	40	csv-cell	results/case01/power_itt_case01.csv	row 42 column lift	matched	0.02549994189
+case01	+1.0%	40	csv-cell	results/case01/power_itt_case01.csv	row 42 column power_vs_zero	matched	0.9960
+case01	80%	40	csv-cell	results/case01/power_itt_case01.csv	row 42 column power_vs_ship_margin	matched	0.7959
+case01	2	40	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 1.1, mates 0.0, pair 0.0, words 0.0)
+case01	+3.0%	44	csv-cell	results/case01/oc_loss_sweep.csv	row 8 column true_effect	matched	0.03
+case01	+2.55%	44	csv-cell	results/case01/oc_loss_sweep.csv	row 8 column true_effect_itt	matched	0.02549994189
+case01	14	44	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	20260928	44	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 code line 11	matched	def p95_ratio_interval(frame, n_boot=2000, seed=20260928):
+case01	22.4%	44	csv-cell	results/case01/oc_story.csv	row 2 column story_rate	matched	0.2238
+case01	0.6	44	csv-cell	results/case01/oc_story.csv	row 2 column story_rate_mc_se	matched	0.005894294869
+case01	3908578	44	unmatched			unmatched	no artefact value rounds to this token
+case01	1	44	unmatched			unmatched	weak evidence: evidence 1.6 bits (value 1.1, mates 0.0, pair 0.0, words 0.5)
+case01	14	44	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	20260928	44	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 code line 11	matched	def p95_ratio_interval(frame, n_boot=2000, seed=20260928):
+case01	20260928	48	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 code line 11	matched	def p95_ratio_interval(frame, n_boot=2000, seed=20260928):
+case01	30	52	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	31	52	unmatched			unmatched	weak evidence: evidence 1.4 bits (value 0.7, mates 0.7, pair 0.0, words 0.0)
+case01	35%	52	unmatched			unmatched	bracketed value is not in the standard-error column of its partner
+case01	15%	52	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case01	10.07%	56	unmatched			unmatched	no artefact value rounds to this token
+case01	10.00%	56	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	10.07%	56	unmatched			unmatched	no artefact value rounds to this token
+case01	6.69%	56	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case01	0.28	56	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 17 output 0 line 1	matched	realised pre-period test on the logged-scan population: p = 0.279 (threshold 0.001)
+case01	0.001	56	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 17 output 0 line 1	matched	realised pre-period test on the logged-scan population: p = 0.279 (threshold 0.001)
+case01	3.6%	56	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 17 output 0 line 0	matched	excess lost products: 4,225 = 3.6% of scanned treatment products (3.0% of the treatment ar
+case01	3.0%	56	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 17 output 0 line 0	matched	excess lost products: 4,225 = 3.6% of scanned treatment products (3.0% of the treatment ar
+case01	0.36	56	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 17 output 0 line 2	matched	affected-cell mean pre-period finishes 0.36 vs logged-scan treatment arm 0.59
+case01	0.59	56	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 17 output 0 line 2	matched	affected-cell mean pre-period finishes 0.36 vs logged-scan treatment arm 0.59
+case01	0.008	56	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 17 output 0 line 3	matched	expected shift in the arm mean 0.0082; SE of the difference 0.0070; ratio 1.2
+case01	0.007	56	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 17 output 0 line 3	matched	expected shift in the arm mean 0.0082; SE of the difference 0.0070; ratio 1.2
+case01	+1.0%	60	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 1	matched	logged, complete data : logged scans population, product level: treatment 3.3416% vs contr
+case01	+5.5%	60	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 1	matched	logged, complete data : logged scans population, product level: treatment 3.3416% vs contr
+case01	+6.4%	60	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	14	60	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	3.6	60	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	2.18	60	csv-cell	results/case01/oc_story.csv	row 2 column mean_gap_scanned_minus_itt_all	matched	0.02180903096
+case01	1.76	60	csv-cell	results/case01/oc_loss_sweep.csv	row 27 column bias	matched	0.01757263043
+case01	0.45	60	csv-cell	results/case01/oc_loss_sweep.csv	row 27 column coverage_mc_se	matched	0.004545569271
+case01	3.0%	60	csv-cell	results/case01/oc_scenarios.csv	row 10 column mean_estimate	matched	0.03024467228
+case01	2.55%	60	csv-cell	results/case01/oc_loss_sweep.csv	row 19 column true_effect_itt	matched	0.02549994189
+case01	+0.03	60	json-key	results/case01/oc_meta.json	key scenario_lift_reached_scanner	matched	0.03
+case01	0.03	60	csv-cell	results/case01/oc_loss_sweep.csv	row 38 column bias_vs_itt	matched	0.0298246069
+case01	2.75	60	csv-cell	results/case01/oc_story.csv	row 2 column mean_gap_scanned_minus_itt_story	matched	0.02746343341
+case01	3.8%	60	csv-cell	results/case01/oc_story.csv	row 2 column mean_itt_story	matched	0.03816369853
+case01	2.55%	60	csv-cell	results/case01/rollout/run_estimates.csv	row 2 column truth_rel	matched	0.0255
+case01	14	64	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	5,000	64	json-key	results/case01/oc_meta.json	key replicates_scenarios_and_loss_sweep	matched	5000
+case01	1,000	64	json-key	results/case01/oc_meta.json	key replicates_deficit_sweep	matched	1000
+case01	95%	64	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	0%	64	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	100%	64	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	0.001	66	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 5 output 0 line 0	matched	SRM check at assignment level: compatible with planned allocation. control=140,164 (expect
+case01	+0.00%	68	results-column	results/case01/oc_scenarios.csv	row 2 column tau_reached_scanner	matched	0
+case01	+0.03	68	results-column	results/case01/oc_loss_sweep.csv	row 2 column true_effect_itt	matched	0.02549994189
+case01	0.03	68	results-column	results/case01/oc_loss_sweep.csv	row 2 column true_effect_itt	matched	0.02549994189
+case01	+0.03	68	results-column	results/case01/oc_scenarios.csv	row 2 column mean_estimate	matched	0.0002614450526
+case01	0.03	68	results-column	results/case01/oc_loss_sweep.csv	row 2 column true_effect_itt	matched	0.02549994189
+case01	95.0%	68	results-column	results/case01/oc_loss_sweep.csv	row 2 column coverage	matched	0.9504
+case01	0.3	68	results-column	results/case01/oc_loss_sweep.csv	row 2 column coverage_mc_se	matched	0.003070499634
+case01	5.0%	68	results-column	results/case01/oc_scenarios.csv	row 2 column rejection_rate	matched	0.0498
+case01	0.3	68	results-column	results/case01/oc_scenarios.csv	row 2 column rejection_rate_mc_se	matched	0.003076360187
+case01	0.96%	68	results-column	results/case01/rollout/oc_rollout_s1_distribution.csv	row 272 column relative_estimate	matched	0.009594843721
+case01	0.14	68	csv-cell	results/case01/oc_scenarios.csv	row 5 column rule_ship_rate_mc_se	matched	0.001350211835
+case01	0.12%	68	results-column	results/case01/rollout/oc_rollout_s1_distribution.csv	row 397 column relative_estimate	matched	0.1188788221
+case01	0.05	68	results-column	results/case01/oc_scenarios.csv	row 2 column scan_srm_rate_0.001_mc_se	matched	0.0004896039216
+case01	+0.00%	69	results-column	results/case01/oc_scenarios.csv	row 3 column tau_reached_scanner	matched	0
+case01	+0.03	69	results-column	results/case01/oc_scenarios.csv	row 3 column mean_estimate_mc_se	matched	0.0003197700974
+case01	0.03	69	results-column	results/case01/oc_scenarios.csv	row 3 column mean_estimate_mc_se	matched	0.0003197700974
+case01	+0.03	69	results-column	results/case01/oc_scenarios.csv	row 3 column mean_estimate_mc_se	matched	0.0003197700974
+case01	0.03	69	results-column	results/case01/oc_scenarios.csv	row 3 column mean_estimate_mc_se	matched	0.0003197700974
+case01	94.9%	69	results-column	results/case01/oc_scenarios.csv	row 3 column coverage	matched	0.9488
+case01	0.3	69	results-column	results/case01/oc_scenarios.csv	row 3 column coverage_mc_se	matched	0.003117003689
+case01	5.1%	69	results-column	results/case01/oc_scenarios.csv	row 3 column rejection_rate	matched	0.0512
+case01	0.3	69	results-column	results/case01/oc_scenarios.csv	row 3 column rejection_rate_mc_se	matched	0.003117003689
+case01	1.1%	69	results-column	results/case01/oc_scenarios.csv	row 3 column rule_ship_rate	matched	0.011
+case01	0.1	69	results-column	results/case01/oc_scenarios.csv	row 3 column rule_ship_rate_itt_scale_mc_se	matched	0.001290692837
+case01	0.12%	69	results-column	results/case01/oc_scenarios.csv	row 3 column scan_srm_rate_0.001	matched	0.0012
+case01	0.05	69	results-column	results/case01/oc_scenarios.csv	row 3 column scan_srm_rate_0.001_mc_se	matched	0.0004896039216
+case01	+0.00%	70	results-column	results/case01/oc_scenarios.csv	row 3 column tau_reached_scanner	matched	0
+case01	+0.03	70	results-column	results/case01/oc_scenarios.csv	row 3 column mean_estimate_mc_se	matched	0.0003197700974
+case01	0.03	70	results-column	results/case01/oc_scenarios.csv	row 3 column mean_estimate_mc_se	matched	0.0003197700974
+case01	+0.03	70	results-column	results/case01/oc_scenarios.csv	row 3 column mean_estimate_mc_se	matched	0.0003197700974
+case01	0.03	70	results-column	results/case01/oc_scenarios.csv	row 3 column mean_estimate_mc_se	matched	0.0003197700974
+case01	94.9%	70	results-column	results/case01/oc_scenarios.csv	row 3 column coverage	matched	0.9488
+case01	0.3	70	results-column	results/case01/oc_scenarios.csv	row 3 column coverage_mc_se	matched	0.003117003689
+case01	5.1%	70	results-column	results/case01/oc_scenarios.csv	row 3 column rejection_rate	matched	0.0512
+case01	0.3	70	results-column	results/case01/oc_scenarios.csv	row 3 column rejection_rate_mc_se	matched	0.003117003689
+case01	1.0%	70	results-column	results/case01/oc_scenarios.csv	row 4 column rule_ship_rate	matched	0.0102
+case01	0.1	70	results-column	results/case01/oc_scenarios.csv	row 3 column rule_ship_rate_itt_scale_mc_se	matched	0.001290692837
+case01	0.12%	70	results-column	results/case01/oc_scenarios.csv	row 3 column scan_srm_rate_0.001	matched	0.0012
+case01	0.05	70	results-column	results/case01/oc_scenarios.csv	row 3 column scan_srm_rate_0.001_mc_se	matched	0.0004896039216
+case01	+0.00%	71	results-column	results/case01/oc_scenarios.csv	row 5 column tau_reached_scanner	matched	0
+case01	+0.03	71	results-column	results/case01/oc_scenarios.csv	row 5 column mean_estimate	matched	0.0002851542787
+case01	0.03	71	results-column	results/case01/oc_scenarios.csv	row 5 column bias_vs_itt	matched	0.0002851542787
+case01	+0.03	71	results-column	results/case01/oc_scenarios.csv	row 5 column mean_estimate	matched	0.0002851542787
+case01	0.03	71	results-column	results/case01/oc_scenarios.csv	row 5 column bias_vs_itt	matched	0.0002851542787
+case01	94.9%	71	results-column	results/case01/oc_scenarios.csv	row 5 column coverage	matched	0.9492
+case01	0.3	71	results-column	results/case01/oc_scenarios.csv	row 5 column coverage_mc_se	matched	0.00310545842
+case01	5.1%	71	results-column	results/case01/oc_scenarios.csv	row 5 column rejection_rate	matched	0.0508
+case01	0.3	71	results-column	results/case01/oc_scenarios.csv	row 5 column rejection_rate_mc_se	matched	0.00310545842
+case01	0.92%	71	results-column	results/case01/oc_scenarios.csv	row 5 column rule_ship_rate	matched	0.0092
+case01	0.14	71	results-column	results/case01/oc_scenarios.csv	row 5 column rule_ship_rate_mc_se	matched	0.001350211835
+case01	0.12%	71	results-column	results/case01/oc_scenarios.csv	row 5 column scan_srm_rate_0.001	matched	0.0012
+case01	0.05	71	results-column	results/case01/oc_scenarios.csv	row 5 column scan_srm_rate_0.001_mc_se	matched	0.0004896039216
+case01	+0.00%	72	results-column	results/case01/oc_scenarios.csv	row 6 column tau_reached_scanner	matched	0
+case01	+1.70	72	results-column	results/case01/oc_scenarios.csv	row 6 column mean_estimate	matched	0.01701775734
+case01	0.03	72	results-column	results/case01/oc_scenarios.csv	row 6 column mean_estimate_mc_se	matched	0.0003413194755
+case01	+1.70	72	results-column	results/case01/oc_scenarios.csv	row 6 column mean_estimate	matched	0.01701775734
+case01	0.03	72	results-column	results/case01/oc_scenarios.csv	row 6 column mean_estimate_mc_se	matched	0.0003413194755
+case01	89.3%	72	results-column	results/case01/oc_scenarios.csv	row 6 column coverage	matched	0.8934
+case01	0.4	72	results-column	results/case01/oc_scenarios.csv	row 6 column coverage_mc_se	matched	0.004364319878
+case01	10.7%	72	results-column	results/case01/oc_scenarios.csv	row 6 column rejection_rate	matched	0.1066
+case01	0.4	72	results-column	results/case01/oc_scenarios.csv	row 6 column rejection_rate_mc_se	matched	0.004364319878
+case01	4.5%	72	results-column	results/case01/oc_scenarios.csv	row 6 column rule_ship_rate	matched	0.0452
+case01	0.3	72	results-column	results/case01/oc_scenarios.csv	row 6 column rule_ship_rate_itt_scale_mc_se	matched	0.002717551839
+case01	100%	72	results-column	results/case01/oc_scenarios.csv	row 6 column scan_srm_rate_0.001_ci_low	matched	0.9992624962
+case01	99.92%	72	csv-cell	results/case01/power_itt_case01.csv	row 60 column power_vs_zero	matched	0.9992
+case01	+0.00%	73	results-column	results/case01/oc_scenarios.csv	row 7 column tau_reached_scanner	matched	0
+case01	+1.71	73	results-column	results/case01/oc_scenarios.csv	row 7 column mean_estimate	matched	0.01710317776
+case01	0.03	73	results-column	results/case01/oc_scenarios.csv	row 7 column mean_estimate_mc_se	matched	0.0003265851138
+case01	+1.71	73	results-column	results/case01/oc_scenarios.csv	row 7 column mean_estimate	matched	0.01710317776
+case01	0.03	73	results-column	results/case01/oc_scenarios.csv	row 7 column mean_estimate_mc_se	matched	0.0003265851138
+case01	88.5%	73	results-column	results/case01/oc_scenarios.csv	row 7 column coverage	matched	0.885
+case01	0.5	73	results-column	results/case01/oc_scenarios.csv	row 7 column coverage_mc_se	matched	0.004511651582
+case01	11.5%	73	results-column	results/case01/oc_scenarios.csv	row 7 column rejection_rate	matched	0.115
+case01	0.5	73	results-column	results/case01/oc_scenarios.csv	row 7 column rejection_rate_mc_se	matched	0.004511651582
+case01	5.0%	73	results-column	results/case01/oc_scenarios.csv	row 7 column rule_ship_rate	matched	0.0498
+case01	0.3	73	results-column	results/case01/oc_scenarios.csv	row 7 column rule_ship_rate_itt_scale_mc_se	matched	0.002830291858
+case01	100%	73	results-column	results/case01/oc_scenarios.csv	row 7 column scan_srm_rate_0.001_ci_low	matched	0.9992624962
+case01	99.92%	73	csv-cell	results/case01/power_itt_case01.csv	row 60 column power_vs_zero	matched	0.9992
+case01	+0.00%	74	results-column	results/case01/oc_scenarios.csv	row 8 column tau_reached_scanner	matched	0
+case01	+0.03	74	results-column	results/case01/oc_scenarios.csv	row 8 column mean_estimate_mc_se	matched	0.000328846696
+case01	0.03	74	results-column	results/case01/oc_scenarios.csv	row 8 column mean_estimate_mc_se	matched	0.000328846696
+case01	+0.03	74	results-column	results/case01/oc_scenarios.csv	row 8 column mean_estimate_mc_se	matched	0.000328846696
+case01	0.03	74	results-column	results/case01/oc_scenarios.csv	row 8 column mean_estimate_mc_se	matched	0.000328846696
+case01	94.9%	74	results-column	results/case01/oc_scenarios.csv	row 8 column coverage	matched	0.9488
+case01	0.3	74	results-column	results/case01/oc_scenarios.csv	row 8 column coverage_mc_se	matched	0.003117003689
+case01	5.1%	74	results-column	results/case01/oc_scenarios.csv	row 8 column rejection_rate	matched	0.0512
+case01	0.3	74	results-column	results/case01/oc_scenarios.csv	row 8 column rejection_rate_mc_se	matched	0.003117003689
+case01	1.0%	74	results-column	results/case01/oc_scenarios.csv	row 8 column rule_ship_rate	matched	0.0102
+case01	0.1	74	results-column	results/case01/oc_scenarios.csv	row 8 column rule_ship_rate_itt_scale_mc_se	matched	0.001244118965
+case01	100%	74	results-column	results/case01/oc_scenarios.csv	row 8 column scan_srm_rate_0.001_ci_low	matched	0.9992624962
+case01	99.92%	74	csv-cell	results/case01/power_itt_case01.csv	row 60 column power_vs_zero	matched	0.9992
+case01	+0.00%	75	results-column	results/case01/oc_scenarios.csv	row 9 column tau_reached_scanner	matched	0
+case01	+0.03	75	results-column	results/case01/oc_scenarios.csv	row 9 column mean_estimate	matched	0.0002851542787
+case01	0.03	75	results-column	results/case01/oc_scenarios.csv	row 9 column bias_vs_itt	matched	0.0002851542787
+case01	+0.03	75	results-column	results/case01/oc_scenarios.csv	row 9 column mean_estimate	matched	0.0002851542787
+case01	0.03	75	results-column	results/case01/oc_scenarios.csv	row 9 column bias_vs_itt	matched	0.0002851542787
+case01	94.9%	75	results-column	results/case01/oc_scenarios.csv	row 9 column coverage	matched	0.9492
+case01	0.3	75	results-column	results/case01/oc_scenarios.csv	row 9 column coverage_mc_se	matched	0.00310545842
+case01	5.1%	75	results-column	results/case01/oc_scenarios.csv	row 9 column rejection_rate	matched	0.0508
+case01	0.3	75	results-column	results/case01/oc_scenarios.csv	row 9 column rejection_rate_mc_se	matched	0.00310545842
+case01	0.92%	75	results-column	results/case01/oc_scenarios.csv	row 9 column rule_ship_rate	matched	0.0092
+case01	0.14	75	results-column	results/case01/oc_scenarios.csv	row 9 column rule_ship_rate_mc_se	matched	0.001350211835
+case01	100%	75	results-column	results/case01/oc_scenarios.csv	row 9 column scan_srm_rate_0.001_ci_low	matched	0.9992624962
+case01	99.92%	75	results-column	results/case01/power_itt_case01.csv	row 60 column power_vs_zero	matched	0.9992
+case01	+3.00%	76	results-column	results/case01/oc_scenarios.csv	row 10 column tau_reached_scanner	matched	0.03
+case01	+0.02	76	results-column	results/case01/oc_scenarios.csv	row 10 column bias	matched	0.00024467228
+case01	0.03	76	results-column	results/case01/oc_scenarios.csv	row 10 column bias_vs_itt_mc_se	matched	0.0003411917485
+case01	+0.47	76	results-column	results/case01/oc_scenarios.csv	row 10 column bias_vs_itt	matched	0.004744730389
+case01	0.03	76	results-column	results/case01/oc_scenarios.csv	row 10 column bias_vs_itt_mc_se	matched	0.0003411917485
+case01	95.2%	76	results-column	results/case01/oc_scenarios.csv	row 10 column coverage	matched	0.9524
+case01	0.3	76	results-column	results/case01/oc_scenarios.csv	row 10 column coverage_mc_se	matched	0.003011120722
+case01	23.6%	76	results-column	results/case01/oc_scenarios.csv	row 10 column rejection_rate	matched	0.2356
+case01	0.6	76	results-column	results/case01/oc_scenarios.csv	row 10 column rejection_rate_mc_se	matched	0.006001543801
+case01	12.7%	76	results-column	results/case01/oc_scenarios.csv	row 10 column rule_ship_rate	matched	0.127
+case01	0.5	76	results-column	results/case01/oc_scenarios.csv	row 10 column rule_ship_rate_mc_se	matched	0.004708948927
+case01	0.12%	76	results-column	results/case01/oc_scenarios.csv	row 10 column scan_srm_rate_0.001	matched	0.0012
+case01	0.05	76	results-column	results/case01/oc_scenarios.csv	row 10 column scan_srm_rate_0.001_mc_se	matched	0.0004896039216
+case01	+3.00%	77	results-column	results/case01/oc_scenarios.csv	row 11 column tau_reached_scanner	matched	0.03
+case01	+0.03	77	results-column	results/case01/oc_scenarios.csv	row 11 column true_effect_itt	matched	0.02549994189
+case01	0.03	77	results-column	results/case01/oc_scenarios.csv	row 11 column true_effect_itt	matched	0.02549994189
+case01	+0.48	77	results-column	results/case01/oc_scenarios.csv	row 11 column bias_vs_itt	matched	0.00480182813
+case01	0.03	77	results-column	results/case01/oc_scenarios.csv	row 11 column bias_vs_itt_mc_se	matched	0.000326239851
+case01	95.0%	77	results-column	results/case01/oc_scenarios.csv	row 11 column coverage	matched	0.95
+case01	0.3	77	results-column	results/case01/oc_scenarios.csv	row 11 column coverage_mc_se	matched	0.003082207001
+case01	26.1%	77	results-column	results/case01/oc_scenarios.csv	row 11 column rejection_rate	matched	0.261
+case01	0.6	77	results-column	results/case01/oc_scenarios.csv	row 11 column rejection_rate_mc_se	matched	0.006210941958
+case01	14.0%	77	results-column	results/case01/oc_scenarios.csv	row 11 column rule_ship_rate	matched	0.1402
+case01	0.5	77	results-column	results/case01/oc_scenarios.csv	row 11 column rule_ship_rate_itt_scale_mc_se	matched	0.004641554912
+case01	0.12%	77	results-column	results/case01/oc_scenarios.csv	row 11 column scan_srm_rate_0.001	matched	0.0012
+case01	0.05	77	results-column	results/case01/oc_scenarios.csv	row 11 column scan_srm_rate_0.001_mc_se	matched	0.0004896039216
+case01	+3.00%	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column true_effect	matched	0.03
+case01	+0.03	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column true_effect_itt	matched	0.02549994189
+case01	0.03	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column true_effect_itt	matched	0.02549994189
+case01	+0.48	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column bias_vs_itt	matched	0.004817183262
+case01	0.03	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column bias_vs_itt_mc_se	matched	0.0003354474144
+case01	95.1%	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column coverage	matched	0.9506
+case01	0.3	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column coverage_mc_se	matched	0.003064625263
+case01	24.9%	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column rejection_rate	matched	0.2494
+case01	0.6	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column rejection_rate_mc_se	matched	0.006118817533
+case01	13.4%	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column rule_ship_rate	matched	0.1344
+case01	0.5	78	results-column	results/case01/oc_loss_sweep.csv	row 4 column rule_ship_rate_itt_scale_mc_se	matched	0.004605554038
+case01	0.12%	78	results-column	results/case01/oc_scenarios.csv	row 12 column scan_srm_rate_0.001	matched	0.0012
+case01	0.05	78	results-column	results/case01/oc_scenarios.csv	row 12 column scan_srm_rate_0.001_mc_se	matched	0.0004896039216
+case01	+2.55%	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column true_effect	matched	0.02549994189
+case01	+0.03	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column true_effect	matched	0.02549994189
+case01	0.03	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column true_effect_itt	matched	0.02549994189
+case01	+0.03	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column bias_vs_itt	matched	0.0002636575785
+case01	0.03	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column true_effect_itt	matched	0.02549994189
+case01	94.7%	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column coverage	matched	0.947
+case01	0.3	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column coverage_mc_se	matched	0.003168311853
+case01	23.2%	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column rejection_rate	matched	0.232
+case01	0.6	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column rejection_rate_mc_se	matched	0.005969522594
+case01	11.1%	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column rule_ship_rate	matched	0.1108
+case01	0.4	79	results-column	results/case01/oc_loss_sweep.csv	row 5 column rule_ship_rate_mc_se	matched	0.004438994481
+case01	0.12%	79	results-column	results/case01/oc_scenarios.csv	row 13 column scan_srm_rate_0.001	matched	0.0012
+case01	0.05	79	results-column	results/case01/oc_scenarios.csv	row 13 column scan_srm_rate_0.001_mc_se	matched	0.0004896039216
+case01	+3.00%	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column true_effect	matched	0.03
+case01	+1.75	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column bias	matched	0.01749776304
+case01	0.03	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column bias_vs_itt_mc_se	matched	0.0003484904695
+case01	+2.20	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column bias_vs_itt	matched	0.02199782115
+case01	0.03	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column bias_vs_itt_mc_se	matched	0.0003484904695
+case01	89.5%	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column coverage	matched	0.8952
+case01	0.4	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column coverage_mc_se	matched	0.004331673118
+case01	49.3%	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column rejection_rate	matched	0.4926
+case01	0.7	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column rejection_rate_mc_se	matched	0.007070293346
+case01	33.0%	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column rule_ship_rate	matched	0.3296
+case01	0.7	80	results-column	results/case01/oc_loss_sweep.csv	row 26 column rule_ship_rate_mc_se	matched	0.006647764135
+case01	100%	80	results-column	results/case01/oc_scenarios.csv	row 14 column scan_srm_rate_0.001_ci_low	matched	0.9992624962
+case01	99.92%	80	csv-cell	results/case01/power_itt_case01.csv	row 60 column power_vs_zero	matched	0.9992
+case01	+3.00%	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column true_effect	matched	0.03
+case01	+1.76	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column bias	matched	0.01757263043
+case01	0.03	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column bias_vs_itt_mc_se	matched	0.0003331869264
+case01	+2.21	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column bias_vs_itt	matched	0.02207268854
+case01	0.03	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column bias_vs_itt_mc_se	matched	0.0003331869264
+case01	88.3%	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column coverage	matched	0.883
+case01	0.5	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column coverage_mc_se	matched	0.004545569271
+case01	53.4%	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column rejection_rate	matched	0.5336
+case01	0.7	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column rejection_rate_mc_se	matched	0.007055083841
+case01	36.0%	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column rule_ship_rate	matched	0.3604
+case01	0.7	81	results-column	results/case01/oc_loss_sweep.csv	row 27 column rule_ship_rate_itt_scale_mc_se	matched	0.006671980815
+case01	100%	81	results-column	results/case01/oc_scenarios.csv	row 15 column scan_srm_rate_0.001_ci_low	matched	0.9992624962
+case01	99.92%	81	csv-cell	results/case01/power_itt_case01.csv	row 60 column power_vs_zero	matched	0.9992
+case01	+3.00%	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column true_effect	matched	0.03
+case01	+0.03	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column true_effect_itt	matched	0.02549994189
+case01	0.03	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column true_effect_itt	matched	0.02549994189
+case01	+0.48	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column bias_vs_itt	matched	0.004817183262
+case01	0.03	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column bias_vs_itt_mc_se	matched	0.0003354474144
+case01	95.1%	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column coverage	matched	0.9506
+case01	0.3	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column coverage_mc_se	matched	0.003064625263
+case01	24.9%	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column rejection_rate	matched	0.2494
+case01	0.6	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column rejection_rate_mc_se	matched	0.006118817533
+case01	13.4%	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column rule_ship_rate	matched	0.1344
+case01	0.5	82	results-column	results/case01/oc_loss_sweep.csv	row 16 column rule_ship_rate_itt_scale_mc_se	matched	0.004605554038
+case01	100%	82	results-column	results/case01/oc_scenarios.csv	row 16 column scan_srm_rate_0.001_ci_low	matched	0.9992624962
+case01	99.92%	82	csv-cell	results/case01/power_itt_case01.csv	row 60 column power_vs_zero	matched	0.9992
+case01	+2.55%	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column true_effect	matched	0.02549994189
+case01	+0.03	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column true_effect	matched	0.02549994189
+case01	0.03	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column true_effect_itt	matched	0.02549994189
+case01	+0.03	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column bias_vs_itt	matched	0.0002636575785
+case01	0.03	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column true_effect_itt	matched	0.02549994189
+case01	94.7%	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column coverage	matched	0.947
+case01	0.3	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column coverage_mc_se	matched	0.003168311853
+case01	23.2%	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column rejection_rate	matched	0.232
+case01	0.6	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column rejection_rate_mc_se	matched	0.005969522594
+case01	11.1%	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column rule_ship_rate	matched	0.1108
+case01	0.4	83	results-column	results/case01/oc_loss_sweep.csv	row 17 column rule_ship_rate_mc_se	matched	0.004438994481
+case01	100%	83	results-column	results/case01/oc_scenarios.csv	row 17 column scan_srm_rate_0.001_ci_low	matched	0.9992624962
+case01	99.92%	83	csv-cell	results/case01/power_itt_case01.csv	row 60 column power_vs_zero	matched	0.9992
+case01	+3.00%	84	results-column	results/case01/oc_scenarios.csv	row 18 column tau_reached_scanner	matched	0.03
+case01	+0.02	84	results-column	results/case01/oc_scenarios.csv	row 18 column bias	matched	0.0002156568761
+case01	0.03	84	results-column	results/case01/oc_scenarios.csv	row 18 column bias_vs_itt_mc_se	matched	0.0003445677349
+case01	+0.47	84	results-column	results/case01/oc_scenarios.csv	row 18 column bias_vs_itt	matched	0.004715714986
+case01	0.03	84	results-column	results/case01/oc_scenarios.csv	row 18 column bias_vs_itt_mc_se	matched	0.0003445677349
+case01	95.3%	84	results-column	results/case01/oc_scenarios.csv	row 18 column coverage	matched	0.9534
+case01	0.3	84	results-column	results/case01/oc_scenarios.csv	row 18 column coverage_mc_se	matched	0.002980887116
+case01	23.4%	84	results-column	results/case01/oc_scenarios.csv	row 18 column rejection_rate	matched	0.2336
+case01	0.6	84	results-column	results/case01/oc_scenarios.csv	row 18 column rejection_rate_mc_se	matched	0.005983828875
+case01	12.4%	84	results-column	results/case01/oc_scenarios.csv	row 18 column rule_ship_rate	matched	0.1236
+case01	0.5	84	results-column	results/case01/oc_scenarios.csv	row 18 column rule_ship_rate_mc_se	matched	0.00465452554
+case01	0.10%	84	results-column	results/case01/oc_scenarios.csv	row 18 column scan_srm_rate_0.001	matched	0.001
+case01	0.04	84	results-column	results/case01/oc_scenarios.csv	row 18 column scan_srm_rate_0.001_mc_se	matched	0.0004469899328
+case01	+3.00%	85	results-column	results/case01/oc_scenarios.csv	row 19 column tau_reached_scanner	matched	0.03
+case01	+0.03	85	results-column	results/case01/oc_scenarios.csv	row 19 column true_effect_itt	matched	0.02549994189
+case01	0.03	85	results-column	results/case01/oc_scenarios.csv	row 19 column true_effect_itt	matched	0.02549994189
+case01	+0.48	85	results-column	results/case01/oc_scenarios.csv	row 19 column bias_vs_itt	matched	0.004783884521
+case01	0.03	85	results-column	results/case01/oc_scenarios.csv	row 19 column bias_vs_itt_mc_se	matched	0.000329270878
+case01	94.9%	85	results-column	results/case01/oc_scenarios.csv	row 19 column coverage	matched	0.9494
+case01	0.3	85	results-column	results/case01/oc_scenarios.csv	row 19 column coverage_mc_se	matched	0.003099665788
+case01	25.9%	85	results-column	results/case01/oc_scenarios.csv	row 19 column rejection_rate	matched	0.2588
+case01	0.6	85	results-column	results/case01/oc_scenarios.csv	row 19 column rejection_rate_mc_se	matched	0.006193909266
+case01	13.7%	85	results-column	results/case01/oc_scenarios.csv	row 19 column rule_ship_rate	matched	0.1372
+case01	0.5	85	results-column	results/case01/oc_scenarios.csv	row 19 column rule_ship_rate_itt_scale_mc_se	matched	0.004648048193
+case01	0.10%	85	results-column	results/case01/oc_scenarios.csv	row 19 column scan_srm_rate_0.001	matched	0.001
+case01	0.04	85	results-column	results/case01/oc_scenarios.csv	row 19 column scan_srm_rate_0.001_mc_se	matched	0.0004469899328
+case01	+3.00%	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column true_effect	matched	0.03
+case01	+0.03	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column true_effect_itt	matched	0.02549994189
+case01	0.03	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column true_effect_itt	matched	0.02549994189
+case01	+0.48	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column bias_vs_itt	matched	0.004817183262
+case01	0.03	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column bias_vs_itt_mc_se	matched	0.0003354474144
+case01	95.1%	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column coverage	matched	0.9506
+case01	0.3	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column coverage_mc_se	matched	0.003064625263
+case01	24.9%	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column rejection_rate	matched	0.2494
+case01	0.6	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column rejection_rate_mc_se	matched	0.006118817533
+case01	13.4%	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column rule_ship_rate	matched	0.1344
+case01	0.5	86	results-column	results/case01/oc_loss_sweep.csv	row 8 column rule_ship_rate_itt_scale_mc_se	matched	0.004605554038
+case01	0.10%	86	results-column	results/case01/oc_scenarios.csv	row 20 column scan_srm_rate_0.001	matched	0.001
+case01	0.04	86	results-column	results/case01/oc_scenarios.csv	row 20 column scan_srm_rate_0.001_mc_se	matched	0.0004469899328
+case01	+2.55%	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column true_effect	matched	0.02549994189
+case01	+0.03	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column true_effect	matched	0.02549994189
+case01	0.03	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column true_effect_itt	matched	0.02549994189
+case01	+0.03	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column bias_vs_itt	matched	0.0002636575785
+case01	0.03	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column true_effect_itt	matched	0.02549994189
+case01	94.7%	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column coverage	matched	0.947
+case01	0.3	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column coverage_mc_se	matched	0.003168311853
+case01	23.2%	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column rejection_rate	matched	0.232
+case01	0.6	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column rejection_rate_mc_se	matched	0.005969522594
+case01	11.1%	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column rule_ship_rate	matched	0.1108
+case01	0.4	87	results-column	results/case01/oc_loss_sweep.csv	row 5 column rule_ship_rate_mc_se	matched	0.004438994481
+case01	0.10%	87	results-column	results/case01/oc_scenarios.csv	row 21 column scan_srm_rate_0.001	matched	0.001
+case01	0.04	87	results-column	results/case01/oc_scenarios.csv	row 21 column scan_srm_rate_0.001_mc_se	matched	0.0004469899328
+case01	47%	89	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 0.7, mates 0.5, pair 0.0, words 0.5)
+case01	81%	89	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case01	26.1%	93	results-column	results/case01/oc_contrasts.csv	row 2 column a_value	matched	0.261
+case01	23.2%	93	results-column	results/case01/oc_contrasts.csv	row 2 column b_value	matched	0.232
+case01	+2.9	93	results-column	results/case01/oc_contrasts.csv	row 2 column difference	matched	0.029
+case01	0.4	93	results-column	results/case01/oc_contrasts.csv	row 2 column paired_mc_se	matched	0.004394958832
+case01	14.0%	94	results-column	results/case01/oc_contrasts.csv	row 3 column a_value	matched	0.1402
+case01	11.1%	94	results-column	results/case01/oc_contrasts.csv	row 3 column b_value	matched	0.1108
+case01	+2.9	94	results-column	results/case01/oc_contrasts.csv	row 3 column difference	matched	0.0294
+case01	0.4	94	results-column	results/case01/oc_contrasts.csv	row 3 column paired_mc_se	matched	0.003788139121
+case01	12.3%	95	results-column	results/case01/oc_contrasts.csv	row 4 column a_value	matched	0.1228
+case01	11.1%	95	results-column	results/case01/oc_contrasts.csv	row 4 column b_value	matched	0.1108
+case01	+1.2	95	results-column	results/case01/oc_contrasts.csv	row 4 column difference	matched	0.012
+case01	0.4	95	results-column	results/case01/oc_contrasts.csv	row 4 column paired_mc_se	matched	0.00364058385
+case01	10.7%	96	results-column	results/case01/oc_contrasts.csv	row 5 column a_value	matched	0.1066
+case01	5.0%	96	results-column	results/case01/oc_contrasts.csv	row 5 column b_value	matched	0.0498
+case01	+5.7	96	results-column	results/case01/oc_contrasts.csv	row 5 column difference	matched	0.0568
+case01	0.4	96	results-column	results/case01/oc_contrasts.csv	row 5 column paired_mc_se	matched	0.004289339307
+case01	33.0%	97	results-column	results/case01/oc_contrasts.csv	row 6 column a_value	matched	0.3296
+case01	12.7%	97	results-column	results/case01/oc_contrasts.csv	row 6 column b_value	matched	0.127
+case01	+20.3	97	results-column	results/case01/oc_contrasts.csv	row 6 column difference	matched	0.2026
+case01	0.6	97	results-column	results/case01/oc_contrasts.csv	row 6 column paired_mc_se	matched	0.005684814106
+case01	89.5%	98	results-column	results/case01/oc_contrasts.csv	row 7 column a_value	matched	0.8952
+case01	95.2%	98	results-column	results/case01/oc_contrasts.csv	row 7 column b_value	matched	0.9524
+case01	−5.7	98	results-column	results/case01/oc_contrasts.csv	row 7 column difference	matched	-0.0572
+case01	0.4	98	results-column	results/case01/oc_contrasts.csv	row 7 column paired_mc_se	matched	0.00426957584
+case01	33.0%	99	results-column	results/case01/oc_contrasts.csv	row 8 column a_value	matched	0.3296
+case01	36.0%	99	results-column	results/case01/oc_contrasts.csv	row 8 column b_value	matched	0.3604
+case01	−3.1	99	results-column	results/case01/oc_contrasts.csv	row 8 column difference	matched	-0.0308
+case01	0.4	99	results-column	results/case01/oc_contrasts.csv	row 8 column paired_mc_se	matched	0.004460297171
+case01	24.9%	100	results-column	results/case01/oc_contrasts.csv	row 9 column a_value	matched	0.2494
+case01	23.2%	100	results-column	results/case01/oc_contrasts.csv	row 9 column b_value	matched	0.232
+case01	+1.7	100	results-column	results/case01/oc_contrasts.csv	row 9 column difference	matched	0.0174
+case01	0.5	100	results-column	results/case01/oc_contrasts.csv	row 9 column paired_mc_se	matched	0.004731165267
+case01	+0.028	101	results-column	results/case01/oc_contrasts.csv	row 10 column a_value	matched	0.0002838264113
+case01	+0.030	101	results-column	results/case01/oc_contrasts.csv	row 10 column b_value	matched	0.0003017700206
+case01	−0.002	101	results-column	results/case01/oc_contrasts.csv	row 10 column difference	matched	-1.79436093e-05
+case01	0.005	101	results-column	results/case01/oc_contrasts.csv	row 10 column paired_mc_se	matched	4.621620842e-05
+case01	4.7%	103	csv-cell	results/case01/oc_loss_sweep.csv	row 14 column assignment_srm_rate_0.05	matched	0.047
+case01	0.05	103	csv-cell	results/case01/oc_loss_sweep.csv	row 14 column assignment_srm_rate_0.05	matched	0.047
+case01	0.3	103	csv-cell	results/case01/oc_loss_sweep.csv	row 14 column assignment_srm_rate_0.05_mc_se	matched	0.002993025225
+case01	0.06%	103	csv-cell	results/case01/oc_loss_sweep.csv	row 39 column assignment_srm_rate_0.001	matched	0.0006
+case01	0.001	103	csv-cell	results/case01/oc_loss_sweep.csv	row 39 column assignment_srm_rate_0.001	matched	0.0006
+case01	0.01%	103	csv-cell	results/case01/oc_loss_sweep.csv	row 39 column assignment_srm_rate_0.001_ci_low	matched	0.0001237515205
+case01	0.18%	103	csv-cell	results/case01/oc_loss_sweep.csv	row 38 column assignment_srm_rate_0.001_ci_high	matched	0.001752443603
+case01	2.9	105	csv-cell	results/case01/oc_contrasts.csv	row 2 column difference	matched	0.029
+case01	0.4	105	csv-cell	results/case01/oc_contrasts.csv	row 3 column paired_mc_se	matched	0.003788139121
+case01	2.9	105	csv-cell	results/case01/oc_contrasts.csv	row 3 column difference	matched	0.0294
+case01	0.4	105	csv-cell	results/case01/oc_contrasts.csv	row 3 column paired_mc_se	matched	0.003788139121
+case01	+1.0%	105	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	0.850	105	unmatched			unmatched	weak evidence: evidence 1.9 bits (value 1.3, mates 0.1, pair 0.0, words 0.5)
+case01	0.5%	105	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 0 line 0	matched	control-arm yield, affected cell 1.7362% vs rest 3.3422% (ratio 0.52)
+case01	1.2	105	csv-cell	results/case01/oc_contrasts.csv	row 4 column difference	matched	0.012
+case01	0.4	105	csv-cell	results/case01/oc_contrasts.csv	row 4 column paired_mc_se	matched	0.00364058385
+case01	1.7	105	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 0 line 0	matched	control-arm yield, affected cell 1.7362% vs rest 3.3422% (ratio 0.52)
+case01	20.3	107	csv-cell	results/case01/oc_contrasts.csv	row 6 column difference	matched	0.2026
+case01	0.6	107	csv-cell	results/case01/oc_contrasts.csv	row 6 column paired_mc_se	matched	0.005684814106
+case01	14	107	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	3.1	107	csv-cell	results/case01/oc_contrasts.csv	row 8 column difference	matched	-0.0308
+case01	0.4	107	csv-cell	results/case01/oc_contrasts.csv	row 8 column b_value	matched	0.3604
+case01	+0.03	107	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 0 line 0	matched	control-arm yield, affected cell 1.7362% vs rest 3.3422% (ratio 0.52)
+case01	0.03	107	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 0 line 0	matched	control-arm yield, affected cell 1.7362% vs rest 3.3422% (ratio 0.52)
+case01	1.7	107	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 0 line 0	matched	control-arm yield, affected cell 1.7362% vs rest 3.3422% (ratio 0.52)
+case01	0.5	107	csv-cell	results/case01/oc_contrasts.csv	row 9 column paired_mc_se	matched	0.004731165267
+case01	14	107	csv-cell	results/case01/oc_scenarios.csv	row 10 column rule_ship_rate_ci_high	matched	0.1365475193
+case01	22.4%	107	csv-cell	results/case01/oc_story.csv	row 2 column story_rate	matched	0.2238
+case01	0.6	107	csv-cell	results/case01/oc_story.csv	row 2 column story_rate_mc_se	matched	0.005894294869
+case01	67.9%	107	csv-cell	results/case01/oc_story.csv	row 2 column itt_extend_given_dashboard_ship	matched	0.6790048544
+case01	1,648	107	unmatched			unmatched	no artefact value rounds to this token
+case01	1.2	107	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case01	4.3%	109	csv-cell	results/case01/oc_scenarios.csv	row 21 column scan_srm_rate_0.05	matched	0.0432
+case01	0.05	109	csv-cell	results/case01/oc_scenarios.csv	row 21 column assignment_srm_rate_0.05	matched	0.047
+case01	0.3	109	csv-cell	results/case01/oc_scenarios.csv	row 21 column scan_srm_rate_0.05_mc_se	matched	0.002875195993
+case01	5%	109	csv-cell	results/case01/oc_scenarios.csv	row 20 column assignment_srm_rate_0.05	matched	0.047
+case01	−0.002	109	csv-cell	results/case01/rollout/oc_rollout_scenarios.csv	row 12 column bias_abs	matched	-1.732140693e-05
+case01	0.005	109	csv-cell	results/case01/oc_contrasts.csv	row 10 column paired_mc_se	matched	4.621620842e-05
+case01	0.05	113	csv-cell	results/case01/oc_loss_sweep.csv	row 40 column assignment_srm_rate_0.05	matched	0.047
+case01	0.50	113	csv-cell	results/case01/oc_loss_sweep.csv	row 40 column value	matched	0.5
+case01	3%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 40 column true_effect_itt	matched	0.02549994189
+case01	5,000	113	csv-cell	results/case01/oc_loss_sweep.csv	row 38 column B	matched	5000
+case01	14	113	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	+0.26	113	csv-cell	results/case01/oc_loss_sweep.csv	row 2 column positive_rejection_rate	matched	0.2642
+case01	+2.53	113	csv-cell	results/case01/oc_loss_sweep.csv	row 38 column bias	matched	0.02532454879
+case01	0.04	113	csv-cell	results/case01/oc_loss_sweep.csv	row 38 column bias_vs_itt_mc_se	matched	0.0003514169218
+case01	95.0%	113	csv-cell	results/case01/oc_deficit_sweep.csv	row 23 column coverage	matched	0.95
+case01	0.3	113	csv-cell	results/case01/oc_scenarios.csv	row 2 column coverage_mc_se	matched	0.003076360187
+case01	83.1%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 38 column coverage	matched	0.8308
+case01	0.5	113	csv-cell	results/case01/oc_loss_sweep.csv	row 38 column coverage_mc_se	matched	0.005302289317
+case01	0.001	113	csv-cell	results/case01/oc_loss_sweep.csv	row 11 column assignment_srm_rate_0.001	matched	0.0006
+case01	5%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 11 column assignment_srm_rate_0.05	matched	0.047
+case01	1.8%	113	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 3 line 0	matched	p95 ratio, affected segment: +0.1% [-1.6%, +1.8%] against margin +5%: pass (measured share
+case01	0.2	113	csv-cell	results/case01/oc_loss_sweep.csv	row 4 column scan_srm_rate_0.001_mc_se	matched	0.00190060201
+case01	10%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 6 column value	matched	0.1
+case01	19.4%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 6 column scan_srm_rate_0.001	matched	0.194
+case01	0.6	113	csv-cell	results/case01/oc_loss_sweep.csv	row 6 column scan_srm_rate_0.001_mc_se	matched	0.005592208866
+case01	15%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 11 column value	matched	0.15
+case01	65.5%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 12 column scan_srm_rate_0.001	matched	0.655
+case01	0.7	113	csv-cell	results/case01/oc_loss_sweep.csv	row 12 column scan_srm_rate_0.001_ci_high	matched	0.6681826316
+case01	95.2%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 15 column scan_srm_rate_0.001	matched	0.952
+case01	0.3	113	csv-cell	results/case01/oc_loss_sweep.csv	row 15 column scan_srm_rate_0.001_mc_se	matched	0.00302311098
+case01	20%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 15 column value	matched	0.2
+case01	99.8%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 15 column scan_srm_rate_0.05	matched	0.998
+case01	0.1	113	csv-cell	results/case01/oc_loss_sweep.csv	row 15 column scan_srm_rate_0.05_mc_se	matched	0.00063182276
+case01	25%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 15 column rule_ship_rate	matched	0.249
+case01	10%	113	csv-cell	results/case01/oc_loss_sweep.csv	row 41 column rule_ship_rate_ci_low	matched	0.1022288005
+case01	80.6%	113	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	0.6	113	csv-cell	results/case01/oc_story.csv	row 2 column story_rate_mc_se	matched	0.005894294869
+case01	0.50	113	csv-cell	results/case01/oc_loss_sweep.csv	row 41 column value	matched	0.5
+case01	0.95	113	csv-cell	results/case01/oc_loss_sweep.csv	row 2 column coverage_vs_itt_ci_high	matched	0.9479404764
+case01	−0.6	113	csv-cell	results/case01/oc_deficit_sweep.csv	row 2 column value	matched	-0.6
+case01	0	113	csv-cell	results/case01/oc_deficit_sweep.csv	row 2 column n_undefined	matched	0
+case01	1,000	113	csv-cell	results/case01/oc_deficit_sweep.csv	row 2 column B	matched	1000
+case01	+2.36	113	csv-cell	results/case01/oc_deficit_sweep.csv	row 2 column bias	matched	0.02362083947
+case01	+1.19	113	csv-cell	results/case01/oc_deficit_sweep.csv	row 26 column bias	matched	0.01193989272
+case01	0.08	113	csv-cell	results/case01/oc_deficit_sweep.csv	row 26 column bias_vs_itt_mc_se	matched	0.0007532483945
+case01	20260928	117	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 code line 11	matched	def p95_ratio_interval(frame, n_boot=2000, seed=20260928):
+case01	95%	119	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	+1.0%	119	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	+6.4%	121	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	+1.6%	121	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	+11.5%	121	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	0.009	121	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 0	matched	dashboard, day 14 : logged scans population, product level: treatment 3.0356% vs control 2
+case01	+5.5%	122	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 1	matched	logged, complete data : logged scans population, product level: treatment 3.3416% vs contr
+case01	+0.96%	122	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 1	matched	logged, complete data : logged scans population, product level: treatment 3.3416% vs contr
+case01	+10.3%	122	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 1	matched	logged, complete data : logged scans population, product level: treatment 3.3416% vs contr
+case01	0.017	122	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 1	matched	logged, complete data : logged scans population, product level: treatment 3.3416% vs contr
+case01	+3.8%	123	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 2	matched	logged, segment removed : logged scans, affected segment excluded population, product leve
+case01	−0.7%	123	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 2	matched	logged, segment removed : logged scans, affected segment excluded population, product leve
+case01	+8.6%	123	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 2	matched	logged, segment removed : logged scans, affected segment excluded population, product leve
+case01	0.10	123	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 2	matched	logged, segment removed : logged scans, affected segment excluded population, product leve
+case01	+1.9%	124	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
+case01	−2.2%	124	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
+case01	+6.1%	124	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
+case01	0.36	124	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
+case01	5.12%	130	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 26 output 0 line 1	matched	assigned population, product level: treatment 5.1246% vs control 5.1568%; difference -0.03
+case01	5.16%	130	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 26 output 0 line 1	matched	assigned population, product level: treatment 5.1246% vs control 5.1568%; difference -0.03
+case01	−0.03	130	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 26 output 0 line 1	matched	assigned population, product level: treatment 5.1246% vs control 5.1568%; difference -0.03
+case01	−0.20	130	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 26 output 0 line 1	matched	assigned population, product level: treatment 5.1246% vs control 5.1568%; difference -0.03
+case01	+0.13	130	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 26 output 0 line 1	matched	assigned population, product level: treatment 5.1246% vs control 5.1568%; difference -0.03
+case01	0.70	130	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 26 output 0 line 1	matched	assigned population, product level: treatment 5.1246% vs control 5.1568%; difference -0.03
+case01	+0.3	130	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 2	matched	logged, segment removed : logged scans, affected segment excluded population, product leve
+case01	1.30	130	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 26 output 0 line 0	matched	packing-step runs per routed product by arm: {'control': 1.2995, 'treatment': 1.3008}
+case01	+0.3%	131	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 2 line 0	matched	p95 ratio, all segments: +0.3% [-0.2%, +0.8%] against margin +5%: pass (measured share of
+case01	−0.2%	131	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 2 line 0	matched	p95 ratio, all segments: +0.3% [-0.2%, +0.8%] against margin +5%: pass (measured share of
+case01	+0.8%	131	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 2 line 0	matched	p95 ratio, all segments: +0.3% [-0.2%, +0.8%] against margin +5%: pass (measured share of
+case01	+0.1%	131	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 3 line 0	matched	p95 ratio, affected segment: +0.1% [-1.6%, +1.8%] against margin +5%: pass (measured share
+case01	−1.6%	131	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 3 line 0	matched	p95 ratio, affected segment: +0.1% [-1.6%, +1.8%] against margin +5%: pass (measured share
+case01	+1.8%	131	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 3 line 0	matched	p95 ratio, affected segment: +0.1% [-1.6%, +1.8%] against margin +5%: pass (measured share
+case01	2,000	131	unmatched			unmatched	no artefact value rounds to this token
+case01	+5%	131	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 0.8, mates 0.0, pair 0.0, words 1.5)
+case01	6.6%	131	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 3 line 1	matched	affected-segment share of measured runs by arm: {'control': 0.101, 'treatment': 0.0663} (t
+case01	10.1%	131	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 3 line 1	matched	affected-segment share of measured runs by arm: {'control': 0.101, 'treatment': 0.0663} (t
+case01	1%	131	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 output 3 line 1	matched	affected-segment share of measured runs by arm: {'control': 0.101, 'treatment': 0.0663} (t
+case01	45%	131	csv-cell	results/case01/oc_loss_sweep.csv	row 36 column value	matched	0.45
+case01	15%	131	unmatched			unmatched	weak evidence: evidence 1.9 bits (value 0.4, mates 0.0, pair 0.0, words 1.5)
+case01	14	132	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case01	45%	132	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	4.63%	132	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 3	matched	return rate counting open windows (understated): 4.63%; matured cohort: treatment 5.04%, c
+case01	5.04%	132	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 4	matched	finished products whose return window closed by analysis_time population, finished product
+case01	4.98%	132	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 4	matched	finished products whose return window closed by analysis_time population, finished product
+case01	+1.4%	132	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 4	matched	finished products whose return window closed by analysis_time population, finished product
+case01	−20.5%	132	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 4	matched	finished products whose return window closed by analysis_time population, finished product
+case01	+29.3%	132	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 4	matched	finished products whose return window closed by analysis_time population, finished product
+case01	0.91	132	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 4	matched	finished products whose return window closed by analysis_time population, finished product
+case01	+10%	132	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 28 output 0 line 5	matched	margin +10% relative (breach-only): inconclusive; no breach on the matured cohort so far
+case01	12	132	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	8.4	132	unmatched			unmatched	no artefact value rounds to this token
+case01	1	134	unmatched			unmatched	weak evidence: evidence 1.6 bits (value 1.1, mates 0.0, pair 0.0, words 0.5)
+case01	14	134	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case01	+1.0%	134	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 3 output 0 line 1	matched	ship rule: lower 95% bound on relative ITT lift > +1.0%, must-pass guardrails pass, no gua
+case01	95%	134	csv-cell	results/case01/oc_scenarios.csv	row 11 column coverage_vs_itt	matched	0.945
+case01	97.5%	134	csv-cell	results/case01/power_itt_case01.csv	row 20 column power_vs_zero	matched	0.9752
+case01	45%	142	csv-cell	results/case01/oc_loss_sweep.csv	row 36 column value	matched	0.45
+case01	1.74%	148	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 0 line 0	matched	control-arm yield, affected cell 1.7362% vs rest 3.3422% (ratio 0.52)
+case01	3.34%	148	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 0 line 0	matched	control-arm yield, affected cell 1.7362% vs rest 3.3422% (ratio 0.52)
+case01	−0.30	148	csv-cell	results/case01/oc_deficit_sweep.csv	row 14 column value	matched	-0.3
+case01	−0.30	148	csv-cell	results/case01/oc_deficit_sweep.csv	row 14 column value	matched	-0.3
+case01	10%	148	csv-cell	results/case01/oc_scenarios.csv	row 18 column rule_ship_rate_itt_scale_ci_low	matched	0.1037731724
+case01	35%	148	csv-cell	results/case01/oc_loss_sweep.csv	row 10 column positive_rejection_rate_ci_high	matched	0.3482761002
+case01	15%	148	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 0.5, mates 0.8, pair 0.0, words 1.0)
+case01	7	148	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 19 output 1 line 0	matched	share of products whose 7-day window had not closed at dashboard time: {'control': 0.499,
