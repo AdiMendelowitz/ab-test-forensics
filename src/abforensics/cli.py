@@ -44,7 +44,13 @@ def cmd_simulate(root: Path, case: str, seed: int | None, *, synthetic: bool = F
         )
         return 2
     if case == "case03":
-        return _cmd_simulate_case03(root, seed, synthetic=synthetic)
+        if synthetic:
+            code = _cmd_simulate_case03(root, seed, synthetic=True)
+            if code != 0:
+                return code
+        from abforensics.simulation import switchback_load
+
+        return switchback_load.cmd_simulate(root, seed, synthetic=synthetic)
     if case == "case02":
         return _cmd_simulate_case02(root, case, seed, synthetic=synthetic)
     if case == "case01-rollout":
