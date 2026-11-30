@@ -25,6 +25,7 @@ def difference_in_means(
     *,
     estimand: str,
     analysis_unit: str = "user",
+    lift: bool = True,
 ) -> MeanDifferenceResult:
     """Treatment minus control mean with a (1 - alpha) Welch interval and a log-ratio lift.
 
@@ -38,6 +39,10 @@ def difference_in_means(
         The quantity targeted, recorded on the result.
     analysis_unit
         The unit each value belongs to; recorded, not inferred.
+    lift
+        When False, the log-ratio lift and its interval are not computed: both are NaN and no
+        warning is added. The Welch fields are unchanged. For callers that need only the
+        difference and its standard error, such as variance estimators on centred outcomes.
     """
     y_t = np.asarray(y_t, dtype=float).ravel()
     y_c = np.asarray(y_c, dtype=float).ravel()
@@ -66,7 +71,9 @@ def difference_in_means(
         ci = (diff - t * se, diff + t * se)
         p_value = float(2 * stats.t.sf(abs(diff) / se, df))
 
-    if m_t > 0 and m_c > 0:
+    if not lift:
+        rel, rel_ci = math.nan, (math.nan, math.nan)
+    elif m_t > 0 and m_c > 0:
         z = float(stats.norm.ppf(1 - alpha / 2))
         log_ratio = math.log(m_t / m_c)
         se_log = math.sqrt(v_t / (n_t * m_t**2) + v_c / (n_c * m_c**2))

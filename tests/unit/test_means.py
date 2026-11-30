@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import dataclasses
+import math
+
 import numpy as np
 import pytest
 from scipy import stats
@@ -60,3 +63,21 @@ def test_zero_mean_and_input_errors() -> None:
         difference_in_means(np.array([1.0, np.nan]), np.array([1.0, 2.0]), estimand=EST)
     with pytest.raises(ValueError, match="alpha"):
         difference_in_means(np.array([1.0, 2.0]), np.array([1.0, 2.0]), 1.5, estimand=EST)
+
+
+def test_lift_false_keeps_welch_and_skips_the_log_ratio() -> None:
+    y_t, y_c = np.array([1.0, 2.0, 3.0, 4.0]), np.array([2.0, 3.0, 5.0])
+    full = difference_in_means(y_t, y_c, estimand=EST)
+    plain = difference_in_means(y_t, y_c, estimand=EST, lift=False)
+    skipped = {"relative_lift", "relative_confidence_interval", "warnings"}
+    for f in dataclasses.fields(full):
+        if f.name not in skipped:
+            assert getattr(plain, f.name) == getattr(full, f.name), f.name
+    assert np.isnan(plain.relative_lift)
+    assert all(np.isnan(end) for end in plain.relative_confidence_interval)
+    assert plain.warnings == ()
+    near_t, near_c = np.array([1.0, 2.0]), np.array([1.0, -1.0 + 1e-12])
+    r = difference_in_means(near_t, near_c, estimand=EST, lift=False)
+    expected = math.sqrt(np.var(near_t, ddof=1) / 2 + np.var(near_c, ddof=1) / 2)
+    assert r.standard_error == pytest.approx(expected, rel=1e-12)
+    assert np.isnan(r.relative_lift)
