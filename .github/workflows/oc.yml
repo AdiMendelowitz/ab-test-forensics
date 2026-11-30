@@ -4,12 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       case:
-        description: "Case passed to abf oc (case02 is absent: abf oc case02 rejects --max-seconds)"
+        description: "Case passed to abf oc, or case03-fit for the surrogate refit (case02 is absent: abf oc case02 rejects --max-seconds)"
         required: true
         type: choice
         options:
           - case01
           - case01-rollout
+          - case03-fit
       replicates:
         description: "Replicates B, an integer from 2 to 5000"
         required: true
@@ -20,6 +21,11 @@ on:
         required: true
         type: string
         default: "600"
+      source_url:
+        description: "case03-fit only: https URL of time_series_60min_singleindex.csv of OPSD version 2020-10-06"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -43,10 +49,11 @@ jobs:
           CASE: ${{ inputs.case }}
           B: ${{ inputs.replicates }}
           MAXS: ${{ inputs.max_seconds }}
+          SOURCE_URL: ${{ inputs.source_url }}
         run: |
           set -eu
           case "$CASE" in
-            case01|case01-rollout) ;;
+            case01|case01-rollout|case03-fit) ;;
             *) echo "refused: case '$CASE' is not an allowed case"; exit 1 ;;
           esac
           check_int() {
@@ -62,12 +69,28 @@ jobs:
           }
           check_int replicates "$B" 2 5000
           check_int max_seconds "$MAXS" 60 20000
+          if [ "$CASE" = "case03-fit" ]; then
+            want="https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv"
+            if [ "$SOURCE_URL" != "$want" ]; then echo "refused: source_url is not the OPSD 2020-10-06 package file"; exit 1; fi
+            echo "ok: source_url accepted"
+          fi
       - name: Run abf oc
+        if: inputs.case != 'case03-fit'
         env:
           CASE: ${{ inputs.case }}
           B: ${{ inputs.replicates }}
           MAXS: ${{ inputs.max_seconds }}
         run: uv run abf oc "$CASE" --replicates "$B" --max-seconds "$MAXS"
+      - name: Refit the Case 03 surrogate
+        if: inputs.case == 'case03-fit'
+        timeout-minutes: 20
+        shell: bash
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+        run: |
+          set -euo pipefail
+          uv run python scripts/fetch_opsd.py --year 2018 --source "$SOURCE_URL" --out "$RUNNER_TEMP/opsd" --manifest "$RUNNER_TEMP/case03-fetched.json" | tee fit.log
+          uv run python scripts/fit_surrogate_case03.py --slice "$RUNNER_TEMP/opsd/opsd_de_load_2018.csv" --fetched-manifest "$RUNNER_TEMP/case03-fetched.json" | tee -a fit.log
       - name: Hash the changed results files
         id: hash
         if: always()
@@ -82,6 +105,7 @@ jobs:
               printf '%s\n' "$f" >> oc-upload.txt
             fi
           done < oc-changed.txt
+          if [ -f fit.log ]; then printf '%s\n' fit.log >> oc-upload.txt; fi
           printf '%s\n' oc-artefacts.sha256 >> oc-upload.txt
           cat oc-artefacts.sha256
           {
