@@ -17,6 +17,7 @@ CASES = {
     "case01": "01_lost_logs_found_lift",
     "case01-rollout": "01_lost_logs_found_lift/rollout",
     "case02": "02_metric_that_told_two_stories",
+    "case03": "03_when_time_becomes_the_unit",
 }
 
 
@@ -36,9 +37,14 @@ def load_config(root: Path, case: str) -> dict:
 
 
 def cmd_simulate(root: Path, case: str, seed: int | None, *, synthetic: bool = False) -> int:
-    if synthetic and case != "case02":
-        print("--synthetic is supported only by abf simulate case02", file=sys.stderr)
+    if synthetic and case not in ("case02", "case03"):
+        print(
+            "--synthetic is supported only by abf simulate case02 and case03",
+            file=sys.stderr,
+        )
         return 2
+    if case == "case03":
+        return _cmd_simulate_case03(root, seed, synthetic=synthetic)
     if case == "case02":
         return _cmd_simulate_case02(root, case, seed, synthetic=synthetic)
     if case == "case01-rollout":
@@ -65,6 +71,12 @@ def cmd_simulate(root: Path, case: str, seed: int | None, *, synthetic: bool = F
 
 def cmd_run(root: Path, case: str) -> int:
     """Execute the case notebook headless, in place, so the committed copy carries outputs."""
+    if case == "case03":
+        print(
+            "abf run case03 is not available yet: only abf simulate case03 --synthetic exists",
+            file=sys.stderr,
+        )
+        return 2
     import subprocess
 
     if case == "case01-rollout":
@@ -220,6 +232,12 @@ def cmd_oc(
     is checked between units, after at least one unit has been computed in the invocation, so
     every invocation makes progress and a run can overshoot the budget by one unit.
     """
+    if case == "case03":
+        print(
+            "abf oc case03 is not available yet: only abf simulate case03 --synthetic exists",
+            file=sys.stderr,
+        )
+        return 2
     if case == "case01-rollout":
         from abforensics.simulation import rollout_commands
 
@@ -452,6 +470,31 @@ def _cmd_simulate_case02(root, case, seed, *, synthetic=False):
     return 0
 
 
+def _cmd_simulate_case03(root, seed, *, synthetic=False):
+    from abforensics.simulation.surrogate_case03 import SURROGATE_SEED, write_synthetic
+
+    if not synthetic:
+        print("abf simulate case03 runs only with --synthetic for now", file=sys.stderr)
+        return 2
+    try:
+        manifest = write_synthetic(root, SURROGATE_SEED if seed is None else seed)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    print(
+        f"case03: simulated seed={manifest['seed']} burn_in={manifest['burn_in_hours']} "
+        f"wrote data/generated/case03_synthetic/ (load={manifest['rows']:,})"
+    )
+    acf = manifest["residual_acf"]
+    head = f"residual ACF of the AR({manifest['p']}) fit on the 2018 slice: "
+    if acf is None:
+        print(head + "not computed, the 2018 slice is absent or differs from the fitted one")
+    else:
+        print(head + f"lag 24 = {acf['lag_24']:.4f}, lag 168 = {acf['lag_168']:.4f} (n={acf['n']})")
+    print("simulated manifest: data/generated/case03_synthetic/manifest.json")
+    return 0
+
+
 def _cmd_oc_case02(
     root, case, *, replicates, sweep_replicates, seed, jobs, max_seconds, sweeps=False
 ):
@@ -625,7 +668,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--synthetic",
         action="store_true",
-        help="simulate case02: generate simulated data without the raw download",
+        help="simulate case02 or case03: generate simulated data without the raw download",
     )
     parser.add_argument(
         "--seed",
@@ -660,8 +703,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.synthetic and (args.command != "simulate" or args.case != "case02"):
-        print("--synthetic is supported only by abf simulate case02", file=sys.stderr)
+    if args.synthetic and (args.command != "simulate" or args.case not in ("case02", "case03")):
+        print(
+            "--synthetic is supported only by abf simulate case02 and case03",
+            file=sys.stderr,
+        )
         return 2
     if args.sweeps:
         if args.command != "oc" or args.case != "case02":
