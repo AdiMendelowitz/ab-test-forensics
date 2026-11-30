@@ -1,0 +1,537 @@
+case	token	readme_line	source_kind	artefact	locator	status	source_shown
+case02	0.0904	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 8	matched	1 E2: ratio of totals 0.090364 0.053656 0.049280 0.058051
+case02	0.0952	5	unmatched			unmatched	no artefact value rounds to this token
+case02	0.001	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 3	matched	SRM check at assignment level: compatible with planned allocation. control=57,381 (expecte
+case02	+5.37%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 2	matched	e2_naive: relative lift +0.05366, 95% interval (+0.05071, +0.05661), p = 1.058e-292
+case02	95%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 2	matched	e2_naive: relative lift +0.05366, 95% interval (+0.05071, +0.05661), p = 1.058e-292
+case02	+5.07%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 2	matched	e2_naive: relative lift +0.05366, 95% interval (+0.05071, +0.05661), p = 1.058e-292
+case02	+5.66%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 2	matched	e2_naive: relative lift +0.05366, 95% interval (+0.05071, +0.05661), p = 1.058e-292
+case02	1.49	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 24 output 0 line 1	matched	On this draw the user-level interval was 1.49 times as wide as the dashboard's interval.
+case02	170.8	5	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	161.7	5	unmatched			unmatched	no artefact value rounds to this token
+case02	−5.29%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 1	matched	inviews_per_user: relative lift -0.05293, 95% interval (-0.06596, -0.03972), p = 1.54e-14
+case02	15.43	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	15.40	5	unmatched			unmatched	no artefact value rounds to this token
+case02	−0.21%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	95%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 0	matched	e1: relative lift -0.00211, 95% interval (-0.01530, +0.01125), p = 0.7551
+case02	−1.53%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	+1.12%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	+0.5%	5	csv-cell	results/case02/oc_rule.csv	row 3 column row3_mc_se	matched	0.004659922209651143
+case02	+5%	5	csv-cell	results/case02/oc_rule.csv	row 3 column row5	matched	0.0455
+case02	−9.82%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 17 output 0 line 0	matched	guardrail: relative lift -0.09820, 95% interval (-0.11787, -0.07808), p = 5.147e-20
+case02	95%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 17 output 0 line 0	matched	guardrail: relative lift -0.09820, 95% interval (-0.11787, -0.07808), p = 5.147e-20
+case02	−11.79%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 17 output 0 line 0	matched	guardrail: relative lift -0.09820, 95% interval (-0.11787, -0.07808), p = 5.147e-20
+case02	−7.81%	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 17 output 0 line 0	matched	guardrail: relative lift -0.09820, 95% interval (-0.11787, -0.07808), p = 5.147e-20
+case02	20261002	5	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 1	matched	case seed: 20261002
+case02	400	10	json-key	results/case02/aa_splits_small.json	key aa_splits.splits	matched	400
+case02	5%	10	json-key	results/case02/aa_splits_small.json	key aa_splits.delta_method_reject_rate	matched	0.045
+case02	16.8%	10	json-key	results/case02/aa_splits_small.json	key aa_splits.naive_reject_rate	matched	0.1675
+case02	7,570	10	unmatched			unmatched	no artefact value rounds to this token
+case02	1.9	10	json-key	results/case02/aa_splits_small.json	key aa_splits.naive_reject_rate_mc_se	matched	0.018671083926756905
+case02	4.5%	10	json-key	results/case02/aa_splits_small.json	key aa_splits.delta_method_reject_rate	matched	0.045
+case02	1.0	10	unmatched			unmatched	bracketed value is not in the standard-error column of its partner
+case02	0.961	10	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 11	matched	10 D story 0.9610 0.004329 2000
+case02	2,000	10	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 11	matched	10 D story 0.9610 0.004329 2000
+case02	0.0043	10	json-key	results/case02/oc_meta.json	key story_rate_D.mc_se	matched	0.004328914413568374
+case02	2.44%	10	csv-cell	results/case02/oc_truths.csv	row 3 column expected_relative_lift_clicks_per_user	matched	-0.024399712529356687
+case02	+2.5%	10	csv-cell	results/case02/oc_truths.csv	row 4 column expected_relative_lift_clicks_per_user	matched	0.025000000000000133
+case02	−0.001%	10	csv-cell	results/case02/oc_truths.csv	row 5 column expected_relative_lift_clicks_per_user	matched	-9.70561329727282e-06
+case02	+3%	10	unmatched			unmatched	weak evidence: evidence 1.5 bits (value 1.0, mates 0.0, pair 0.0, words 0.5)
+case02	20261002	10	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 1	matched	case seed: 20261002
+case02	1.5	14	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 24 output 0 line 1	matched	On this draw the user-level interval was 1.49 times as wide as the dashboard's interval.
+case02	1.5	16	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 24 output 0 line 1	matched	On this draw the user-level interval was 1.49 times as wide as the dashboard's interval.
+case02	1.48	16	json-key	results/case02/aa_splits_small.json	key aa_splits.se_ratio_median	matched	1.48
+case02	400	16	json-key	results/case02/aa_splits_small.json	key aa_splits.splits	matched	400
+case02	7,570	16	unmatched			unmatched	no artefact value rounds to this token
+case02	1.49	16	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 0	matched	delta / naive relative interval width: 1.49
+case02	16.5%	16	csv-cell	results/case02/oc_scenarios.csv	row 2 column rejection	matched	0.165
+case02	57,600	16	csv-cell	results/case02/oc_sweep_size.csv	row 61 column size_per_arm	matched	57600
+case02	0.8	16	csv-cell	results/case02/oc_scenarios.csv	row 2 column rejection_mc_se	matched	0.008299849396224006
+case02	1.41	16	unmatched			unmatched	no artefact value rounds to this token
+case02	1.36	16	unmatched			unmatched	no artefact value rounds to this token
+case02	1.47	16	unmatched			unmatched	no artefact value rounds to this token
+case02	1.41	16	unmatched			unmatched	no artefact value rounds to this token
+case02	1.41	16	unmatched			unmatched	no artefact value rounds to this token
+case02	1.48	18	json-key	results/case02/aa_splits_small.json	key aa_splits.se_ratio_median	matched	1.48
+case02	16.8%	18	json-key	results/case02/aa_splits_small.json	key aa_splits.naive_reject_rate	matched	0.1675
+case02	1.9	18	json-key	results/case02/aa_splits_small.json	key aa_splits.naive_reject_rate_mc_se	matched	0.018671083926756905
+case02	1.42	18	unmatched			unmatched	no artefact value rounds to this token
+case02	1.30	18	unmatched			unmatched	no artefact value rounds to this token
+case02	1.56	18	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case02	1.48	18	json-key	results/case02/aa_splits_small.json	key aa_splits.se_ratio_median	matched	1.48
+case02	16.5%	18	csv-cell	results/case02/oc_scenarios.csv	row 2 column rejection	matched	0.165
+case02	1.41	18	unmatched			unmatched	no artefact value rounds to this token
+case02	1.36	18	unmatched			unmatched	no artefact value rounds to this token
+case02	1.47	18	unmatched			unmatched	no artefact value rounds to this token
+case02	1.48	18	json-key	results/case02/aa_splits_small.json	key aa_splits.se_ratio_median	matched	1.48
+case02	1.48	18	json-key	results/case02/aa_splits_small.json	key aa_splits.se_ratio_median	matched	1.48
+case02	18.5%	18	csv-cell	results/case02/oc_sweep_size.csv	row 93 column rejection	matched	0.185
+case02	95%	18	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case02	14.9%	18	csv-cell	results/case02/oc_scenarios.csv	row 2 column rejection_ci_low	matched	0.14898274372866133
+case02	18.2%	18	csv-cell	results/case02/oc_scenarios.csv	row 2 column rejection_ci_high	matched	0.18200573851368598
+case02	1.47	20	unmatched			unmatched	no artefact value rounds to this token
+case02	1.45	20	unmatched			unmatched	no artefact value rounds to this token
+case02	1.49	20	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 24 output 0 line 1	matched	On this draw the user-level interval was 1.49 times as wide as the dashboard's interval.
+case02	1.472	20	unmatched			unmatched	no artefact value rounds to this token
+case02	18.3%	20	unmatched			unmatched	no artefact value rounds to this token
+case02	2,000	20	csv-cell	results/case02/oc_scenarios.csv	row 3 column B	matched	2000
+case02	16.3%	20	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	16.5%	20	csv-cell	results/case02/oc_scenarios.csv	row 2 column rejection	matched	0.165
+case02	0.97	20	csv-cell	results/case02/oc_scenarios.csv	row 29 column coverage_ci_high	matched	0.9659139254068492
+case02	0.015	20	csv-cell	results/case02/oc_sweep_size.csv	row 36 column ship_rate_mc_se	matched	0.014518815378673288
+case02	1.8	20	unmatched			unmatched	weak evidence: evidence 1.0 bits (value 1.0, mates 0.0, pair 0.0, words 0.0)
+case02	1	20	csv-cell	results/case02/oc_scenarios.csv	row 29 column rejection	matched	1.0
+case02	2,000	20	csv-cell	results/case02/oc_scenarios.csv	row 29 column B	matched	2000
+case02	1.5	22	json-key	results/case02/aa_splits_small.json	key aa_splits.se_ratio_median	matched	1.48
+case02	1.48	22	json-key	results/case02/aa_splits_small.json	key aa_splits.se_ratio_median	matched	1.48
+case02	400	22	json-key	results/case02/aa_splits_small.json	key aa_splits.splits	matched	400
+case02	1.49	22	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 24 output 0 line 1	matched	On this draw the user-level interval was 1.49 times as wide as the dashboard's interval.
+case02	15,143	26	csv-cell	results/case02/oc_sweep_size.csv	row 21 column size_per_arm	matched	15143
+case02	15,143	32	csv-cell	results/case02/oc_sweep_runtime.csv	row 6 column size_per_arm	matched	15143
+case02	15.43	41	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	15.40	41	unmatched			unmatched	no artefact value rounds to this token
+case02	0.0904	42	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 8	matched	1 E2: ratio of totals 0.090364 0.053656 0.049280 0.058051
+case02	0.0952	42	unmatched			unmatched	no artefact value rounds to this token
+case02	0.1012	43	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 9	matched	2 E3: mean user rate 0.101212 0.043332 0.039053 0.047628
+case02	0.1056	43	unmatched			unmatched	no artefact value rounds to this token
+case02	95%	53	csv-cell	results/case02/oc_scenarios.csv	row 25 column coverage	matched	0.9455
+case02	0	53	csv-cell	results/case02/oc_scenarios.csv	row 25 column rejection_mc_se	matched	0.0
+case02	+0.5%	54	csv-cell	results/case02/oc_scenarios.csv	row 25 column coverage_mc_se	matched	0.005075911248239078
+case02	+0.5%	55	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 23 output 0 line 0	matched	Decision row 5: Do not ship: the engagement gain is not shown to exceed the +0.5% floor
+case02	+0.5%	57	csv-cell	results/case02/oc_rule.csv	row 3 column row3_mc_se	matched	0.004659922209651143
+case02	+5%	57	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 17 output 0 line 2	matched	negative-feedback verdict at +5%: pass
+case02	95%	57	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 2	matched	e2_naive: relative lift +0.05366, 95% interval (+0.05071, +0.05661), p = 1.058e-292
+case02	95%	57	unmatched			unmatched	weak evidence: evidence 2.1 bits (value 0.8, mates 1.3, pair 0.0, words 0.0)
+case02	2.5%	57	csv-cell	results/case02/oc_truths.csv	row 4 column expected_relative_lift_clicks_per_user	matched	0.025000000000000133
+case02	+0.5%	57	csv-cell	results/case02/oc_rule.csv	row 3 column row3_mc_se	matched	0.004659922209651143
+case02	15,143	63	json-key	results/case02/aa_splits_small.json	key aa_splits.users	matched	15143
+case02	2,585,747	63	unmatched			unmatched	no artefact value rounds to this token
+case02	233,763	63	unmatched			unmatched	no artefact value rounds to this token
+case02	7	63	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	0.15	63	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 0.6, mates 0.0, pair 0.0, words 0.5)
+case02	0.025	63	csv-cell	results/case02/oc_truths.csv	row 4 column expected_relative_lift_clicks_per_user	matched	0.025000000000000133
+case02	5	65	unmatched			unmatched	weak evidence: evidence 2.4 bits (value 1.2, mates 1.2, pair 0.0, words 0.0)
+case02	1,000	65	csv-cell	results/case02/oc_sweep_heterogeneity.csv	row 2 column B	matched	1000
+case02	5	65	unmatched			unmatched	weak evidence: evidence 2.4 bits (value 1.2, mates 1.2, pair 0.0, words 0.0)
+case02	7	65	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	0.000	65	unmatched			unmatched	weak evidence: evidence 1.7 bits (value 0.7, mates 0.0, pair 0.0, words 1.0)
+case02	115,200	67	csv-cell	results/case02/oc_sweep_runtime.csv	row 18 column total_draws	matched	115200
+case02	15,143	67	csv-cell	results/case02/oc_sweep_runtime.csv	row 6 column size_per_arm	matched	15143
+case02	3.80	67	unmatched			unmatched	no artefact value rounds to this token
+case02	15,143	67	csv-cell	results/case02/oc_sweep_runtime.csv	row 6 column size_per_arm	matched	15143
+case02	9.2	69	unmatched			unmatched	no artefact value rounds to this token
+case02	7	69	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	84.5%	69	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	0.167	69	unmatched			unmatched	no artefact value rounds to this token
+case02	0.385	69	unmatched			unmatched	no artefact value rounds to this token
+case02	0.0444	69	unmatched			unmatched	no artefact value rounds to this token
+case02	0.49	69	unmatched			unmatched	no artefact value rounds to this token
+case02	−0.126	69	unmatched			unmatched	no artefact value rounds to this token
+case02	1,218	69	unmatched			unmatched	no artefact value rounds to this token
+case02	168	69	unmatched			unmatched	no artefact value rounds to this token
+case02	9.2	69	unmatched			unmatched	no artefact value rounds to this token
+case02	−0.126	69	unmatched			unmatched	no artefact value rounds to this token
+case02	−0.001%	69	csv-cell	results/case02/oc_truths.csv	row 5 column expected_relative_lift_clicks_per_user	matched	-9.70561329727282e-06
+case02	−1.29%	69	csv-cell	results/case02/oc_scenarios.csv	row 38 column true_effect	matched	-0.01290820189679287
+case02	0.5%	71	csv-cell	results/case02/oc_rule.csv	row 3 column row3_mc_se	matched	0.004659922209651143
+case02	+5%	71	csv-cell	results/case02/oc_scenarios.csv	row 37 column true_effect	matched	0.04574053450013116
+case02	0.992	71	csv-cell	results/case02/oc_rule.csv	row 2 column guardrail_pass_5	matched	0.992
+case02	2,000	71	csv-cell	results/case02/oc_rule.csv	row 2 column B	matched	2000
+case02	0.0020	71	csv-cell	results/case02/oc_rule.csv	row 2 column guardrail_pass_5_mc_se	matched	0.001991983935678198
+case02	+3%	71	csv-cell	results/case02/oc_rule.csv	row 2 column row3	matched	0.0335
+case02	0.7525	71	csv-cell	results/case02/oc_rule.csv	row 2 column guardrail_pass_3	matched	0.7525
+case02	0.0096	71	csv-cell	results/case02/oc_rule.csv	row 2 column guardrail_pass_3_mc_se	matched	0.009649967616525975
+case02	57,600	71	csv-cell	results/case02/oc_sweep_size.csv	row 58 column size_per_arm	matched	57600
+case02	+0.5%	75	csv-cell	results/case02/oc_rule.csv	row 3 column row3_mc_se	matched	0.004659922209651143
+case02	64,100	75	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[5]	matched	64100
+case02	57,600	75	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[4]	matched	57600
+case02	0.15	75	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 0.8, mates 0.0, pair 0.0, words 0.5)
+case02	0.001	77	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 3	matched	SRM check at assignment level: compatible with planned allocation. control=57,381 (expecte
+case02	0.975	77	unmatched			unmatched	no artefact value rounds to this token
+case02	200	77	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column B	matched	200
+case02	1.1	77	csv-cell	results/case02/oc_sweep_size.csv	row 77 column ship_rate_mc_se	matched	0.011037934589405756
+case02	0.962	77	csv-cell	results/case02/oc_rule.csv	row 5 column row5	matched	0.962
+case02	2,000	77	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 11	matched	10 D story 0.9610 0.004329 2000
+case02	0.0043	77	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 11	matched	10 D story 0.9610 0.004329 2000
+case02	0.961	77	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 11	matched	10 D story 0.9610 0.004329 2000
+case02	0.0043	77	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 11	matched	10 D story 0.9610 0.004329 2000
+case02	0.15	77	unmatched			unmatched	weak evidence: evidence 1.5 bits (value 1.0, mates 0.0, pair 0.0, words 0.5)
+case02	20261002	77	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 1	matched	case seed: 20261002
+case02	0.001	81	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 3	matched	SRM check at assignment level: compatible with planned allocation. control=57,381 (expecte
+case02	57,381	81	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 3	matched	SRM check at assignment level: compatible with planned allocation. control=57,381 (expecte
+case02	57,819	81	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 3	matched	SRM check at assignment level: compatible with planned allocation. control=57,381 (expecte
+case02	57,600	81	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 3	matched	SRM check at assignment level: compatible with planned allocation. control=57,381 (expecte
+case02	1.67	81	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 3	matched	SRM check at assignment level: compatible with planned allocation. control=57,381 (expecte
+case02	0.197	81	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 3	matched	SRM check at assignment level: compatible with planned allocation. control=57,381 (expecte
+case02	21	81	unmatched			unmatched	no artefact value rounds to this token
+case02	19.1	81	unmatched			unmatched	no artefact value rounds to this token
+case02	1.78	81	unmatched			unmatched	no artefact value rounds to this token
+case02	5.29%	85	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 1	matched	inviews_per_user: relative lift -0.05293, 95% interval (-0.06596, -0.03972), p = 1.54e-14
+case02	95%	85	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 1	matched	inviews_per_user: relative lift -0.05293, 95% interval (-0.06596, -0.03972), p = 1.54e-14
+case02	−6.60%	85	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 1	matched	inviews_per_user: relative lift -0.05293, 95% interval (-0.06596, -0.03972), p = 1.54e-14
+case02	−3.97%	85	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 1	matched	inviews_per_user: relative lift -0.05293, 95% interval (-0.06596, -0.03972), p = 1.54e-14
+case02	−39.7	85	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 13	matched	9 10 484.327568 444.592478 -39.735091 -51.308497 -28.161684
+case02	−51.3	85	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 13	matched	9 10 484.327568 444.592478 -39.735091 -51.308497 -28.161684
+case02	−28.2	85	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 13	matched	9 10 484.327568 444.592478 -39.735091 -51.308497 -28.161684
+case02	+5.37%	89	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 2	matched	e2_naive: relative lift +0.05366, 95% interval (+0.05071, +0.05661), p = 1.058e-292
+case02	+4.93%	89	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 4	matched	e2_delta: relative lift +0.05366, 95% interval (+0.04928, +0.05805), p = 1.166e-133
+case02	+5.81%	89	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 4	matched	e2_delta: relative lift +0.05366, 95% interval (+0.04928, +0.05805), p = 1.166e-133
+case02	1.49	89	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 24 output 0 line 1	matched	On this draw the user-level interval was 1.49 times as wide as the dashboard's interval.
+case02	+5.07%	89	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 2	matched	e2_naive: relative lift +0.05366, 95% interval (+0.05071, +0.05661), p = 1.058e-292
+case02	+5.66%	89	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 2	matched	e2_naive: relative lift +0.05366, 95% interval (+0.05071, +0.05661), p = 1.058e-292
+case02	+0.5%	93	csv-cell	results/case02/oc_rule.csv	row 3 column row3_mc_se	matched	0.004659922209651143
+case02	95%	95	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case02	+5.23%	97	csv-cell	results/case02/oc_truths.csv	row 5 column expected_relative_lift_ctr	matched	0.052341982867662784
+case02	+5.37%	97	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 13	matched	1 e2_delta 0.053656 0.049280 0.058051 0.008771 1.000000
+case02	+4.93%	97	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 13	matched	1 e2_delta 0.053656 0.049280 0.058051 0.008771 1.000000
+case02	+5.81%	97	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 11 output 0 line 13	matched	1 e2_delta 0.053656 0.049280 0.058051 0.008771 1.000000
+case02	+4.64%	98	csv-cell	results/case02/oc_truths.csv	row 5 column expected_relative_lift_user_rate	matched	0.046360593484719326
+case02	+4.33%	98	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 3	matched	e3: relative lift +0.04333, 95% interval (+0.03905, +0.04763), p = 1.242e-90
+case02	+3.91%	98	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 3	matched	e3: relative lift +0.04333, 95% interval (+0.03905, +0.04763), p = 1.242e-90
+case02	+4.76%	98	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 3	matched	e3: relative lift +0.04333, 95% interval (+0.03905, +0.04763), p = 1.242e-90
+case02	−0.001%	99	csv-cell	results/case02/oc_truths.csv	row 5 column expected_relative_lift_clicks_per_user	matched	-9.70561329727282e-06
+case02	−0.21%	99	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	−1.53%	99	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	+1.12%	99	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	−4.97%	100	csv-cell	results/case02/oc_truths.csv	row 5 column expected_relative_lift_inviews_per_user	matched	-0.04974779048375544
+case02	−5.29%	100	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 2	matched	ABF_RESULT inviews_per_user -0.05293058031137843 -0.0659557321288381 -0.0397237940835341
+case02	−6.60%	100	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 2	matched	ABF_RESULT inviews_per_user -0.05293058031137843 -0.0659557321288381 -0.0397237940835341
+case02	−3.97%	100	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 2	matched	ABF_RESULT inviews_per_user -0.05293058031137843 -0.0659557321288381 -0.0397237940835341
+case02	−8.94%	101	csv-cell	results/case02/oc_truths.csv	row 5 column expected_relative_lift_feedback_per_user	matched	-0.08937907347310814
+case02	−9.82%	101	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 17 output 0 line 0	matched	guardrail: relative lift -0.09820, 95% interval (-0.11787, -0.07808), p = 5.147e-20
+case02	−11.79%	101	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 17 output 0 line 0	matched	guardrail: relative lift -0.09820, 95% interval (-0.11787, -0.07808), p = 5.147e-20
+case02	−7.81%	101	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 17 output 0 line 0	matched	guardrail: relative lift -0.09820, 95% interval (-0.11787, -0.07808), p = 5.147e-20
+case02	+2.5%	103	csv-cell	results/case02/oc_truths.csv	row 4 column expected_relative_lift_clicks_per_user	matched	0.025000000000000133
+case02	2.67%	103	csv-cell	results/case02/oc_truths.csv	row 3 column expected_relative_lift_ctr	matched	0.026675105514675
+case02	2.44%	103	csv-cell	results/case02/oc_truths.csv	row 3 column expected_relative_lift_clicks_per_user	matched	-0.024399712529356687
+case02	−0.82	103	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 19 output 0 line 10	matched	9 10 46.270440 45.447205 5724 5796 -0.823235 -1.764870 0.118399
+case02	−1.76	103	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 19 output 0 line 10	matched	9 10 46.270440 45.447205 5724 5796 -0.823235 -1.764870 0.118399
+case02	+0.12	103	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 19 output 0 line 10	matched	9 10 46.270440 45.447205 5724 5796 -0.823235 -1.764870 0.118399
+case02	2,000	107	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column B	matched	2000
+case02	57,600	107	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column n_per_arm	matched	57600
+case02	52,500	107	csv-cell	results/case02/oc_sweep_runtime.csv	row 16 column size_per_arm	matched	52500
+case02	105,000	107	csv-cell	results/case02/oc_sweep_runtime.csv	row 16 column total_draws	matched	105000
+case02	500	107	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case02	20261003	107	json-key	results/case02/oc_meta.json	key oc_seed	matched	20261003
+case02	0	111	unmatched			unmatched	table cell with no table-level support: evidence 3.0 bits (value 0.7, mates 0.7, pair 0.0, words 1.5)
+case02	0	111	unmatched			unmatched	table cell with no table-level support: evidence 3.0 bits (value 0.7, mates 0.7, pair 0.0, words 1.5)
+case02	16.5%	111	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 1	matched	0 A naive_e2 rejection 0.1650 0.008300 2000
+case02	0.83	111	csv-cell	results/case02/oc_scenarios.csv	row 2 column coverage_mc_se	matched	0.008299849396224006
+case02	5.0%	111	csv-cell	results/case02/oc_scenarios.csv	row 6 column rejection	matched	0.0495
+case02	0.49	111	csv-cell	results/case02/oc_scenarios.csv	row 6 column coverage_mc_se	matched	0.004850244839180801
+case02	5.0%	111	csv-cell	results/case02/oc_scenarios.csv	row 6 column rejection	matched	0.0495
+case02	0.49	111	csv-cell	results/case02/oc_scenarios.csv	row 6 column coverage_mc_se	matched	0.004850244839180801
+case02	4.6%	111	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 4	matched	3 A bootstrap_e2 rejection 0.0460 0.009368 500
+case02	500	111	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 6	matched	5 A welch_e3 rejection 0.0495 0.004850 2000
+case02	0.94	111	csv-cell	results/case02/oc_scenarios.csv	row 6 column coverage_ci_low	matched	0.9400626838415735
+case02	4.95%	111	csv-cell	results/case02/oc_scenarios.csv	row 6 column rejection	matched	0.0495
+case02	0.49	111	csv-cell	results/case02/oc_scenarios.csv	row 6 column coverage_mc_se	matched	0.004850244839180801
+case02	5.95%	111	csv-cell	results/case02/oc_scenarios.csv	row 8 column rejection	matched	0.0595
+case02	0.53	111	csv-cell	results/case02/oc_scenarios.csv	row 8 column rejection_mc_se	matched	0.005289600646551685
+case02	95.0%	111	csv-cell	results/case02/oc_scenarios.csv	row 8 column coverage_ci_high	matched	0.9500067611955054
+case02	0.49	111	csv-cell	results/case02/oc_scenarios.csv	row 6 column coverage_mc_se	matched	0.004850244839180801
+case02	0.15	112	unmatched			unmatched	table cell with no table-level support: evidence 2.0 bits (value 0.7, mates 0.7, pair 0.0, words 0.5)
+case02	0	112	unmatched			unmatched	table cell with no table-level support: evidence 2.0 bits (value 0.7, mates 0.7, pair 0.0, words 0.5)
+case02	0	112	csv-cell	results/case02/oc_rule.csv	row 3 column row1	matched	0.0
+case02	0.9545	112	csv-cell	results/case02/oc_rule.csv	row 3 column row3	matched	0.9545
+case02	0.0047	112	csv-cell	results/case02/oc_rule.csv	row 3 column row3_mc_se	matched	0.004659922209651143
+case02	0	113	unmatched			unmatched	table cell with no table-level support: evidence 2.4 bits (value 0.6, mates 1.3, pair 0.0, words 0.5)
+case02	0.025	113	csv-cell	results/case02/oc_sweep_size.csv	row 49 column true_effect	matched	0.025000000000000133
+case02	0.814	113	json-key	results/case02/oc_meta.json	key joint_ship_rate_check.rate	matched	0.814
+case02	0.0087	113	json-key	results/case02/oc_meta.json	key joint_ship_rate_check.mc_se	matched	0.008700689627839854
+case02	0.15	114	unmatched			unmatched	table cell with no table-level support: evidence 2.0 bits (value 0.7, mates 1.3, pair 0.0, words 0.0)
+case02	0.025	114	results-column	results/case02/oc_sweep_size.csv	row 49 column true_effect	matched	0.025000000000000133
+case02	0.962	114	csv-cell	results/case02/oc_scenarios.csv	row 16 column coverage_ci_high	matched	0.9623071755847303
+case02	0.0043	114	unmatched			unmatched	table cell with no table-level support: evidence 3.6 bits (value 0.8, mates 1.3, pair 1.0, words 0.5)
+case02	52,500	115	csv-cell	results/case02/oc_sweep_size.csv	row 48 column size_per_arm	matched	52500
+case02	0	115	csv-cell	results/case02/oc_sweep_size.csv	row 48 column rejection_mc_se	matched	0.0
+case02	0.025	115	results-column	results/case02/oc_sweep_size.csv	row 48 column true_effect	matched	0.025000000000000133
+case02	0.7575	115	csv-cell	results/case02/oc_rule.csv	row 6 column row4	matched	0.7575
+case02	0.0096	115	csv-cell	results/case02/oc_rule.csv	row 6 column row4_mc_se	matched	0.00958367753005077
+case02	0.15	116	unmatched			unmatched	table cell with no table-level support: evidence 3.4 bits (value 0.6, mates 1.3, pair 0.0, words 1.5)
+case02	0.025	116	csv-cell	results/case02/oc_sweep_size.csv	row 49 column true_effect	matched	0.025000000000000133
+case02	−1.29%	116	csv-cell	results/case02/oc_scenarios.csv	row 38 column true_effect	matched	-0.01290820189679287
+case02	0.5175	116	csv-cell	results/case02/oc_rule.csv	row 7 column row5	matched	0.5175
+case02	0.4825	116	csv-cell	results/case02/oc_rule.csv	row 7 column row3	matched	0.4825
+case02	0.0112	116	csv-cell	results/case02/oc_rule.csv	row 7 column row3_mc_se	matched	0.011173489830845151
+case02	57,600	118	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[4]	matched	57600
+case02	15,143	118	csv-cell	results/case02/oc_sweep_runtime.csv	row 9 column size_per_arm	matched	15143
+case02	+0.5%	118	csv-cell	results/case02/oc_sweep_size.csv	row 87 column ship_rate_mc_se	matched	0.005032295698784007
+case02	0.80	118	csv-cell	results/case02/oc_sweep_size.csv	row 87 column coverage_ci_low	matched	0.800003174430663
+case02	+2.5%	118	csv-cell	results/case02/oc_sweep_size.csv	row 87 column true_effect	matched	0.025000000000000133
+case02	64,100	118	csv-cell	results/case02/oc_sweep_size.csv	row 73 column size_per_arm	matched	64100
+case02	0.800	118	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case02	57,600	118	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column n_per_arm	matched	57600
+case02	0.992	118	csv-cell	results/case02/oc_rule.csv	row 4 column guardrail_pass_5	matched	0.992
+case02	0.822	118	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column ship_rule_rate	matched	0.8215
+case02	0.815	118	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	0.814	118	csv-cell	results/case02/oc_rule.csv	row 4 column row4	matched	0.814
+case02	1,984	118	unmatched			unmatched	no artefact value rounds to this token
+case02	2,000	118	csv-cell	results/case02/oc_scenarios.csv	row 8 column B	matched	2000
+case02	1,644	118	unmatched			unmatched	no artefact value rounds to this token
+case02	1,984	118	unmatched			unmatched	no artefact value rounds to this token
+case02	2,000	118	csv-cell	results/case02/oc_scenarios.csv	row 8 column B	matched	2000
+case02	1,628	118	unmatched			unmatched	no artefact value rounds to this token
+case02	1,644	118	unmatched			unmatched	no artefact value rounds to this token
+case02	1,628	118	unmatched			unmatched	no artefact value rounds to this token
+case02	16	118	unmatched			unmatched	no artefact value rounds to this token
+case02	0.8535	118	unmatched			unmatched	no artefact value rounds to this token
+case02	64,100	118	csv-cell	results/case02/oc_sweep_size.csv	row 74 column size_per_arm	matched	64100
+case02	0.80	118	csv-cell	results/case02/oc_sweep_size.csv	row 74 column coverage_ci_low	matched	0.8031539260552609
+case02	0.025	118	csv-cell	results/case02/oc_sweep_size.csv	row 74 column true_effect	matched	0.025000000000000133
+case02	1.41	118	unmatched			unmatched	no artefact value rounds to this token
+case02	52,500	118	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[3]	matched	52500
+case02	0.7575	118	csv-cell	results/case02/oc_rule.csv	row 6 column row4	matched	0.7575
+case02	64,100	118	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[5]	matched	64100
+case02	0.8535	118	unmatched			unmatched	no artefact value rounds to this token
+case02	57,635	118	unmatched			unmatched	no artefact value rounds to this token
+case02	57,600	118	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[4]	matched	57600
+case02	0.814	118	json-key	results/case02/oc_meta.json	key joint_ship_rate_check.rate	matched	0.814
+case02	0.0087	118	json-key	results/case02/oc_meta.json	key joint_ship_rate_check.mc_se	matched	0.008700689627839854
+case02	95%	118	unmatched			unmatched	weak evidence: evidence 2.1 bits (value 0.8, mates 1.3, pair 0.0, words 0.0)
+case02	0.796	118	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	0.831	118	csv-cell	results/case02/oc_scenarios.csv	row 15 column coverage	matched	0.831
+case02	0.8215	118	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column ship_rule_rate	matched	0.8215
+case02	0.0086	118	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column mc_se	matched	0.008562644159370398
+case02	+1.0%	118	unmatched			unmatched	weak evidence: evidence 1.9 bits (value 0.6, mates 1.3, pair 0.0, words 0.0)
+case02	+0.5%	118	csv-cell	results/case02/oc_rule.csv	row 3 column row3_mc_se	matched	0.004659922209651143
+case02	0.110	118	unmatched			unmatched	no artefact value rounds to this token
+case02	57,600	118	csv-cell	results/case02/oc_sweep_size.csv	row 61 column size_per_arm	matched	57600
+case02	1,000	118	csv-cell	results/case02/oc_sweep_size.csv	row 48 column B	matched	1000
+case02	0.754	118	csv-cell	results/case02/oc_sweep_size.csv	row 48 column ship_rate	matched	0.754
+case02	52,500	118	csv-cell	results/case02/oc_sweep_size.csv	row 48 column size_per_arm	matched	52500
+case02	0.858	118	csv-cell	results/case02/oc_sweep_size.csv	row 75 column ship_rate	matched	0.858
+case02	64,100	118	csv-cell	results/case02/oc_sweep_size.csv	row 75 column size_per_arm	matched	64100
+case02	2,000	118	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column B	matched	2000
+case02	2,000	118	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column B	matched	2000
+case02	20261011	118	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column oc_seed	matched	20261011
+case02	20261011	118	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column oc_seed	matched	20261011
+case02	1,000	122	json-key	results/case02/oc_sweep_meta.json	key replicates	matched	1000
+case02	57,600	122	csv-cell	results/case02/oc_sweep_runtime.csv	row 18 column size_per_arm	matched	57600
+case02	0	128	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.heterogeneity_sigma[0]	matched	0.0
+case02	0.2	128	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.heterogeneity_sigma[1]	matched	0.2
+case02	0.4	128	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.heterogeneity_sigma[2]	matched	0.4
+case02	0.6	128	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.heterogeneity_sigma[3]	matched	0.6
+case02	0.8	128	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.heterogeneity_sigma[4]	matched	0.8
+case02	1.0	128	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.heterogeneity_sigma[5]	matched	1.0
+case02	0	128	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.heterogeneity_sigma[0]	matched	0.0
+case02	12.2%	130	results-column	results/case02/oc_sweep_heterogeneity.csv	row 2 column rejection	matched	0.122
+case02	23.4%	130	results-column	results/case02/oc_sweep_heterogeneity.csv	row 8 column rejection	matched	0.234
+case02	42.5%	130	results-column	results/case02/oc_sweep_heterogeneity.csv	row 14 column rejection	matched	0.425
+case02	59.1%	130	results-column	results/case02/oc_sweep_heterogeneity.csv	row 20 column rejection	matched	0.591
+case02	69.2%	130	results-column	results/case02/oc_sweep_heterogeneity.csv	row 26 column rejection	matched	0.692
+case02	74.7%	130	results-column	results/case02/oc_sweep_heterogeneity.csv	row 32 column rejection	matched	0.747
+case02	4.9%	130	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 19 output 0 line 2	matched	1 2 4.874013 4.789899 5699 5821 -0.084114 -0.299732 0.131504
+case02	4.9%	131	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 19 output 0 line 2	matched	1 2 4.874013 4.789899 5699 5821 -0.084114 -0.299732 0.131504
+case02	4.9%	131	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 19 output 0 line 2	matched	1 2 4.874013 4.789899 5699 5821 -0.084114 -0.299732 0.131504
+case02	5.1%	131	results-column	results/case02/oc_sweep_heterogeneity.csv	row 15 column rejection	matched	0.051
+case02	5.3%	131	results-column	results/case02/oc_sweep_heterogeneity.csv	row 21 column rejection	matched	0.053
+case02	5.1%	131	results-column	results/case02/oc_sweep_heterogeneity.csv	row 15 column rejection	matched	0.051
+case02	5.1%	131	results-column	results/case02/oc_sweep_heterogeneity.csv	row 15 column rejection	matched	0.051
+case02	4.9%	131	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 19 output 0 line 2	matched	1 2 4.874013 4.789899 5699 5821 -0.084114 -0.299732 0.131504
+case02	0.25	135	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.tail_dispersion_r[0]	matched	0.25
+case02	0.5	135	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.tail_dispersion_r[1]	matched	0.5
+case02	1	135	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.tail_dispersion_r[2]	matched	1.0
+case02	2	135	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.tail_dispersion_r[3]	matched	2.0
+case02	4	135	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.tail_dispersion_r[4]	matched	4.0
+case02	29.0%	137	results-column	results/case02/oc_sweep_tail.csv	row 2 column rejection	matched	0.29
+case02	20.5%	137	results-column	results/case02/oc_sweep_tail.csv	row 9 column rejection	matched	0.205
+case02	15.5%	137	results-column	results/case02/oc_sweep_tail.csv	row 16 column rejection	matched	0.155
+case02	13.4%	137	results-column	results/case02/oc_sweep_tail.csv	row 22 column rejection	matched	0.134
+case02	12.1%	137	results-column	results/case02/oc_sweep_tail.csv	row 28 column rejection	matched	0.121
+case02	3.9%	138	results-column	results/case02/oc_sweep_tail.csv	row 3 column rejection	matched	0.039
+case02	4.8%	138	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 3	matched	e3: relative lift +0.04333, 95% interval (+0.03905, +0.04763), p = 1.242e-90
+case02	4.5%	138	results-column	results/case02/oc_sweep_tail.csv	row 17 column rejection	matched	0.045
+case02	4.3%	138	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 3	matched	e3: relative lift +0.04333, 95% interval (+0.03905, +0.04763), p = 1.242e-90
+case02	4.7%	138	results-column	results/case02/oc_sweep_tail.csv	row 29 column rejection	matched	0.047
+case02	1,000	140	csv-cell	results/case02/oc_sweep_heterogeneity.csv	row 14 column B	matched	1000
+case02	0.61	140	csv-cell	results/case02/oc_sweep_heterogeneity.csv	row 14 column coverage_ci_high	matched	0.6058796781660467
+case02	1.56	140	csv-cell	results/case02/oc_sweep_heterogeneity.csv	row 14 column rejection_mc_se	matched	0.01563249820086348
+case02	3	140	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 0.8, mates 0.0, pair 0.0, words 1.0)
+case02	0	140	csv-cell	results/case02/oc_sweep_heterogeneity.csv	row 38 column sigma	matched	0.0
+case02	4.9%	140	csv-cell	results/case02/oc_sweep_heterogeneity.csv	row 38 column rejection	matched	0.049
+case02	0	140	csv-cell	results/case02/oc_sweep_heterogeneity.csv	row 38 column sigma	matched	0.0
+case02	96.1%	140	csv-cell	results/case02/oc_sweep_tail.csv	row 3 column coverage	matched	0.961
+case02	0.25	140	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column dispersion_r	matched	0.25
+case02	200	140	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column B	matched	200
+case02	97.0%	140	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column coverage	matched	0.97
+case02	0.25	140	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column dispersion_r	matched	0.25
+case02	95.0%	140	csv-cell	results/case02/oc_sweep_tail.csv	row 12 column coverage	matched	0.95
+case02	0.5	140	csv-cell	results/case02/oc_sweep_tail.csv	row 12 column dispersion_r	matched	0.5
+case02	200	140	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column B	matched	200
+case02	1.2	140	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column coverage_mc_se	matched	0.012062338081814825
+case02	1.5	140	csv-cell	results/case02/oc_sweep_tail.csv	row 12 column coverage_mc_se	matched	0.015411035007422448
+case02	200	144	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column B	matched	200
+case02	10,000	146	results-column	results/case02/oc_sweep_size.csv	row 2 column size_per_arm	matched	10000
+case02	17.2%	146	results-column	results/case02/oc_sweep_size.csv	row 2 column rejection	matched	0.172
+case02	96.5%	146	results-column	results/case02/oc_sweep_size.csv	row 3 column coverage	matched	0.965
+case02	97.0%	146	results-column	results/case02/oc_sweep_size.csv	row 5 column coverage	matched	0.97
+case02	0.028	146	results-column	results/case02/oc_sweep_size.csv	row 9 column ship_rate	matched	0.028
+case02	15,143	147	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[1]	matched	15143
+case02	15.4%	147	results-column	results/case02/oc_sweep_size.csv	row 15 column rejection	matched	0.154
+case02	95.9%	147	results-column	results/case02/oc_sweep_size.csv	row 16 column coverage	matched	0.959
+case02	94.5%	147	results-column	results/case02/oc_sweep_size.csv	row 16 column coverage_ci_low	matched	0.9447875406847007
+case02	0.089	147	results-column	results/case02/oc_sweep_size.csv	row 22 column ship_rate	matched	0.089
+case02	25,000	148	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[2]	matched	25000
+case02	16.5%	148	results-column	results/case02/oc_sweep_size.csv	row 28 column rejection	matched	0.165
+case02	95.7%	148	results-column	results/case02/oc_sweep_size.csv	row 36 column coverage	matched	0.957
+case02	97.0%	148	results-column	results/case02/oc_sweep_size.csv	row 31 column coverage	matched	0.97
+case02	0.302	148	results-column	results/case02/oc_sweep_size.csv	row 36 column ship_rate	matched	0.302
+case02	52,500	149	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[3]	matched	52500
+case02	17.1%	149	results-column	results/case02/oc_sweep_size.csv	row 41 column rejection	matched	0.171
+case02	96.1%	149	results-column	results/case02/oc_sweep_size.csv	row 42 column coverage	matched	0.961
+case02	95.5%	149	results-column	results/case02/oc_sweep_size.csv	row 44 column coverage	matched	0.955
+case02	0.754	149	results-column	results/case02/oc_sweep_size.csv	row 48 column ship_rate	matched	0.754
+case02	57,600	150	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[4]	matched	57600
+case02	16.2%	150	results-column	results/case02/oc_sweep_size.csv	row 54 column rejection	matched	0.162
+case02	95.2%	150	results-column	results/case02/oc_sweep_size.csv	row 55 column coverage	matched	0.952
+case02	95.0%	150	results-column	results/case02/oc_sweep_size.csv	row 57 column coverage	matched	0.95
+case02	0.819	150	results-column	results/case02/oc_sweep_size.csv	row 61 column ship_rate	matched	0.819
+case02	64,100	151	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[5]	matched	64100
+case02	16.8%	151	results-column	results/case02/oc_sweep_size.csv	row 67 column rejection	matched	0.168
+case02	95.3%	151	results-column	results/case02/oc_sweep_size.csv	row 68 column coverage	matched	0.953
+case02	96.5%	151	results-column	results/case02/oc_sweep_size.csv	row 70 column coverage	matched	0.965
+case02	0.858	151	results-column	results/case02/oc_sweep_size.csv	row 74 column ship_rate	matched	0.858
+case02	100,000	152	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[6]	matched	100000
+case02	17.0%	152	results-column	results/case02/oc_sweep_size.csv	row 80 column rejection	matched	0.17
+case02	95.0%	152	results-column	results/case02/oc_sweep_size.csv	row 81 column coverage	matched	0.95
+case02	93.5%	152	results-column	results/case02/oc_sweep_size.csv	row 81 column coverage_ci_low	matched	0.9346095120845064
+case02	0.974	152	results-column	results/case02/oc_sweep_size.csv	row 87 column ship_rate	matched	0.974
+case02	200,000	153	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[7]	matched	200000
+case02	18.5%	153	results-column	results/case02/oc_sweep_size.csv	row 93 column rejection	matched	0.185
+case02	93.6%	153	results-column	results/case02/oc_sweep_size.csv	row 94 column coverage	matched	0.936
+case02	92.5%	153	results-column	results/case02/oc_sweep_size.csv	row 103 column coverage_ci_low	matched	0.9245509269157592
+case02	1.000	153	results-column	results/case02/oc_sweep_size.csv	row 103 column ship_rate	matched	1.0
+case02	15.4%	155	csv-cell	results/case02/oc_sweep_size.csv	row 15 column rejection	matched	0.154
+case02	18.5%	155	csv-cell	results/case02/oc_sweep_size.csv	row 93 column rejection	matched	0.185
+case02	1,000	155	csv-cell	results/case02/oc_sweep_size.csv	row 93 column B	matched	1000
+case02	1.1	155	csv-cell	results/case02/oc_sweep_size.csv	row 15 column rejection_mc_se	matched	0.011414201680362931
+case02	1.2	155	csv-cell	results/case02/oc_sweep_size.csv	row 93 column coverage_mc_se	matched	0.012279047194306243
+case02	93.6%	155	csv-cell	results/case02/oc_sweep_size.csv	row 94 column coverage	matched	0.936
+case02	200,000	155	csv-cell	results/case02/oc_sweep_size.csv	row 94 column size_per_arm	matched	200000
+case02	0.77	155	csv-cell	results/case02/oc_sweep_size.csv	row 94 column coverage_mc_se	matched	0.007739767438366605
+case02	15,143	155	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[1]	matched	15143
+case02	13	155	unmatched			unmatched	no artefact value rounds to this token
+case02	57,600	155	csv-cell	results/case02/oc_sweep_size.csv	row 62 column size_per_arm	matched	57600
+case02	0.819	155	csv-cell	results/case02/oc_sweep_size.csv	row 62 column ship_rate	matched	0.819
+case02	1,000	155	csv-cell	results/case02/oc_sweep_size.csv	row 62 column B	matched	1000
+case02	0.0122	155	csv-cell	results/case02/oc_sweep_size.csv	row 62 column ship_rate_mc_se	matched	0.012175343937647102
+case02	0.814	155	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 10	matched	9 C row4 0.8140 0.008701 2000
+case02	2,000	155	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 10	matched	9 C row4 0.8140 0.008701 2000
+case02	0.0087	155	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 10	matched	9 C row4 0.8140 0.008701 2000
+case02	0.58	155	unmatched			unmatched	weak evidence: evidence 2.3 bits (value 1.3, mates 0.0, pair 0.0, words 1.0)
+case02	0.77	155	csv-cell	results/case02/oc_sweep_size.csv	row 94 column coverage_mc_se	matched	0.007739767438366605
+case02	1.21	155	csv-cell	results/case02/oc_sweep_size.csv	row 5 column coverage_mc_se	matched	0.012062338081814825
+case02	1.86	155	csv-cell	results/case02/oc_sweep_size.csv	row 96 column coverage_mc_se	matched	0.01862458053218917
+case02	200	155	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column B	matched	200
+case02	0.0145	155	csv-cell	results/case02/oc_sweep_size.csv	row 36 column ship_rate_mc_se	matched	0.014518815378673288
+case02	3	157	csv-cell	results/case02/oc_sweep_runtime.csv	row 20 column replicates	matched	3
+case02	57,600	157	csv-cell	results/case02/oc_sweep_runtime.csv	row 20 column size_per_arm	matched	57600
+case02	200,000	157	csv-cell	results/case02/oc_sweep_runtime.csv	row 28 column total_draws	matched	200000
+case02	57,600	159	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[4]	matched	57600
+case02	200,000	159	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[7]	matched	200000
+case02	0.0015	161	unmatched			unmatched	table cell with no table-level support: evidence 1.3 bits (value 0.8, mates 0.0, pair 0.0, words 0.5)
+case02	0.0069	161	unmatched			unmatched	table cell with no table-level support: evidence 1.8 bits (value 1.3, mates 0.0, pair 0.0, words 0.5)
+case02	0.0028	162	unmatched			unmatched	table cell with no table-level support: evidence 1.5 bits (value 1.0, mates 0.0, pair 0.0, words 0.5)
+case02	0.0206	162	unmatched			unmatched	table cell with no table-level support: evidence 1.5 bits (value 1.0, mates 0.0, pair 0.0, words 0.5)
+case02	200	163	csv-cell	results/case02/oc_sweep_tail.csv	row 5 column B	matched	200
+case02	0.43	163	unmatched			unmatched	table cell with no table-level support: evidence 3.3 bits (value 1.0, mates 1.3, pair 0.0, words 1.0)
+case02	2.03	163	unmatched			unmatched	table cell with no table-level support: evidence 3.3 bits (value 1.0, mates 1.3, pair 0.0, words 1.0)
+case02	1,000	164	csv-cell	results/case02/oc_sweep_runtime.csv	row 33 column resamples	matched	1000
+case02	1.67	164	csv-cell	results/case02/oc_sweep_runtime.csv	row 21 column seconds	matched	1.6674629999906756
+case02	9.27	164	csv-cell	results/case02/oc_sweep_runtime.csv	row 33 column seconds	matched	9.265749500016682
+case02	15,143	168	csv-cell	results/case02/oc_sweep_runtime.csv	row 6 column size_per_arm	matched	15143
+case02	200	168	csv-cell	results/case02/oc_sweep_size.csv	row 57 column B	matched	200
+case02	1.54	168	csv-cell	results/case02/oc_sweep_size.csv	row 57 column rejection_mc_se	matched	0.015411035007422441
+case02	95%	168	csv-cell	results/case02/oc_sweep_size.csv	row 57 column coverage	matched	0.95
+case02	0.69	168	csv-cell	results/case02/oc_sweep_size.csv	row 81 column rejection_mc_se	matched	0.006892024376045111
+case02	1,000	168	csv-cell	results/case02/oc_sweep_size.csv	row 81 column B	matched	1000
+case02	1,000	168	csv-cell	results/case02/oc_sweep_runtime.csv	row 5 column resamples	matched	1000
+case02	3	168	csv-cell	results/case02/oc_sweep_runtime.csv	row 5 column replicates	matched	3
+case02	20.79	170	unmatched			unmatched	no artefact value rounds to this token
+case02	1,483	170	unmatched			unmatched	no artefact value rounds to this token
+case02	24.7	170	unmatched			unmatched	no artefact value rounds to this token
+case02	57,600	170	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.sample_size_per_arm[4]	matched	57600
+case02	35	170	json-key	results/case02/oc_meta.json	key time_limit_minutes	matched	35
+case02	2,464	170	unmatched			unmatched	no artefact value rounds to this token
+case02	41.1	170	unmatched			unmatched	no artefact value rounds to this token
+case02	1,000	170	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.replicates	matched	1000
+case02	70	170	json-key	results/case02/oc_sweep_meta.json	key sweeps_config.time_limit_minutes	matched	70
+case02	20261003	170	json-key	results/case02/oc_meta.json	key oc_seed	matched	20261003
+case02	15.43	174	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	15.40	174	unmatched			unmatched	no artefact value rounds to this token
+case02	−0.21%	174	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	95%	174	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 0	matched	e1: relative lift -0.00211, 95% interval (-0.01530, +0.01125), p = 0.7551
+case02	−1.53%	174	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	+1.12%	174	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 7	matched	0 E1: clicks per user 15.430630 -0.002115 -0.015299 0.011246
+case02	+0.5%	174	csv-cell	results/case02/oc_rule.csv	row 7 column row3	matched	0.4825
+case02	0.0904	175	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 8	matched	1 E2: ratio of totals 0.090364 0.053656 0.049280 0.058051
+case02	0.0952	175	unmatched			unmatched	no artefact value rounds to this token
+case02	5.37%	175	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 15 output 0 line 8	matched	1 E2: ratio of totals 0.090364 0.053656 0.049280 0.058051
+case02	170.8	175	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	161.7	175	unmatched			unmatched	no artefact value rounds to this token
+case02	5.29%	175	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 9 output 0 line 1	matched	inviews_per_user: relative lift -0.05293, 95% interval (-0.06596, -0.03972), p = 1.54e-14
+case02	+0.5%	176	csv-cell	results/case02/oc_sweep_runtime.csv	row 24 column seconds	matched	0.4558198000304401
+case02	57,600	176	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column n_per_arm	matched	57600
+case02	0.81	176	csv-cell	results/case02/oc_sweep_size.csv	row 61 column coverage_ci_low	matched	0.810515791620291
+case02	0.82	176	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column ship_rule_rate	matched	0.8215
+case02	2,000	176	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column B	matched	2000
+case02	0.0087	176	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 10	matched	9 C row4 0.8140 0.008701 2000
+case02	0.0086	176	csv-cell	results/case02/oc_sizing_confirm.csv	row 2 column mc_se	matched	0.008562644159370398
+case02	+2.5%	176	csv-cell	results/case02/oc_sweep_size.csv	row 22 column true_effect	matched	0.025000000000000133
+case02	15,143	176	csv-cell	results/case02/oc_sweep_size.csv	row 22 column size_per_arm	matched	15143
+case02	3.80	176	unmatched			unmatched	no artefact value rounds to this token
+case02	0.001	181	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 3 output 0 line 3	matched	SRM check at assignment level: compatible with planned allocation. control=57,381 (expecte
+case02	0	184	unmatched			unmatched	weak evidence: evidence 1.0 bits (value 1.0, mates 0.0, pair 0.0, words 0.0)
+case02	36	184	unmatched			unmatched	no artefact value rounds to this token
+case02	7	186	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	36	186	unmatched			unmatched	no artefact value rounds to this token
+case02	7	193	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 1.3, mates 0.0, pair 0.0, words 0.0)
+case02	0.961	195	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 11	matched	10 D story 0.9610 0.004329 2000
+case02	0.0043	195	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 11	matched	10 D story 0.9610 0.004329 2000
+case02	2,000	195	notebook-output	case_studies/02_metric_that_told_two_stories/analysis.ipynb	cell 21 output 0 line 11	matched	10 D story 0.9610 0.004329 2000
+case02	15,143	196	json-key	results/case02/aa_splits_small.json	key aa_splits.users	matched	15143
+case02	788,090	196	json-key	results/case02/large_variant_feasibility/timing.json	key users.value	matched	788090
+case02	400	196	json-key	results/case02/aa_splits_small.json	key aa_splits.splits	matched	400
+case02	1.46	196	unmatched			unmatched	no artefact value rounds to this token
+case02	1.46	196	unmatched			unmatched	no artefact value rounds to this token
+case02	1.46	196	unmatched			unmatched	no artefact value rounds to this token
+case02	15.0%	196	unmatched			unmatched	weak evidence: evidence 2.0 bits (value 1.0, mates 0.0, pair 0.0, words 1.0)
+case02	60	196	unmatched			unmatched	weak evidence: evidence 1.8 bits (value 0.8, mates 0.0, pair 0.0, words 1.0)
+case02	400	196	json-key	results/case02/aa_splits_small.json	key aa_splits.splits	matched	400
+case02	1.8	196	unmatched			unmatched	weak evidence: evidence 1.0 bits (value 1.0, mates 0.0, pair 0.0, words 0.0)
+case02	15,143	197	csv-cell	results/case02/oc_sweep_runtime.csv	row 6 column size_per_arm	matched	15143
+case02	1	217	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 1.1, mates 0.0, pair 0.0, words 0.0)
+case02	31	217	unmatched			unmatched	no artefact value rounds to this token
+case02	2	218	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 1.1, mates 0.0, pair 0.0, words 0.0)
+case02	34	218	unmatched			unmatched	no artefact value rounds to this token
+case02	1	218	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 1.1, mates 0.0, pair 0.0, words 0.0)
+case02	1e-9	218	unmatched			unmatched	no artefact value rounds to this token
+case02	2	218	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 1.1, mates 0.0, pair 0.0, words 0.0)
+case02	1	220	unmatched			unmatched	weak evidence: evidence 1.6 bits (value 0.8, mates 0.8, pair 0.0, words 0.0)
+case02	2	220	unmatched			unmatched	weak evidence: evidence 1.6 bits (value 0.8, mates 0.8, pair 0.0, words 0.0)
+case02	0	222	unmatched			unmatched	weak evidence: evidence 1.5 bits (value 1.0, mates 0.0, pair 0.0, words 0.5)
+case02	7	223	unmatched			unmatched	table cell with no table-level support: evidence 1.9 bits (value 1.0, mates 1.0, pair 0.0, words 0.0)
+case02	8	223	unmatched			unmatched	table cell with no table-level support: evidence 1.9 bits (value 1.0, mates 1.0, pair 0.0, words 0.0)
+case02	0	223	unmatched			unmatched	weak evidence: evidence 1.5 bits (value 1.0, mates 0.0, pair 0.0, words 0.5)
+case02	0	225	csv-cell	results/case02/oc_truths.csv	row 2 column expected_relative_lift_clicks_per_user	matched	0.0
+case02	2	225	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 1.1, mates 0.0, pair 0.0, words 0.0)
+case02	1	225	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 1.1, mates 0.0, pair 0.0, words 0.0)
+case02	1.22e-11	225	unmatched			unmatched	no artefact value rounds to this token
+case02	4.79e-15	225	unmatched			unmatched	no artefact value rounds to this token
+case02	1	225	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 0.8, mates 0.0, pair 0.0, words 0.5)
+case02	34	225	unmatched			unmatched	no artefact value rounds to this token
+case02	1	225	unmatched			unmatched	weak evidence: evidence 1.3 bits (value 0.8, mates 0.0, pair 0.0, words 0.5)
+case02	1e-9	230	unmatched			unmatched	no artefact value rounds to this token
+case02	2	231	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 1.1, mates 0.0, pair 0.0, words 0.0)
+case02	1e-9	231	unmatched			unmatched	no artefact value rounds to this token
+case02	1e-9	231	unmatched			unmatched	no artefact value rounds to this token
+case02	0.0	232	unmatched			unmatched	weak evidence: evidence 1.9 bits (value 0.7, mates 1.1, pair 0.0, words 0.0)
+case02	2	232	unmatched			unmatched	weak evidence: evidence 1.9 bits (value 1.1, mates 0.7, pair 0.0, words 0.0)
+case02	0.0	232	unmatched			unmatched	weak evidence: evidence 2.1 bits (value 1.0, mates 1.0, pair 0.0, words 0.0)
+case02	0	232	unmatched			unmatched	weak evidence: evidence 2.1 bits (value 1.0, mates 1.0, pair 0.0, words 0.0)
+case02	73,000	232	unmatched			unmatched	no artefact value rounds to this token
+case02	54	234	unmatched			unmatched	no artefact value rounds to this token
+case02	6	234	unmatched			unmatched	weak evidence: evidence 1.2 bits (value 1.2, mates 0.0, pair 0.0, words 0.0)
+case02	0	234	unmatched			unmatched	weak evidence: evidence 1.0 bits (value 1.0, mates 0.0, pair 0.0, words 0.0)
+case02	1	237	unmatched			unmatched	weak evidence: evidence 1.1 bits (value 1.1, mates 0.0, pair 0.0, words 0.0)
