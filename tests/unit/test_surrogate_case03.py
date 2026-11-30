@@ -77,6 +77,12 @@ def test_simulation_is_deterministic_and_shaped():
     assert (a["source"] == "simulated").all()
 
 
+def test_simulate_load_pins_known_values():
+    load = simulate_load(params())["load"]
+    np.testing.assert_allclose(load.iloc[0], 45522.00586278685, rtol=1e-9)
+    np.testing.assert_allclose(load.iloc[-1], 51065.195365460655, rtol=1e-9)
+
+
 def test_hour_of_week_follows_berlin_clock_changes():
     stamps = [
         "2019-01-01T00:00Z",
@@ -109,7 +115,8 @@ def test_acf_on_a_series_from_the_model_is_small(tmp_path):
     assert abs(got["lag_24"]) < 0.05 and abs(got["lag_168"]) < 0.05
 
 
-def test_cli_case03(tmp_path):
+def test_cli_case03(tmp_path, monkeypatch):
+    monkeypatch.chdir(ROOT)
     dest = tmp_path / PARAMS_RELPATH
     dest.parent.mkdir(parents=True)
     shutil.copyfile(ROOT / PARAMS_RELPATH, dest)
@@ -124,3 +131,19 @@ def test_cli_case03(tmp_path):
     assert main(["run", "case03"]) == 2
     assert main(["oc", "case03"]) == 2
     assert main(["simulate", "case01", "--synthetic"]) == 2
+
+
+def test_written_csv_is_platform_stable(tmp_path):
+    dest = tmp_path / PARAMS_RELPATH
+    dest.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / PARAMS_RELPATH, dest)
+    assert _cmd_simulate_case03(tmp_path, None, synthetic=True) == 0
+    raw = (tmp_path / "data/generated/case03_synthetic/load_2019.csv").read_bytes()
+    assert hashlib.md5(raw).hexdigest()[:12] == "a4f8f42a908a"
+    lines = raw.decode("utf-8").split("\n")
+    assert lines[1] == "2019-01-01T00:00:00Z,45522.00586,25,simulated"
+    assert lines[-2] == "2019-12-31T23:00:00Z,51065.19537,48,simulated"
+
+
+def test_cli_case03_reports_a_missing_parameter_file(tmp_path):
+    assert _cmd_simulate_case03(tmp_path, None, synthetic=True) == 1
