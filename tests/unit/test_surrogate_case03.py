@@ -128,8 +128,8 @@ def test_cli_case03(tmp_path, monkeypatch):
     assert manifest["residual_acf"] is None
     assert manifest["params_canonical_sha256"] == PARAMS_CANONICAL_SHA256
     assert _cmd_simulate_case03(tmp_path, None) == 2
-    assert main(["run", "case03"]) == 2
-    assert main(["oc", "case03"]) == 2
+    assert main(["run", "case01", "--synthetic"]) == 2
+    assert main(["oc", "case02", "--synthetic"]) == 2
     assert main(["simulate", "case01", "--synthetic"]) == 2
 
 
