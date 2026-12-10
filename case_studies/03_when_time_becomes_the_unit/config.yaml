@@ -1,0 +1,8 @@
+# Case 03 configuration. Every value is frozen by the Case 03 design specification (pre-registered):
+# the harness refuses to run when one of them differs from its own constants.
+case: case03
+seeds: {case: 2794105013, oc: 2959726433, surrogate: 779691570}
+design: {hours: 8760, gamma: 0.5, floor_relative: 0.005}
+committed_cell: {L: 6, k: 4, delta: 0.02, rho: 0.5, washouts: [0, 4]}
+grid: {L: [1, 2, 4, 6, 12, 24], k: [1, 2, 4], w: [0, 1, 2, 4], delta: [0.01, 0.02, 0.05], rho: [0.0, 0.5, 1.0]}
+operating_characteristics: {replicates: 2000, exact_replicates: 200, resamples: 999, min_qualifying: 30, flag_mc_se: 3.0, robustness_years: [2017, 2018]}

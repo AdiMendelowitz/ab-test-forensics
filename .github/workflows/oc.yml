@@ -10,6 +10,7 @@ on:
         options:
           - case01
           - case01-rollout
+          - case03
           - case03-fit
       replicates:
         description: "Replicates B, an integer from 2 to 5000"
@@ -22,16 +23,30 @@ on:
         type: string
         default: "600"
       source_url:
-        description: "case03-fit only: https URL of time_series_60min_singleindex.csv of OPSD version 2020-10-06"
+        description: "case03 and case03-fit: https URL of time_series_60min_singleindex.csv of OPSD version 2020-10-06"
         required: false
         type: string
         default: ""
+      unit:
+        description: "case03 only: all, one epoch length of the 2019 grid, or robustness"
+        required: false
+        type: choice
+        default: all
+        options:
+          - all
+          - L1
+          - L2
+          - L4
+          - L6
+          - L12
+          - L24
+          - robustness
 
 permissions:
   contents: read
 
 concurrency:
-  group: oc-${{ inputs.case }}
+  group: oc-${{ inputs.case }}-${{ inputs.unit }}
   cancel-in-progress: false
 
 jobs:
@@ -50,10 +65,11 @@ jobs:
           B: ${{ inputs.replicates }}
           MAXS: ${{ inputs.max_seconds }}
           SOURCE_URL: ${{ inputs.source_url }}
+          UNIT: ${{ inputs.unit }}
         run: |
           set -eu
           case "$CASE" in
-            case01|case01-rollout|case03-fit) ;;
+            case01|case01-rollout|case03|case03-fit) ;;
             *) echo "refused: case '$CASE' is not an allowed case"; exit 1 ;;
           esac
           check_int() {
@@ -69,18 +85,42 @@ jobs:
           }
           check_int replicates "$B" 2 5000
           check_int max_seconds "$MAXS" 60 20000
-          if [ "$CASE" = "case03-fit" ]; then
+          case "$UNIT" in
+            all|L1|L2|L4|L6|L12|L24|robustness) ;;
+            *) echo "refused: unit '$UNIT' is not an allowed unit"; exit 1 ;;
+          esac
+          if [ "$CASE" != "case03" ] && [ "$UNIT" != "all" ]; then echo "refused: unit applies to case03 only"; exit 1; fi
+          echo "ok: unit=$UNIT"
+          if [ "$CASE" = "case03-fit" ] || [ "$CASE" = "case03" ]; then
             want="https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv"
             if [ "$SOURCE_URL" != "$want" ]; then echo "refused: source_url is not the OPSD 2020-10-06 package file"; exit 1; fi
             echo "ok: source_url accepted"
           fi
       - name: Run abf oc
-        if: inputs.case != 'case03-fit'
+        if: inputs.case != 'case03-fit' && inputs.case != 'case03'
         env:
           CASE: ${{ inputs.case }}
           B: ${{ inputs.replicates }}
           MAXS: ${{ inputs.max_seconds }}
         run: uv run abf oc "$CASE" --replicates "$B" --max-seconds "$MAXS"
+      - name: Fetch the Case 03 slices and run abf oc case03
+        if: inputs.case == 'case03'
+        shell: bash
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          B: ${{ inputs.replicates }}
+          MAXS: ${{ inputs.max_seconds }}
+          UNIT: ${{ inputs.unit }}
+        run: |
+          set -euo pipefail
+          nproc
+          package="$RUNNER_TEMP/time_series_60min_singleindex.csv"
+          curl --fail --silent --show-error --location --max-time 1200 --output "$package" "$SOURCE_URL"
+          for year in 2016 2017 2019; do
+            uv run python scripts/fetch_opsd.py --year "$year" --source "$package" --out data/raw/opsd --manifest "data/manifests/case03_${year}.json" | tee -a fetch.log
+          done
+          uv run python scripts/fetch_opsd.py --year 2018 --source "$package" --out data/raw/opsd --manifest "$RUNNER_TEMP/case03_2018.json" | tee -a fetch.log
+          uv run abf oc case03 --replicates "$B" --max-seconds "$MAXS" --only "$UNIT"
       - name: Refit the Case 03 surrogate
         if: inputs.case == 'case03-fit'
         timeout-minutes: 20
@@ -97,6 +137,10 @@ jobs:
         run: |
           set -eu
           git ls-files --modified --others --exclude-standard -- results > oc-changed.txt
+          if [ -d results/case03 ]; then
+            find results/case03 -maxdepth 1 -type f \( -name '*.csv' -o -name '*.json' \) >> oc-changed.txt
+            sort -u -o oc-changed.txt oc-changed.txt
+          fi
           : > oc-artefacts.sha256
           : > oc-upload.txt
           while IFS= read -r f; do
@@ -106,6 +150,7 @@ jobs:
             fi
           done < oc-changed.txt
           if [ -f fit.log ]; then printf '%s\n' fit.log >> oc-upload.txt; fi
+          if [ -f fetch.log ]; then printf '%s\n' fetch.log >> oc-upload.txt; fi
           printf '%s\n' oc-artefacts.sha256 >> oc-upload.txt
           cat oc-artefacts.sha256
           {

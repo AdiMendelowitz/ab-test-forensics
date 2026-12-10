@@ -75,14 +75,14 @@ def cmd_simulate(root: Path, case: str, seed: int | None, *, synthetic: bool = F
     return 0
 
 
-def cmd_run(root: Path, case: str) -> int:
+def cmd_run(root: Path, case: str, *, synthetic: bool = False) -> int:
     """Execute the case notebook headless, in place, so the committed copy carries outputs."""
     if case == "case03":
-        print(
-            "abf run case03 is not available yet: only abf simulate case03 --synthetic exists",
-            file=sys.stderr,
-        )
-        return 2
+        from abforensics.simulation import oc_case03
+
+        code = oc_case03.cmd_run(root, synthetic=synthetic)
+        if code != 0 or not (root / "case_studies" / CASES[case] / "analysis.ipynb").exists():
+            return code
     import subprocess
 
     if case == "case01-rollout":
@@ -222,6 +222,8 @@ def cmd_oc(
     jobs: int | None = None,
     max_seconds: float | None = None,
     sweeps: bool = False,
+    synthetic: bool = False,
+    only: str | None = None,
 ) -> int:
     """Operating characteristics: scenarios A to D and F, loss sweep, yield-deficit sweep.
 
@@ -239,11 +241,20 @@ def cmd_oc(
     every invocation makes progress and a run can overshoot the budget by one unit.
     """
     if case == "case03":
-        print(
-            "abf oc case03 is not available yet: only abf simulate case03 --synthetic exists",
-            file=sys.stderr,
+        from abforensics.simulation import oc_case03
+
+        if sweep_replicates is not None:
+            print("abf oc case03: --sweep-replicates is not supported", file=sys.stderr)
+            return 2
+        return oc_case03.cmd_oc(
+            root,
+            replicates=replicates,
+            seed=seed,
+            jobs=jobs,
+            max_seconds=max_seconds,
+            synthetic=synthetic,
+            only=only,
         )
-        return 2
     if case == "case01-rollout":
         from abforensics.simulation import rollout_commands
 
@@ -699,6 +710,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="oc: stop starting new units after this many seconds; a rerun resumes",
     )
     parser.add_argument(
+        "--only",
+        choices=("all", "L1", "L2", "L4", "L6", "L12", "L24", "robustness"),
+        default=None,
+        help="oc case03: compute one group of units (default all)",
+    )
+    parser.add_argument(
         "--sweeps",
         action="store_true",
         help="oc case02: run the sweeps (fixed B per point; rejects --replicates, "
@@ -709,7 +726,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.synthetic and (args.command != "simulate" or args.case not in ("case02", "case03")):
+    if args.only is not None and (args.command != "oc" or args.case != "case03"):
+        print("--only is supported only by abf oc case03", file=sys.stderr)
+        return 2
+    if args.synthetic and not (
+        args.case == "case03" or (args.command, args.case) == ("simulate", "case02")
+    ):
         print(
             "--synthetic is supported only by abf simulate case02 and case03",
             file=sys.stderr,
@@ -739,7 +761,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "simulate":
         return cmd_simulate(root, args.case, args.seed, synthetic=args.synthetic)
     if args.command == "run":
-        return cmd_run(root, args.case)
+        return cmd_run(root, args.case, synthetic=args.synthetic)
     if args.command == "oc":
         return cmd_oc(
             root,
@@ -750,6 +772,8 @@ def main(argv: list[str] | None = None) -> int:
             jobs=args.jobs,
             max_seconds=args.max_seconds,
             sweeps=args.sweeps,
+            synthetic=args.synthetic,
+            only=args.only,
         )
     print(f"abf {args.command} {args.case}: unknown command", file=sys.stderr)
     return 2
