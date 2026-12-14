@@ -120,14 +120,13 @@ def test_cli_case03(tmp_path, monkeypatch):
     dest = tmp_path / PARAMS_RELPATH
     dest.parent.mkdir(parents=True)
     shutil.copyfile(ROOT / PARAMS_RELPATH, dest)
-    assert _cmd_simulate_case03(tmp_path, None, synthetic=True) == 0
+    assert _cmd_simulate_case03(tmp_path, None) == 0
     out = tmp_path / "data/generated/case03_synthetic"
     raw = (out / "load_2019.csv").read_bytes()
     assert b"\r" not in raw and raw.count(b"\n") == 8761
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["residual_acf"] is None
     assert manifest["params_canonical_sha256"] == PARAMS_CANONICAL_SHA256
-    assert _cmd_simulate_case03(tmp_path, None) == 2
     assert main(["run", "case01", "--synthetic"]) == 2
     assert main(["oc", "case02", "--synthetic"]) == 2
     assert main(["simulate", "case01", "--synthetic"]) == 2
@@ -137,7 +136,7 @@ def test_written_csv_is_platform_stable(tmp_path):
     dest = tmp_path / PARAMS_RELPATH
     dest.parent.mkdir(parents=True)
     shutil.copyfile(ROOT / PARAMS_RELPATH, dest)
-    assert _cmd_simulate_case03(tmp_path, None, synthetic=True) == 0
+    assert _cmd_simulate_case03(tmp_path, None) == 0
     raw = (tmp_path / "data/generated/case03_synthetic/load_2019.csv").read_bytes()
     assert hashlib.md5(raw).hexdigest()[:12] == "a4f8f42a908a"
     lines = raw.decode("utf-8").split("\n")
@@ -146,4 +145,4 @@ def test_written_csv_is_platform_stable(tmp_path):
 
 
 def test_cli_case03_reports_a_missing_parameter_file(tmp_path):
-    assert _cmd_simulate_case03(tmp_path, None, synthetic=True) == 1
+    assert _cmd_simulate_case03(tmp_path, None) == 1

@@ -45,7 +45,7 @@ def cmd_simulate(root: Path, case: str, seed: int | None, *, synthetic: bool = F
         return 2
     if case == "case03":
         if synthetic:
-            code = _cmd_simulate_case03(root, seed, synthetic=True)
+            code = _cmd_simulate_case03(root, seed)
             if code != 0:
                 return code
         from abforensics.simulation import switchback_load
@@ -487,12 +487,9 @@ def _cmd_simulate_case02(root, case, seed, *, synthetic=False):
     return 0
 
 
-def _cmd_simulate_case03(root, seed, *, synthetic=False):
+def _cmd_simulate_case03(root, seed):
     from abforensics.simulation.surrogate_case03 import SURROGATE_SEED, write_synthetic
 
-    if not synthetic:
-        print("abf simulate case03 runs only with --synthetic for now", file=sys.stderr)
-        return 2
     try:
         manifest = write_synthetic(root, SURROGATE_SEED if seed is None else seed)
     except (OSError, ValueError) as exc:
