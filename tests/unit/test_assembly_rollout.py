@@ -3,6 +3,7 @@
 The spec-derived tests written by an independent executor are in test_assembly_rollout_spec.py.
 """
 
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -189,6 +190,32 @@ def test_cli_writes_lf_tables(tmp_path, monkeypatch):
     assert len(dist) - 1 == 3 * 199 <= 1000  # the repository data guard's row limit
     manifest = tmp_path / "data" / "manifests" / "case01-rollout.json"
     assert b"\r\n" not in manifest.read_bytes()
+
+
+def test_two_proportion_is_nan_for_an_empty_arm_and_silent():
+    n1, y1 = np.array([0, 100, 100]), np.array([0, 5, 5])
+    n0, y0 = np.array([100, 0, 200]), np.array([4, 0, 6])
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        out = ar._two_proportion(n1, y1, n0, y0)
+    for key, col in out.items():
+        assert np.isnan(col[:2]).all(), key
+        assert np.isfinite(col[2]), key
+
+
+def test_run_reads_the_saved_population_and_draws_nothing(tmp_path, monkeypatch):
+    (tmp_path / "pyproject.toml").write_text("[project]\nname='x'\n", encoding="utf-8")
+    dest = tmp_path / rc.CONFIG
+    dest.parent.mkdir(parents=True)
+    dest.write_text(yaml.safe_dump({**CFG, "eligible_products_per_day": 500}), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    assert cli.main(["simulate", "case01-rollout"]) == 0
+
+    def refuse(*args, **kwargs):
+        raise AssertionError("abf run drew a population")
+
+    monkeypatch.setattr(ar, "simulate_rollout_population", refuse)
+    assert cli.main(["run", "case01-rollout"]) == 0
 
 
 def test_reading_rule_flags_relative_scale(prm):
