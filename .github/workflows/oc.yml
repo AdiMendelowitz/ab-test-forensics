@@ -113,8 +113,11 @@ jobs:
           UNIT: ${{ inputs.unit }}
         run: |
           set -euo pipefail
+          rm -rf results/case03/parts results/case03/*.csv results/case03/oc_meta.json
+          touch "$RUNNER_TEMP/oc-start"
           nproc
-          package="$RUNNER_TEMP/time_series_60min_singleindex.csv"
+          mkdir -p data/raw/opsd
+          package="data/raw/opsd/time_series_60min_singleindex.csv"
           curl --fail --silent --show-error --location --max-time 1200 --output "$package" "$SOURCE_URL"
           for year in 2016 2017 2019; do
             uv run python scripts/fetch_opsd.py --year "$year" --source "$package" --out data/raw/opsd --manifest "data/manifests/case03_${year}.json" | tee -a fetch.log
@@ -138,7 +141,11 @@ jobs:
           set -eu
           git ls-files --modified --others --exclude-standard -- results > oc-changed.txt
           if [ -d results/case03 ]; then
-            find results/case03 -maxdepth 1 -type f \( -name '*.csv' -o -name '*.json' \) >> oc-changed.txt
+            if [ -f "$RUNNER_TEMP/oc-start" ]; then
+              find results/case03 -maxdepth 1 -type f -newer "$RUNNER_TEMP/oc-start" \( -name '*.csv' -o -name '*.json' \) >> oc-changed.txt
+            else
+              find results/case03 -maxdepth 1 -type f \( -name '*.csv' -o -name '*.json' \) >> oc-changed.txt
+            fi
             sort -u -o oc-changed.txt oc-changed.txt
           fi
           : > oc-artefacts.sha256
@@ -149,6 +156,23 @@ jobs:
               printf '%s\n' "$f" >> oc-upload.txt
             fi
           done < oc-changed.txt
+          if [ -d results/case03/parts ]; then
+            if [ -f "$RUNNER_TEMP/oc-start" ]; then
+              for f in results/case03/parts/*; do
+                if [ "$f" -nt "$RUNNER_TEMP/oc-start" ]; then printf '%s\n' "$f" >> oc-upload.txt; fi
+              done
+            else
+              printf '%s\n' 'results/case03/parts/**' >> oc-upload.txt
+            fi
+          fi
+          if [ -f "$RUNNER_TEMP/oc-start" ]; then
+            for f in data/manifests/case03_2016.json data/manifests/case03_2017.json data/manifests/case03_2019.json; do
+              if [ -f "$f" ] && [ "$f" -nt "$RUNNER_TEMP/oc-start" ]; then
+                sha256sum "$f" >> oc-artefacts.sha256
+                printf '%s\n' "$f" >> oc-upload.txt
+              fi
+            done
+          fi
           if [ -f fit.log ]; then printf '%s\n' fit.log >> oc-upload.txt; fi
           if [ -f fetch.log ]; then printf '%s\n' fetch.log >> oc-upload.txt; fi
           printf '%s\n' oc-artefacts.sha256 >> oc-upload.txt

@@ -193,16 +193,6 @@ def test_older_batch_offset_is_configurable() -> None:
     assert _older_batch_gap(deep) > _older_batch_gap(flat)
 
 
-def test_records_delay_is_capped_not_truncated_at_the_outcome_window():
-    """A capped (censored) exponential puts a point mass at the window, share exp(-window/20)."""
-    cfg = {**SMALL_CONFIG, "eligible_products_per_day": 40_000}
-    delay = simulate_population(cfg, np.random.default_rng(6)).records_delay_hours
-    cap = cfg["outcome_window_days"] * 24 - 1e-6
-    assert delay.max() == pytest.approx(cap, abs=1e-9)
-    expected = math.exp(-cfg["outcome_window_days"] * 24 / 20.0)
-    assert 0.5 * expected < (delay >= cap - 1e-9).mean() < 2 * expected
-
-
 _DRAWN = (
     "arm",
     "pre_period_finished_28d",

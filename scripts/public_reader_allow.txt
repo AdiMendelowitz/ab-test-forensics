@@ -1,2 +1,5 @@
 tests/unit/test_public_reader_check.py:notes/
 results/case02/large_variant_feasibility/ebnerd_feasibility.py:notes/
+notes/prepared/m27b/compare_oc.py:notes/
+notes/prepared/m27b/compare_oc.py:plan-2026-
+tests/unit/test_no_per_user_data.py:notes/

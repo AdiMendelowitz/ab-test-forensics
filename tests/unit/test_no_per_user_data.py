@@ -95,6 +95,7 @@ def _allowed_large_table(relative):
     return (
         relative == Path("data/manifests/case02.json")
         or (relative.parent == Path("results/case02") and relative.suffix == ".csv")
+        or (relative.parent == Path("results/case03") and relative.suffix == ".csv")
         or "figures" in relative.parts[:-1]
     )
 
@@ -178,6 +179,8 @@ _SKIP_DIR_NAMES = {
     "__MACOSX",
 }
 _SKIP_RELATIVE = {"notes", "data/generated", "data/raw"}
+# Files force-added under notes (CR-47): the record commit tracks them, so the walk lists them too.
+_KEEP_FILES = ("notes/prepared/m27b/compare_oc.py", "notes/prepared/m27b/tolerance.json")
 
 
 def _walk(root):
@@ -195,6 +198,7 @@ def _walk(root):
         )
         for name in files:
             found.append((Path(here) / name).relative_to(root).as_posix())
+    found.extend(name for name in _KEEP_FILES if (root / name).is_file())
     return found
 
 

@@ -1,0 +1,389 @@
+{
+  "abforensics_version": "0.1.0",
+  "case": "case03",
+  "code_sha256": "393b298dd543c6a07a4096913304cbb51284c9455ecd8ffbc3fdc3271e800320",
+  "complete": true,
+  "epochs": {
+    "1": 8758,
+    "12": 728,
+    "2": 4378,
+    "24": 363,
+    "4": 2188,
+    "6": 1458
+  },
+  "flags": {
+    "oc_aa.csv": {
+      "expected_false_flags_if_nominal": 2.300226246,
+      "flagged": 199,
+      "tests": 852
+    },
+    "oc_effect.csv": {
+      "expected_false_flags_if_nominal": 19.00116469,
+      "flagged": 2527,
+      "tests": 7038
+    },
+    "oc_robustness.csv": {
+      "expected_false_flags_if_nominal": 6.511908105,
+      "flagged": 659,
+      "tests": 2412
+    }
+  },
+  "grid": {
+    "committed": [
+      4,
+      0.02,
+      0.5
+    ],
+    "deltas": [
+      0.01,
+      0.02,
+      0.05
+    ],
+    "lengths": [
+      1,
+      2,
+      4,
+      6,
+      12,
+      24
+    ],
+    "orders": [
+      1,
+      2,
+      4
+    ],
+    "rhos": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "washouts": [
+      0,
+      1,
+      2,
+      4
+    ]
+  },
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  },
+  "oc_seed": 2959726433,
+  "only": "all",
+  "replicates": 2000,
+  "run": {
+    "jobs": 4,
+    "machine": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "seconds": 16001.6,
+    "units": {
+      "opsd_2017_L1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 44.4
+      },
+      "opsd_2017_L12": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 77.0
+      },
+      "opsd_2017_L2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 57.6
+      },
+      "opsd_2017_L24": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 79.6
+      },
+      "opsd_2017_L4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 70.4
+      },
+      "opsd_2017_L6": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 78.8
+      },
+      "opsd_2018_L1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 43.7
+      },
+      "opsd_2018_L12": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 105.2
+      },
+      "opsd_2018_L2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 58.9
+      },
+      "opsd_2018_L24": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 114.5
+      },
+      "opsd_2018_L4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 77.4
+      },
+      "opsd_2018_L6": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 121.0
+      },
+      "opsd_2019_L1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 1271.3
+      },
+      "opsd_2019_L12": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 2486.1
+      },
+      "opsd_2019_L2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 1859.9
+      },
+      "opsd_2019_L24": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 2921.9
+      },
+      "opsd_2019_L4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 2452.1
+      },
+      "opsd_2019_L6": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 3242.9
+      },
+      "simulated_L1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 79.2
+      },
+      "simulated_L12": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 143.8
+      },
+      "simulated_L2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 131.5
+      },
+      "simulated_L24": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 135.9
+      },
+      "simulated_L4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 123.2
+      },
+      "simulated_L6": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 186.1
+      }
+    }
+  },
+  "series": [
+    "opsd_2019",
+    "opsd_2017",
+    "opsd_2018",
+    "simulated"
+  ],
+  "series_seed": {
+    "opsd_2017": null,
+    "opsd_2018": null,
+    "opsd_2019": null,
+    "simulated": 779691570
+  },
+  "settings": {
+    "exact_replicates": 200,
+    "flag_mc_se": 3.0,
+    "min_qualifying": 30,
+    "replicates": 2000,
+    "resamples": 999,
+    "robustness_years": [
+      2017,
+      2018
+    ]
+  },
+  "slices": {
+    "2016": "2dd5fb8a3809821013dac0325e5a8d3f3c99f832dede17be271fb3090b9750b2",
+    "2017": "9f9bbe34ef7320963344c2dd50476403e21e17c5c0d7e675200511967a6dde8c",
+    "2018": "3e69aaee5868ceeeca311b4e51f12e7159fb819e86ec2b386810f17d7c09d25f",
+    "2019": "c6b8bc83fa083dcebb670c4cb12af2276e867072b3e5e262950aba943a873509"
+  },
+  "source": [
+    "opsd",
+    "simulated"
+  ],
+  "source_sha256": "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8",
+  "tables": {
+    "oc_aa.csv": 510,
+    "oc_effect.csv": 7148,
+    "oc_robustness.csv": 1386,
+    "oc_truths.csv": 2376
+  },
+  "units": {
+    "opsd_2017_L1": {
+      "file": "opsd_2017_L1_db3adecfd5ffd4d0.parquet",
+      "key": "db3adecfd5ffd4d0b2987d8408991d83d5381208335c08cc121c895340614ee2",
+      "replicates": 2000
+    },
+    "opsd_2017_L12": {
+      "file": "opsd_2017_L12_c311f61682f6e924.parquet",
+      "key": "c311f61682f6e924aabd5876b9ba646fa50680d4d955af75590466471078339f",
+      "replicates": 2000
+    },
+    "opsd_2017_L2": {
+      "file": "opsd_2017_L2_6c7f80a1bfc7a1b5.parquet",
+      "key": "6c7f80a1bfc7a1b5b92698eca3e3cf4b0a966d8eb8d425a7162b0c34e69a03b6",
+      "replicates": 2000
+    },
+    "opsd_2017_L24": {
+      "file": "opsd_2017_L24_c529b34ebe0d633e.parquet",
+      "key": "c529b34ebe0d633ef8b204e3fe8d244566c9457b6b2782fcda6517358e1aab41",
+      "replicates": 2000
+    },
+    "opsd_2017_L4": {
+      "file": "opsd_2017_L4_88be8cb877d4768d.parquet",
+      "key": "88be8cb877d4768dc1113f46ce9acf36939fa631399ff7ddea0b10617f158502",
+      "replicates": 2000
+    },
+    "opsd_2017_L6": {
+      "file": "opsd_2017_L6_d618a8e890a8e643.parquet",
+      "key": "d618a8e890a8e643f90f0712d6da671b965cd6cf8fd282ab13a1982778a1d703",
+      "replicates": 2000
+    },
+    "opsd_2018_L1": {
+      "file": "opsd_2018_L1_72b7c41079994101.parquet",
+      "key": "72b7c41079994101ab959436929fcf5b828c95b0f3db482e065734d0c68529f4",
+      "replicates": 2000
+    },
+    "opsd_2018_L12": {
+      "file": "opsd_2018_L12_b5293ea4186b446c.parquet",
+      "key": "b5293ea4186b446cc35557129326d3abd5e38173656c2f1a2e222b3612813aad",
+      "replicates": 2000
+    },
+    "opsd_2018_L2": {
+      "file": "opsd_2018_L2_2aeb5992c896bd81.parquet",
+      "key": "2aeb5992c896bd817e4a1bc43284408e5e954a3fe8775a4b2b3ef0b2ff27ced1",
+      "replicates": 2000
+    },
+    "opsd_2018_L24": {
+      "file": "opsd_2018_L24_7bee54e84125600b.parquet",
+      "key": "7bee54e84125600bd9fb11c860224803f85e5197179e15984904f7a06e880a0f",
+      "replicates": 2000
+    },
+    "opsd_2018_L4": {
+      "file": "opsd_2018_L4_b261dd44b0131806.parquet",
+      "key": "b261dd44b01318062c406c0026f5534f831f89bf1a63e92fb8541e3508049bee",
+      "replicates": 2000
+    },
+    "opsd_2018_L6": {
+      "file": "opsd_2018_L6_ab1ab6283bd97a9a.parquet",
+      "key": "ab1ab6283bd97a9a5f1c89d5e96b164d3bc8857fb44f7eb73a4e63d6bd6e30d2",
+      "replicates": 2000
+    },
+    "opsd_2019_L1": {
+      "file": "opsd_2019_L1_adcfbd5e10e20673.parquet",
+      "key": "adcfbd5e10e20673ff021dbe8fd73f6eec1ab57043544bc8e493712490fc7e09",
+      "replicates": 2000
+    },
+    "opsd_2019_L12": {
+      "file": "opsd_2019_L12_4c28cede8795374f.parquet",
+      "key": "4c28cede8795374fb173b8b707d252f9b5597651af249d6fe8136f3cfda9bc21",
+      "replicates": 2000
+    },
+    "opsd_2019_L2": {
+      "file": "opsd_2019_L2_4725be6430887d5b.parquet",
+      "key": "4725be6430887d5b6354130e2d6e5d0b8c6e91c89e73a278fb442abc8406708e",
+      "replicates": 2000
+    },
+    "opsd_2019_L24": {
+      "file": "opsd_2019_L24_0fbd010edc18204f.parquet",
+      "key": "0fbd010edc18204f85e59c75b8f5880422444ab3963618239f5fb3cb0c68d033",
+      "replicates": 2000
+    },
+    "opsd_2019_L4": {
+      "file": "opsd_2019_L4_6df04b33e690de8d.parquet",
+      "key": "6df04b33e690de8d323b2c7946fc6d1db928011a720dcac8019f863644b0b2fb",
+      "replicates": 2000
+    },
+    "opsd_2019_L6": {
+      "file": "opsd_2019_L6_741c98deca7b6e4f.parquet",
+      "key": "741c98deca7b6e4f3c77d891fb29066c8596f6ee15717139614cd392a96eb4ae",
+      "replicates": 2000
+    },
+    "simulated_L1": {
+      "file": "simulated_L1_f78ff574f93fe294.parquet",
+      "key": "f78ff574f93fe29487476f00a82f728a93e028d935a9841a2001aa2c242be569",
+      "replicates": 2000
+    },
+    "simulated_L12": {
+      "file": "simulated_L12_1bfe4cecddf4ecc3.parquet",
+      "key": "1bfe4cecddf4ecc3f16e77913e42ebcff667f1c89e69f1832ac377f14ac8713a",
+      "replicates": 2000
+    },
+    "simulated_L2": {
+      "file": "simulated_L2_b7d9d1901dc72ebf.parquet",
+      "key": "b7d9d1901dc72ebfcafbfd83fa5d2e2af6466d59134dcb1eecb46dd92ba2e069",
+      "replicates": 2000
+    },
+    "simulated_L24": {
+      "file": "simulated_L24_7718bac1ba38eae7.parquet",
+      "key": "7718bac1ba38eae7151d14f10629f86d14aee14b303083affaf1f8cda69e9e1d",
+      "replicates": 2000
+    },
+    "simulated_L4": {
+      "file": "simulated_L4_5933d15f2bed4d31.parquet",
+      "key": "5933d15f2bed4d317d3c0d880e5230e894cc17b8ea2faacfe4428cbd4f6c379b",
+      "replicates": 2000
+    },
+    "simulated_L6": {
+      "file": "simulated_L6_90f4f509885be478.parquet",
+      "key": "90f4f509885be47864043d06e2ba68f3e5332e93d0ff63fe3c66280474fc2858",
+      "replicates": 2000
+    }
+  }
+}
