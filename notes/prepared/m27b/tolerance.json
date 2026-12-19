@@ -1,0 +1,339 @@
+{
+  "classes": {
+    "bh_recomputed": [
+      "coverage_q_bh",
+      "rejection_q_bh"
+    ],
+    "decisions": [
+      "covers",
+      "reject",
+      "status",
+      "branch",
+      "nq_first",
+      "nq_second"
+    ],
+    "exact_10_significant_digits": [
+      "excluded_share",
+      "coverage",
+      "rejection",
+      "ship",
+      "hold",
+      "continue"
+    ],
+    "exact_text": [
+      "series",
+      "cell",
+      "L",
+      "k",
+      "w",
+      "delta",
+      "rho",
+      "outcome",
+      "estimator",
+      "method",
+      "estimand",
+      "extension",
+      "rule_registered",
+      "rejection_kind",
+      "epochs",
+      "B",
+      "n_used",
+      "n_fallback",
+      "n_no_variance",
+      "n_undefined",
+      "n_below_min",
+      "flag_bias",
+      "flag_coverage",
+      "flag_rejection"
+    ],
+    "float_F": [
+      "truth",
+      "bias",
+      "bias_mc_se",
+      "coverage_mc_se",
+      "rejection_mc_se",
+      "ship_mc_se",
+      "hold_mc_se",
+      "continue_mc_se",
+      "mean_half_width",
+      "mean_qualifying_first",
+      "mean_qualifying_second",
+      "coverage_p_exact",
+      "rejection_p_exact"
+    ],
+    "truths_float_F": [
+      "truth",
+      "ref_tau_0",
+      "ref_tau_p",
+      "ref_tau_1",
+      "gap"
+    ]
+  },
+  "frozen_from": "record only: results/case03",
+  "id": "T1 of CR-47 item (1)",
+  "keys": {
+    "oc_aa.csv": [
+      "series",
+      "cell",
+      "L",
+      "k",
+      "w",
+      "delta",
+      "rho",
+      "outcome",
+      "estimator",
+      "method"
+    ],
+    "oc_effect.csv": [
+      "series",
+      "cell",
+      "L",
+      "k",
+      "w",
+      "delta",
+      "rho",
+      "outcome",
+      "estimator",
+      "method"
+    ],
+    "oc_robustness.csv": [
+      "series",
+      "cell",
+      "L",
+      "k",
+      "w",
+      "delta",
+      "rho",
+      "outcome",
+      "estimator",
+      "method"
+    ],
+    "oc_truths.csv": [
+      "L",
+      "k",
+      "w",
+      "delta",
+      "rho",
+      "estimator"
+    ]
+  },
+  "level_r_printed": [
+    "library_versions",
+    "load_sha256",
+    "baseline_sha256"
+  ],
+  "level_r_required": [
+    "unit",
+    "role",
+    "grid",
+    "seed",
+    "replicates",
+    "exact_replicates",
+    "resamples",
+    "min_qualifying",
+    "series_seed",
+    "abforensics_version",
+    "code_sha256"
+  ],
+  "meta_entry": [
+    "series",
+    "source"
+  ],
+  "meta_exact": [
+    "case",
+    "oc_seed",
+    "replicates",
+    "grid",
+    "settings",
+    "epochs",
+    "abforensics_version",
+    "code_sha256",
+    "source_sha256"
+  ],
+  "meta_maps": [
+    "series_seed",
+    "slices",
+    "units"
+  ],
+  "meta_printed": [
+    "library_versions",
+    "run.machine",
+    "run.python",
+    "run.seconds",
+    "run.jobs",
+    "run.units",
+    "complete",
+    "only"
+  ],
+  "meta_sums": [
+    "tables",
+    "flags"
+  ],
+  "record_sha256": {
+    "parts_json": {
+      "opsd_2017_L1": "f8c41615104045c3e13394191697a2ca23ca4f9095a60ade684706464a33e65b",
+      "opsd_2017_L12": "b3b293efb261fd9c9bf4290f2adfb0e30eda2aa8ca82f02b26c3d1fd66077858",
+      "opsd_2017_L2": "9cead24c33b7c1a4ef57331274256b09291cb0aee6294dd8ac80ae672fb6bc0f",
+      "opsd_2017_L24": "00bd2cd783a577ef69efe7b03340fe67edb57f962d1f9a8fb8428c0f5d054c48",
+      "opsd_2017_L4": "423aef99208292de9e1308d434c8c18564c4f13fcc93ea2fa4bc3bad63959e53",
+      "opsd_2017_L6": "4bdb41aec5bd3b895efd73e682bd6ac2311ab34217018cae022ffd9e304e7138",
+      "opsd_2018_L1": "ad19cf4070278ff27dd5be3dcd67122a0c519f7e9513dcbd200869db8ded946b",
+      "opsd_2018_L12": "1055dff1e96b1adbfa732f388b99a547b2e2be300be08d9d4e7d37b40c316500",
+      "opsd_2018_L2": "d51c7e685620d7d2f9ee0c411be9b4b7a9d7664b0e48a92c973dc9e5893ba4f3",
+      "opsd_2018_L24": "bf111b26744d7587bbff8f67c722b89cc1eedff0665e3ae4b754a45ab5f148fd",
+      "opsd_2018_L4": "912bdead4ee1c88c031ea96f539e539cc5619c9d7f71b123cde4e379bbf19002",
+      "opsd_2018_L6": "f4a95659e202ab7f33cfe957ee4fc53c25da0595cdc2f3d5489cbb7dab1d6af0",
+      "opsd_2019_L1": "3364f285513c25e775544e263c1054979d63c98d14d43a3970ee8ad1811f5c21",
+      "opsd_2019_L12": "47dee2fd3a1ee3641fc470af5c0734f2d73974ca47cb5aa6312d59596fc5945d",
+      "opsd_2019_L2": "5121efd1cce288ed486c934370a39e5a3eee45fc884060a8c045f4a6303ba8d3",
+      "opsd_2019_L24": "412ab84a0a83c5804fd61cc41e5f9725ca62134e703404c746086fd746e4d063",
+      "opsd_2019_L4": "2231a9c2533b59b24f5c4c89607f7950469b8a7d78b33639548f520b60670a0b",
+      "opsd_2019_L6": "3d0debd275b62b6590adf33b2f7267706aae3e2a95341f43ca3655b53d5e0f4c",
+      "simulated_L1": "bf0fd1b66f31eb5c97118018900fe1c25e8734465fc4fe72b11a8130cd06b47f",
+      "simulated_L12": "f4e68c650bfe6a0c2c2f6b799a3cf00d5cdf1eefe96f5f4916fb6f7e10ec2a8a",
+      "simulated_L2": "4f6c3086f25f3de98c39a92a1ffebe2afe188e280f4afa9cbb268fe777afde1c",
+      "simulated_L24": "087970e2f426862f6538b7c0bde19e00046a4551f090842063500f52387bbb6a",
+      "simulated_L4": "fb1dcc388e986c23c1c2c301b61e1cda397d5214513964973629ba9102d37efd",
+      "simulated_L6": "978b670baa710c80c649b4bdb65a98e481526aa82557bdfbb14e2456c5aa711c"
+    },
+    "parts_parquet": {
+      "opsd_2017_L1": "e25c4a4e987baf29321120425555d1ed8dc9add409ee8fa0d6347dad6e528f77",
+      "opsd_2017_L12": "930981996f0c13f7e775f78255402c939e008620412f423d796f54d03cdfb5a8",
+      "opsd_2017_L2": "0cabe3ba39c03a26d1d2df665df17d8fab44f3fcfbf34c946f32fc38286aacbb",
+      "opsd_2017_L24": "cc33200f393e48b3de47739277c4be6e130fb0642f2ed3a6679f48fc85b0c6d9",
+      "opsd_2017_L4": "4b87a5114a8d659660e16bae84cefbcdf7a19e49d1a11da627e5aefb6efe7abe",
+      "opsd_2017_L6": "cd4840dc96699669f14a86af7fcba220995d3ba928a0698c26916a9214273444",
+      "opsd_2018_L1": "1ebf4b062baa207a0cb612bfbf24a9e2681b54b602e152aace8a0573674435bd",
+      "opsd_2018_L12": "5bc92ae8f7b06cabf974a87cc31d251ba77e2916df2e0758d825aa5bb6af35e5",
+      "opsd_2018_L2": "e5f05b79a5a3c0ae6789c056eb95c65c3a900212c40e123fd19819b632d54f40",
+      "opsd_2018_L24": "a3e228bb01e90d62d172a2e9763825b472d3d557f728badbb790e833fb2bcfc9",
+      "opsd_2018_L4": "de697f7f4178e6f147299353a2c52c115033bf25db84a784bd23e3e02f6628a6",
+      "opsd_2018_L6": "744065f17f11883f766f730801063d33bde9de591ac251da914c4f194d812174",
+      "opsd_2019_L1": "b55d805fa6f662df9ecab5dea11f7e2f1d2397b3a08b90facdb12d8abf856ef3",
+      "opsd_2019_L12": "22ec47170e73cf4cad769e4ae597dce467c7086a468fffd4d3e8fc433fc70128",
+      "opsd_2019_L2": "d3cc74e25c1cb03ee0d359722709f49d287f66c1edc7ed7a259c4310b92d1aea",
+      "opsd_2019_L24": "7093373ec85aafb87a02d468c256416da73c53e4a65c121cde9226d0f9e11eb7",
+      "opsd_2019_L4": "b96645508a74386a00fab4471512f8dc2dfd7ea8a1ea9c11056b21295b787944",
+      "opsd_2019_L6": "8cb5b5098a0ff7acffd4707cf73f742287c07d4df5d08888813c191d6f574805",
+      "simulated_L1": "8fc4505046ec41a496efe6223d7a7d8adb0609cec14bb5e8d7cfe9dbd9b1d212",
+      "simulated_L12": "b231336cf75da7cf82afc955a007a1658d7ca73b149772de82401db83cba55cc",
+      "simulated_L2": "7fc2ab4e6e951c4dede9bbf10484bf0b83d478fbe7cb5a6240f1a9b951f0f788",
+      "simulated_L24": "6f80d780777552929e603decdf7b089bd7fe00d2cd7eb273205cb82cafad87b2",
+      "simulated_L4": "0a2cb9536cc72fb1b45aa8e51464200efd9fc28912b19f9da6a72ce9c585095e",
+      "simulated_L6": "12601cf4ad614181141392bfb4e5ee2badc595fd1164634db9fbc2944e6f34a2"
+    },
+    "tables": {
+      "oc_aa.csv": "7435aad5b39a6bdfe772bc4c26b2c03f78552fb5b4844889679aee9996293cc9",
+      "oc_effect.csv": "0debc53e8203c74fea2e6edf191695578fe14c1cd525ad062e4f379ab1d1819c",
+      "oc_meta.json": "9d7b9a234acdddf4537896a679acc7d8360de0b1610da48fac2bd0e8769df23e",
+      "oc_robustness.csv": "981897e8e05eb861a425b123629fb1a85f6fa8e099926e80c105c96f537c1880",
+      "oc_truths.csv": "3db41916f09a476b2c0a07600cfd4e681708fd1d4516fe9f9032f89b64da1218"
+    }
+  },
+  "rel": 2e-09,
+  "scale_rules": {
+    "bias": "s = max(|truth|, bias_mc_se * sqrt(n_used))",
+    "estimate,half_width": "s = per-unit median absolute value in the record (fmax semantics)",
+    "gap": "s = max(|truth|, |ref_tau_0|, |ref_tau_p|, |ref_tau_1|) of the row",
+    "other class F": "s = 0",
+    "p_exact,q_bh": "s = 1"
+  },
+  "units": {
+    "opsd_2017_L1": {
+      "estimate": 0.00345445271602793,
+      "half_width": 0.007797332363115394
+    },
+    "opsd_2017_L12": {
+      "estimate": 0.006338975138316516,
+      "half_width": 0.01678953491734978
+    },
+    "opsd_2017_L2": {
+      "estimate": 0.003583979173059859,
+      "half_width": 0.009622860178454724
+    },
+    "opsd_2017_L24": {
+      "estimate": 0.008167245202842534,
+      "half_width": 0.02338071865190571
+    },
+    "opsd_2017_L4": {
+      "estimate": 0.004347809865864806,
+      "half_width": 0.01082672750960914
+    },
+    "opsd_2017_L6": {
+      "estimate": 0.005112190228702872,
+      "half_width": 0.012400454005954386
+    },
+    "opsd_2018_L1": {
+      "estimate": 0.0032013219510353963,
+      "half_width": 0.007461183208742473
+    },
+    "opsd_2018_L12": {
+      "estimate": 0.006028805569855009,
+      "half_width": 0.015199055405079993
+    },
+    "opsd_2018_L2": {
+      "estimate": 0.0033157050162980145,
+      "half_width": 0.009043104323548747
+    },
+    "opsd_2018_L24": {
+      "estimate": 0.007453552560030648,
+      "half_width": 0.021327623263397107
+    },
+    "opsd_2018_L4": {
+      "estimate": 0.0040496860615250735,
+      "half_width": 0.010270445454219585
+    },
+    "opsd_2018_L6": {
+      "estimate": 0.004728766162360287,
+      "half_width": 0.011391527746093692
+    },
+    "opsd_2019_L1": {
+      "estimate": 0.018929503594567076,
+      "half_width": 0.00759270872495866
+    },
+    "opsd_2019_L12": {
+      "estimate": 0.012177237015742047,
+      "half_width": 0.01663145181668328
+    },
+    "opsd_2019_L2": {
+      "estimate": 0.014615063380965047,
+      "half_width": 0.009277333693494663
+    },
+    "opsd_2019_L24": {
+      "estimate": 0.01370117753442671,
+      "half_width": 0.02231769112038808
+    },
+    "opsd_2019_L4": {
+      "estimate": 0.012261210103546246,
+      "half_width": 0.010684185996783266
+    },
+    "opsd_2019_L6": {
+      "estimate": 0.011749539372581167,
+      "half_width": 0.012746536409338378
+    },
+    "simulated_L1": {
+      "estimate": 0.003124143317191807,
+      "half_width": 0.00738411254156306
+    },
+    "simulated_L12": {
+      "estimate": 0.005811122274396396,
+      "half_width": 0.01561857010188697
+    },
+    "simulated_L2": {
+      "estimate": 0.003268002596120685,
+      "half_width": 0.008877013231785963
+    },
+    "simulated_L24": {
+      "estimate": 0.007262889885038124,
+      "half_width": 0.021686223688362833
+    },
+    "simulated_L4": {
+      "estimate": 0.004137618694447563,
+      "half_width": 0.010051527374101882
+    },
+    "simulated_L6": {
+      "estimate": 0.004621808017190736,
+      "half_width": 0.011100880144133182
+    }
+  }
+}

@@ -8,7 +8,7 @@ time-varying routing probability, a linear drift in the baseline yield and three
 Two layers:
 
 * ``simulate_rollout_population`` draws one product-level rollout (560,000 products by default)
-  for ``abf simulate case01-rollout``; ``abf run case01-rollout`` reads the saved population.
+  for ``abf simulate case01-rollout`` and ``abf run case01-rollout``.
 * ``sample_day_arm_counts`` draws the day-by-arm counts directly for the operating
   characteristics. Products are independent and identically distributed within a day, so the
   number of finished products among n products routed to an arm on day d is exactly
@@ -343,9 +343,7 @@ def _two_proportion(n1, y1, n0, y0) -> dict[str, np.ndarray]:
         r0 = np.asarray(y0) / n0
         se = np.sqrt(r1 * (1 - r1) / n1 + r0 * (1 - r0) / n0)
         rel, lo_r, hi_r = _ratio_interval(r1, r0, r1 * (1 - r1) / n1, r0 * (1 - r0) / n0)
-    empty = (n1 == 0) | (n0 == 0)
-    diff = np.where(empty, np.nan, r1 - r0)
-    se = np.where(empty, np.nan, se)
+    diff = r1 - r0
     return {
         "abs": diff,
         "abs_lo": diff - Z95 * se,

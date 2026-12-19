@@ -96,7 +96,7 @@ PACKING_STEP_ERROR_RATE = 0.04  # per packing-step run, identical by arm
 EXTRA_LOADS_POISSON = 0.30  # packing-step runs per product: 1 + Poisson(0.30)
 CYCLE_TIME_LOG_MEAN, CYCLE_TIME_LOG_SD = np.log(1200.0), 0.35  # ms
 AMOUNT_LOG_MEAN, AMOUNT_LOG_SD = np.log(48.0), 0.60  # currency units
-RECORDS_DELAY_MEAN_HOURS = 20.0  # eligibility to finish: exponential, capped (censored) at window
+RECORDS_DELAY_MEAN_HOURS = 20.0  # eligibility to finish: exponential, truncated to the window
 RETURN_PROBABILITY = 0.05  # per finished product, identical by arm
 RETURN_WINDOW_DAYS = 14  # returns land uniformly within this many days of finishing
 
@@ -474,8 +474,8 @@ def simulate_population(config: Mapping[str, Any], rng: np.random.Generator) -> 
     scan_logged = reached_scanner & ~lost
 
     # Finishing timing, drawn for every product (used only where it finishes): time from
-    # eligibility to finishing, exponential capped (censored) at the outcome window, and the
-    # records pipeline's delivery delay, uniform, identical in both arms.
+    # eligibility to finishing, exponential truncated to the outcome window, and the records
+    # pipeline's delivery delay, uniform, identical in both arms.
     timing = streams["timing"].random((2, n))
     records_delay = np.minimum(
         -RECORDS_DELAY_MEAN_HOURS * np.log1p(-timing[0]), prm.outcome_window_hours - 1e-6
