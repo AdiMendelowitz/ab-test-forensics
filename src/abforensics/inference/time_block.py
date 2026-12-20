@@ -341,7 +341,7 @@ def lag_p_effect(
     resolution,
     L=None,  # noqa: N803
     p=0.5,
-    xp=np,  # noqa: N803
+    xp=np,
 ) -> TimeBlockResult:
     """E-E-hour and E-E-period: Horvitz-Thompson estimate and, where the design has one, a bound."""
     _check_design(resolution, k, L, p)
@@ -393,7 +393,7 @@ def ht_exact_test(
     seed_sequence,
     R=999,  # noqa: N803
     p=0.5,
-    xp=np,  # noqa: N803
+    xp=np,
 ) -> tuple[float, int]:
     """Randomisation p-value of |estimate| under R fresh epoch assignments (sharp null)."""
     _check_design(resolution, k, L, p)
