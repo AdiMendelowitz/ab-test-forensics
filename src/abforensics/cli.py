@@ -6,6 +6,7 @@ Commands are added case by case.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from pathlib import Path
@@ -80,9 +81,19 @@ def cmd_run(root: Path, case: str, *, synthetic: bool = False) -> int:
     if case == "case03":
         from abforensics.simulation import oc_case03
 
+        stamp = root / "results" / "case03" / "run_cell.json"
+        before = stamp.stat().st_mtime_ns if stamp.exists() else None
         code = oc_case03.cmd_run(root, synthetic=synthetic)
         if code != 0 or not (root / "case_studies" / CASES[case] / "analysis.ipynb").exists():
             return code
+        if not synthetic and not _rewritten_from_opsd(stamp, before):
+            print(
+                "abf run case03: the committed notebook needs the fetched 2019 slice; "
+                "results/case03/run_cell.json was not rewritten from source=opsd, "
+                "notebook not executed",
+                file=sys.stderr,
+            )
+            return 1
     import subprocess
 
     if case == "case01-rollout":
@@ -108,6 +119,13 @@ def cmd_run(root: Path, case: str, *, synthetic: bool = False) -> int:
         normalise_line_endings(nb)
         print(f"{case}: executed {nb.relative_to(root)}")
     return completed.returncode
+
+
+def _rewritten_from_opsd(stamp: Path, before: int | None) -> bool:
+    """True when ``stamp`` was written by this run (new mtime) with source ``opsd``."""
+    if not stamp.exists() or stamp.stat().st_mtime_ns == before:
+        return False
+    return json.loads(stamp.read_text(encoding="utf-8")).get("source") == "opsd"
 
 
 def normalise_line_endings(path: Path) -> None:
