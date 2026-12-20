@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata in this file.
+title: ab-test-forensics
+authors:
+  - family-names: Mendelowitz
+    given-names: Adi
+repository-code: https://github.com/AdiMendelowitz/ab-test-forensics
+license: MIT

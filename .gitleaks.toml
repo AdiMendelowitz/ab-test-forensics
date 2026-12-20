@@ -1,0 +1,18 @@
+title = "ab-test-forensics"
+
+[extend]
+useDefault = true
+
+# One narrow exception: the 64-hex cache keys of the two operating-characteristic metadata files.
+[[allowlists]]
+description = "64-hex cache keys in the two oc_meta.json files, rule generic-api-key only"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''^results/case01/oc_meta\.json$''',
+  '''^results/case03/oc_meta\.json$''',
+]
+regexTarget = "line"
+regexes = [
+  '''^\s*"key": "[0-9a-f]{64}",?\s*$''',
+]

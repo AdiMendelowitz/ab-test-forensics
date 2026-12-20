@@ -12,6 +12,7 @@
   <a href="case_studies/01_lost_logs_found_lift/README.md">Read the Case 01 investigation</a> ·
   <a href="case_studies/01_lost_logs_found_lift/decision_memo.md">Read the one-page decision memo</a> ·
   Read the Case 01 blog posts: <a href="https://blog.adimendelowitz.dev/ab-test-forensics/lost-logs-found-lift-part-1.html">part I</a>, <a href="https://blog.adimendelowitz.dev/ab-test-forensics/lost-logs-found-lift-part-2.html">part II</a>, <a href="https://blog.adimendelowitz.dev/ab-test-forensics/lost-logs-found-lift-part-3.html">part III</a> ·
+  Read the Case 02 blog post: <a href="https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-1.html">The Two-Faced Metric, part I</a> ·
   <a href="#quick-start">Run it locally</a>
 </p>
 
@@ -26,7 +27,7 @@ Most A/B testing material teaches how to obtain `p < 0.05`. This repository cove
 
 > Does the comparison in front of you still have a causal interpretation?
 
-Each case is an incident investigation on simulated or semi-synthetic data with a known ground truth, so every claim about bias, coverage or false-positive rate is measured by repeated simulation. Every result the package returns states its estimand (or that it has none, for a diagnostic), its assumptions and its warnings, and no function returns a ship decision.
+Each case is an incident investigation on simulated or semi-synthetic data with a known ground truth, so every claim about bias, coverage or false-positive rate is measured by repeated simulation. Every result the package returns states its estimand (or that it has none, for a diagnostic), its assumptions and its warnings, and no estimator returns a ship decision (Case 03's `ship_rule` is a simulated decision rule whose ship, hold and continue rates are measured, not advice).
 
 ## Case 01 at a glance
 
@@ -48,7 +49,7 @@ Source: the operating-characteristics section of the [Case 01 investigation](cas
 | :--- | :--- | :--- |
 | 01 | Can you trust a lift after scan logs are lost? | Built; data and tables regenerate byte for byte from `config.yaml` (checked on Windows 11 and Linux) |
 | 02 | What does a ratio metric actually estimate? | Built; notebook, README, decision memo and data contract committed |
-| 03 | What changes when time is the randomisation unit? | Planned |
+| 03 | What changes when time is the randomisation unit? | Built, results on main |
 
 ### 01 · Lost Logs, Found Lift
 
@@ -69,9 +70,9 @@ A user-randomised, event-analysed ratio metric with heavy-tailed exposure and a 
 
 ### 03 · When time becomes the treatment unit
 
-Planned: carryover under autocorrelated outcomes in a time-block randomised experiment on real hourly load data, analysed with block-aware methods and a washout, with bias and power measured across block lengths.
+Built: carryover under autocorrelated outcomes in a time-block randomised experiment on real hourly load data, analysed with block-aware methods and a washout, with bias and power measured across block lengths. The results on main are confirmed by the [release verification run](https://github.com/AdiMendelowitz/ab-test-forensics/actions/workflows/oc.yml).
 
-Two claims run through the cases: the analysed population must be defined before the data are read, and any selection made after randomisation must not break the comparability of the arms (Case 01), and the variance of an estimate must be computed at the unit that was randomised, whatever unit was measured (Case 02, and Case 03 once built).
+Two claims run through the cases: the analysed population must be defined before the data are read, and any selection made after randomisation must not break the comparability of the arms (Case 01), and the variance of an estimate must be computed at the unit that was randomised, whatever unit was measured (Case 02 and Case 03).
 
 <details>
 <summary><strong>Phase 2 roadmap</strong></summary>
