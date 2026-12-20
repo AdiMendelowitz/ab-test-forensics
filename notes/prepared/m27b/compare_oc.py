@@ -6,6 +6,8 @@ the frozen file tolerance.json (written once from the record alone by `--freeze`
 Exit 0 AGREE, 1 DISAGREE, 2 STOP, 3 AGREE with the year manifests not compared.
 The guard bypass exists only through the environment variable ABF_COMPARE_SELFTEST=1 (set by selftest.py); every verdict line then ends SELFTEST MODE.
 ABF_COMPARE_SKIP_PROVENANCE=1 skips guards G1 and G2; the final verdict line then contains "provenance guards skipped", and such a run never counts for a milestone.
+CR-55: a units[*].key that differs counts as equal only when the two sidecar specs differ in load_sha256 alone, each key
+recomputes exactly from its own sidecar, and the rerun spec with the record's load_sha256 recomputes the record key.
 """
 import argparse
 import csv
@@ -201,6 +203,25 @@ def main():
         print("DISAGREE " + msg)
 
     rec_parts = parts_of(a.record)
+
+    def spec_key(spec):
+        return hashlib.sha256(json.dumps(spec, sort_keys=True).encode("utf-8")).hexdigest()
+
+    def load_only(d, name, rr_key, rec_key):
+        """CR-55: True when the unit's two sidecar specs differ in load_sha256 alone and every key recomputes exactly."""
+        rp, wp = rec_parts.get(name), parts_of(d).get(name)
+        if rp is None or wp is None:
+            return False
+        s1 = json.load(open(rp[1][:-8] + ".json", encoding="utf-8"))
+        s2 = json.load(open(wp[1][:-8] + ".json", encoding="utf-8"))
+        s1.pop("run", None)
+        s2.pop("run", None)
+        if sorted(q for q in set(s1) | set(s2) if s1.get(q) != s2.get(q)) != ["load_sha256"]:
+            return False
+        if spec_key(s1) != rec_key or spec_key(s2) != rr_key:
+            return False
+        return spec_key({**s2, "load_sha256": s1["load_sha256"]}) == rec_key
+
     rr_parts = {}
     for d in a.rerun:
         for k, v in parts_of(d).items():
@@ -309,6 +330,9 @@ def main():
                 r = rec_meta.get(k, {}).get(name, "<absent>")
                 if k == "units":
                     v, r = ({q: v.get(q) for q in ("key", "replicates")}, {q: r.get(q) for q in ("key", "replicates")} if isinstance(r, dict) else r)
+                    if v != r and isinstance(r, dict) and v["replicates"] == r["replicates"] and load_only(d, name, v["key"], r["key"]):
+                        print(f"META {d}: units[{name}] key differs only through load_sha256; both keys recomputed exactly (CR-55)")
+                        continue
                 if v != r:
                     bad(f"META {d}: {k}[{name}] differs from the record")
         for k in tol["meta_printed"]:
