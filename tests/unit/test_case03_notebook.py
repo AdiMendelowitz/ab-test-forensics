@@ -114,5 +114,7 @@ def test_printed_estimates_equal_the_run_cell_table() -> None:
 
 def test_every_figure_cell_wrote_a_figure_file() -> None:
     folder = NB.parent / "figures"
-    names = sorted(p.name for p in folder.glob("fig*.png"))
+    # README media (dark variants, GIF stills) share this folder; count the notebook's own.
+    own = (p for p in folder.glob("fig*.png") if not p.stem.endswith(("-dark", "_still")))
+    names = sorted(p.name for p in own)
     assert len(names) == 5 and all((folder / n).stat().st_size > 0 for n in names)

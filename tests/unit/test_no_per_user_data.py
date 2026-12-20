@@ -179,8 +179,8 @@ _SKIP_DIR_NAMES = {
     "__MACOSX",
 }
 _SKIP_RELATIVE = {"notes", "data/generated", "data/raw"}
-# Files force-added under notes (CR-47): the record commit tracks them, so the walk lists them too.
-_KEEP_FILES = ("notes/prepared/m27b/compare_oc.py", "notes/prepared/m27b/tolerance.json")
+# Nothing under notes/ is tracked, so the walk adds no files from it.
+_KEEP_FILES: tuple[str, ...] = ()
 
 
 def _walk(root):

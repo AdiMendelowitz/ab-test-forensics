@@ -69,3 +69,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_CONFIG: .gitleaks.toml
+          # Pinned: the default 8.24.3 did not apply the .gitleaks.toml allowlist.
+          GITLEAKS_VERSION: 8.30.1
