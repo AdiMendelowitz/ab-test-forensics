@@ -1,6 +1,27 @@
-<h1 align="center">ab-test-forensics</h1>
+<h1 align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/banner.svg">
+<img src="assets/readme/light/banner.svg" width="100%" alt="ab-test-forensics">
+</picture>
+</h1>
 
-<p align="center"><strong>Experiment Forensics: measuring how A/B tests reach the wrong decision.</strong></p>
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/hero.svg">
+<img src="assets/readme/light/hero.svg" width="100%" alt="Experiment Forensics: measuring how A/B tests reach the wrong decision. Does the comparison in front of you still have a causal interpretation?">
+</picture>
+</p>
+
+<p align="center">
+<a href="case_studies/01_lost_logs_found_lift/README.md"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/btn-case01.svg">
+<img src="assets/readme/light/btn-case01.svg" width="240" alt="Read Case 01">
+</picture></a>
+<a href="#quick-start"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/btn-run.svg">
+<img src="assets/readme/light/btn-run.svg" width="240" alt="Run it locally">
+</picture></a>
+</p>
 
 <p align="center">
   <a href="https://github.com/AdiMendelowitz/ab-test-forensics/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/AdiMendelowitz/ab-test-forensics/actions/workflows/ci.yml/badge.svg"></a>
@@ -22,12 +43,18 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="case_studies/01_lost_logs_found_lift/figures/fig3_naive_vs_itt-dark.png">
-    <img src="case_studies/01_lost_logs_found_lift/figures/fig3_naive_vs_itt.png" width="720" alt="Case 01: the intent-to-treat relative lift on routed products is +1.9% (95% interval −2.2% to +6.1%), while the relative lift among products with a logged scan, read on complete data, is +5.5% (+0.96% to +10.3%), against a +1.0% ship threshold.">
-  </picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/lead-case01.svg">
+<img src="assets/readme/light/lead-case01.svg" width="100%" alt="Reading only the logged scans gives a 10.7% false-positive rate, where intent-to-treat keeps 5.1%. Dot plot of three rates for the dashboard reading and intent-to-treat; the numbers are in the Case 01 operating characteristics table below.">
+</picture>
 </p>
-<p align="center"><sub><em>Case 01, a simulated experiment, one selected illustrative run (seed 20260928), complete data (the day-14 dashboard reading is in the case README): the same experiment reads +1.9% on all routed products and +5.5% on products with a logged scan, so the choice of population decides the result.</em></sub></p>
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stats-case01.svg">
+<img src="assets/readme/light/stats-case01.svg" width="100%" alt="10.7%; false positives under a true null, nominal 5%; 85.8%; coverage of the 95% interval, nominal 95%; 33.0%; runs where the bound clears the +1.0% floor; chi-square 85.6; scan-level SRM flags, routing chi-square 0.38">
+</picture>
+</p>
 
 > [!NOTE]
 > Every case is simulated or semi-synthetic, with a known ground truth. No real production incident is involved.
@@ -41,6 +68,26 @@ Reproducible case studies in how online experiments produce the wrong decision, 
 - No estimator returns a ship decision. Each case's decision rule is scored separately, as the rates at which it ships, holds or continues across simulated replicates.
 
 ## Cases at a glance
+
+<p align="center">
+<a href="case_studies/01_lost_logs_found_lift/README.md"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/case-01.svg">
+<img src="assets/readme/light/case-01.svg" width="49%" alt="Case 01: Lost Logs, Found Lift. Can we trust the data?">
+</picture></a>
+<a href="case_studies/02_metric_that_told_two_stories/README.md"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/case-02.svg">
+<img src="assets/readme/light/case-02.svg" width="49%" alt="Case 02: The metric that told two stories. Are we estimating the right quantity?">
+</picture></a>
+<br>
+<a href="case_studies/03_when_time_becomes_the_unit/README.md"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/case-03.svg">
+<img src="assets/readme/light/case-03.svg" width="49%" alt="Case 03: When time becomes the treatment unit. Is the design valid for the system?">
+</picture></a>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/case-04.svg">
+<img src="assets/readme/light/case-04.svg" width="49%" alt="Case 04: specification planned">
+</picture>
+</p>
 
 | Case | Failure mechanism | Symptom | Measured consequence | Valid read | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -79,12 +126,20 @@ flowchart LR
 - The intent-to-treat (ITT) estimate stays valid and the triggered estimate does not.
 
 <details>
-<summary><strong>Case 01 mechanism figure</strong></summary>
+<summary><strong>Case 01 figures</strong></summary>
 
 <p align="center">
   <img src="case_studies/01_lost_logs_found_lift/figures/case01-mechanism.svg" width="720" alt="Case 01 mechanism: random routing feeds both the intent-to-treat analysis of all routed products, which stays valid, and a population of logged scans from which new-station scans for one component batch are missing, so the scan-level SRM check flags and the triggered estimate is invalid.">
 </p>
 <p align="center"><sub><em>Missing scan records change which products appear in the dashboard comparison, while routing is unaffected.</em></sub></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="case_studies/01_lost_logs_found_lift/figures/fig3_naive_vs_itt-dark.png">
+    <img src="case_studies/01_lost_logs_found_lift/figures/fig3_naive_vs_itt.png" width="720" alt="Case 01: the intent-to-treat relative lift on routed products is +1.9% (95% interval −2.2% to +6.1%), while the relative lift among products with a logged scan, read on complete data, is +5.5% (+0.96% to +10.3%), against a +1.0% ship threshold.">
+  </picture>
+</p>
+<p align="center"><sub><em>Case 01, a simulated experiment, one selected illustrative run (seed 20260928), complete data (the day-14 dashboard reading is in the case README): the same experiment reads +1.9% on all routed products and +5.5% on products with a logged scan, so the choice of population decides the result.</em></sub></p>
 
 </details>
 

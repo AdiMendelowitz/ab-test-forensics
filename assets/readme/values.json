@@ -1,0 +1,56 @@
+{
+  "B": {
+    "value": "5,000",
+    "raw": "5000",
+    "source": "results/case01/oc_scenarios.csv",
+    "readme_token": ""
+  },
+  "chi_route": {
+    "value": "0.38",
+    "raw": "0.38",
+    "source": "case_studies/01_lost_logs_found_lift/analysis.ipynb",
+    "readme_token": "0.38"
+  },
+  "chi_scan": {
+    "value": "85.6",
+    "raw": "85.62",
+    "source": "case_studies/01_lost_logs_found_lift/analysis.ipynb",
+    "readme_token": "85.6"
+  },
+  "cov_dash": {
+    "value": "85.8",
+    "raw": "0.8584",
+    "source": "results/case01/oc_scenarios.csv",
+    "readme_token": "85.8%"
+  },
+  "cov_itt": {
+    "value": "94.7",
+    "raw": "0.947",
+    "source": "results/case01/oc_scenarios.csv",
+    "readme_token": "94.7%"
+  },
+  "fpr_dash": {
+    "value": "10.7",
+    "raw": "0.1066",
+    "source": "results/case01/oc_scenarios.csv",
+    "readme_token": "10.7%"
+  },
+  "fpr_itt": {
+    "value": "5.1",
+    "raw": "0.0508",
+    "source": "results/case01/oc_scenarios.csv",
+    "readme_token": "5.1%"
+  },
+  "ship_dash": {
+    "value": "33.0",
+    "raw": "0.3296",
+    "source": "results/case01/oc_scenarios.csv",
+    "readme_token": "33.0%"
+  },
+  "ship_itt": {
+    "value": "11.1",
+    "raw": "0.1108",
+    "source": "results/case01/oc_scenarios.csv",
+    "readme_token": "11.1%"
+  }
+}
