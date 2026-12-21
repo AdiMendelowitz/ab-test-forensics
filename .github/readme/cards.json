@@ -1,0 +1,22 @@
+{
+  "banner":       {"left": "ab-test-forensics", "right": "Experiment forensics · Cases 01 to 03 built · Case 04 planned"},
+  "lead-case01":  {"kicker": "CASE 01 · LEAD FINDING",
+                   "headline": "Reading only the logged scans gives a {fpr_dash}% false-positive rate, where intent-to-treat keeps {fpr_itt}%",
+                   "rows": [
+                     {"label": "False positives under a true null", "nominal": 5, "dash": "fpr_dash", "itt": "fpr_itt"},
+                     {"label": "Coverage of the 95% interval", "nominal": 95, "dash": "cov_dash", "itt": "cov_itt"},
+                     {"label": "Lift bound clears the +1.0% floor", "nominal": null, "dash": "ship_dash", "itt": "ship_itt"}],
+                   "legend_dash": "Dashboard reading (logged scans, day 14)",
+                   "legend_itt": "Intent-to-treat (routed products)",
+                   "legend_tick": "tick = nominal",
+                   "source": "{B} runs per scenario · results/case01/oc_scenarios.csv"},
+  "stats-case01": {"tiles": [
+                     {"fill": "butter", "big": "{fpr_dash}%", "small": "false positives, nominal 5%"},
+                     {"fill": "teal",   "big": "{cov_dash}%", "small": "coverage, nominal 95%"},
+                     {"fill": "coral",  "big": "{ship_dash}%", "small": "clear the +1.0% floor"},
+                     {"fill": "blue",   "big": "χ² {chi_scan}", "small": "scan SRM flags; routing {chi_route}"}]},
+  "case-01":      {"num": "01", "accent": "coral", "title": "Lost Logs, Found Lift", "question": "Can we trust the data?", "status": "built"},
+  "case-02":      {"num": "02", "accent": "teal", "title": "The metric that told two stories", "question": "The right quantity?", "status": "built"},
+  "case-03":      {"num": "03", "accent": "blue", "title": "When time becomes the treatment unit", "question": "Valid for the system?", "status": "built"},
+  "case-04":      {"num": "04", "accent": "butter", "title": "Specification planned", "question": "", "status": "planned"}
+}
