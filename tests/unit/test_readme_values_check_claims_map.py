@@ -175,7 +175,7 @@ def test_default_mode_output_is_unchanged_without_the_flag(tmp_path: Path, capsy
     assert stop.value.code == 2
 
 
-# ----- A226 (2026-11-18): the decision memo, checked against the same artefacts -----
+# ----- The decision memo, checked against the same artefacts -----
 
 
 def memo(repo: Repo, body: str) -> None:
@@ -246,3 +246,15 @@ def test_memo_summary_line_names_the_memo(tmp_path: Path, capsys) -> None:
     )
     assert code == 0
     assert out == expected
+
+
+def test_standard_error_context_alone_gives_no_divide_by_100_hint():
+    def hint(masked: str) -> bool:
+        match = check.NUMBER_RE.search(masked)
+        assert match is not None
+        return check.own_hint(masked, match)
+
+    assert not hint("the standard error is 0.4 here")
+    assert not hint("an estimate of 2.0 (SE 0.4)")
+    assert hint("a gap of 0.4 points here")
+    assert hint("a rate of 0.4% here")

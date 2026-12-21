@@ -10,8 +10,9 @@ not stored here: the author supplies it from the package page https://doi.org/10
 as --source (an http(s) or file URL, fetched with urllib, or a path to a copy of the file).
 
 The script computes the sha256 of the whole file, keeps the rows whose UTC timestamp falls in the
-requested calendar year, and asserts on that slice (any failure prints every count, ends with
-"FETCH RESULT: REFUSED <names of the failed checks>", exits 2 and writes nothing):
+requested calendar year, and asserts on that slice. The columns check refuses at once, before any
+count; any failure of a later check prints every count. Either way the script ends with
+"FETCH RESULT: REFUSED <names of the failed checks>", exits 2 and writes nothing:
 
     columns         the timestamp column and the load column both exist in the header (if not, the
                     header names that look like timestamps are printed)

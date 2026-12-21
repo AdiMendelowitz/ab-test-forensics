@@ -33,6 +33,18 @@ jobs:
       - run: uv run python scripts/readme_values_check.py --doc decision_memo.md
       - run: uv run pytest
 
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.14"
+      - run: uv sync --locked --group dev
+      - run: uv run pytest -p no:cacheprovider
+
   canary:
     # Ubuntu 26.04 canary: non-blocking; it warns before the image pinned by the other jobs is retired.
     runs-on: ubuntu-26.04
