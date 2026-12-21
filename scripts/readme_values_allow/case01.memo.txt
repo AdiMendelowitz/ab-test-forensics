@@ -1,5 +1,6 @@
 # Numbers in the case01 decision memo that no committed artefact holds as printed; one line per token and place.
-+2.55% | mulated size (+2.55% on all produc  # analytic power at +2.55% against the +1.0% floor, README Sizing section
+1.61% | defect 1.61% of the time  # results/case01/rollout/oc_rollout_canary.csv stage 1 exact_power 0.0160530125
+16.1% | clears the floor in 16.1%  # results/case01/rollout/oc_rollout_scenarios.csv S0 kappa 0.003125 pooled ship_rate 0.161
 +5% | me within its +5% margin on the  # guardrail margin config.yaml key cycle_time_p95_max_increase_relative 0.05
 1.75 | 03). of that, 1.75 is bias from  # bias share of the 2.20-point overstatement, results/case01/oc_contrasts.csv
 10% | heck misses a 10% loss 80.6% of  # scan-level SRM power at a 10% loss, results/case01 power tables
@@ -10,6 +11,7 @@
 4200 | - about 4,200 new-station p  # 4,200 = excess missing new-station products from the older batch; scan loss config.yaml key scan_loss_probability 0.35
 5.12% | point margin (5.12% new station,  # analysis.ipynb cell 26 packing-step error rates by arm
 5.16% | new station, 5.16% old station).  # analysis.ipynb cell 26 packing-step error rates by arm
+63.46% | stage and 63.46% at the second  # results/case01/rollout/oc_rollout_canary.csv stage 2 exact_power 0.6345616016
 7 | station raise 7-day yield eno  # config.yaml key outcome_window_days 7
 80.6% | es a 10% loss 80.6% of the time,  # scan-level SRM power at a 10% loss, results/case01 power tables
 97.5% | 5%) or final (97.5%) look.  # interval levels of the two looks (95% interim, 97.5% final), README Interim look

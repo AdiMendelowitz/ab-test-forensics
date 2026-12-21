@@ -37,6 +37,10 @@ An experiment sized for the question, with the lower bound on clicks per eligibl
 - 57,600 resampled draws per arm give 0.81 and 0.82 probability of that outcome (two runs of B = 2,000, MC SE 0.0087 and 0.0086) if the true gain is +2.5%. The harness gives no sizing for real traffic.
 - An inconclusive result at that size is no evidence of no effect for a +1.0% gain, where analytic power against the floor is 0.110.
 
+## Staged rollout
+
+A staged release does not change which quantity this memo reads, clicks per eligible user, so the memo offers no stage reading.
+
 ## Open risks
 
 - Every effect is simulated. Baselines resample 15,143 EB-NeRD readers, while treatment and the guardrail are simulated because the data records no negative feedback.
