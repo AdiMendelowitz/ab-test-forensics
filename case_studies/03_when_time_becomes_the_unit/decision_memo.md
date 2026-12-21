@@ -34,6 +34,10 @@ E-C and E-D (M = 2L) at w = 4 did not flag either and reject more often (50.7% a
 
 The recommendation is withdrawn if a regenerated table (compared with exact keys, integers and labels, and floats within a relative tolerance of 2e-09) or a clean-clone run puts E-B at L = 6, k = 4, w = 4, adjusted outcome, more than 3.0 MC SE from 95% in coverage of its truth or of zero, or more than 3.0 MC SE from zero in bias.
 
+## Staged rollout
+
+Every figure in this memo comes from runs in which each epoch's coin is fair, so about half of all epochs are treated. A release that treats a different share, such as a small first stage, changes how often carryover from a treated epoch lands on another treated epoch, which moves the bias the washout has to absorb and the power. A fresh run at that share is needed before any figure here is relied on for it. Until then the rule's branch stays continue, and the next step is still the owner's choice set out in the Recommendation.
+
 ## Open risks
 
 - Every rate is conditional on one year in one country.

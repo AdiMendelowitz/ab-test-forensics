@@ -50,6 +50,12 @@ A lift of the simulated size (+2.55% on all products) would clear the bar only a
 - Cycle time within its +5% margin on the older batch, with a verified logging mechanism.
 - No return breach on the complete cohort.
 
+## Staged rollout
+
+- After the repaired rerun passes, release through the three-stage ramp in [rollout/README.md](rollout/README.md).
+- Read the ramp with the day-standardised contrast for the whole ramp, or with the final stage alone for the last allocation, and never pool the stages. In the simulation the baseline yield drifts upwards while the new-station share rises, so the pooled estimate averages +5.17% against a true relative effect of 2.55%. Its lower bound clears the +1.0% ship floor in 70.0% of rollouts, against 5.8% for the day-standardised contrast, and with no true effect it still clears the floor in 16.1%.
+- A quiet stage-end check at the first stage is no evidence that the defect is gone. The ramp's scan-level sample-ratio check, run once at the end of each stage, flags the Case 01 defect 1.61% of the time at the first stage and 63.46% at the second, for this defect size.
+
 ## Open risk: records delay
 
 The records delay is up to 36 hours and is generated identically in both arms, so any extract before 24 March 12:00 UTC is incomplete in both.
