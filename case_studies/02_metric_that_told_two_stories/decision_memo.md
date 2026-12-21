@@ -1,24 +1,44 @@
 # Decision memo: feed-ranking change, click-through rate and engagement
 
 To: Feed product lead
+
 From: Experimentation analyst
+
 Date: 11 October 2026, revised 16 November 2026
 
-No real experiment ran: this memo reads one selected draw of a simulation built on EB-NeRD reading data. Recommendation: the draw does not meet the engagement success criterion (row 5 of the rule, where the gain is not shown to exceed the +0.5% floor), so the rule's output is do not ship the ranking change as an engagement gain; decide it on its own efficiency rule if the serving-cost case matters.
+> [!IMPORTANT]
+> **Recommendation: do not ship the ranking change as an engagement gain.** The rule lands in row 5: clicks per eligible user changed from 15.43 to 15.40 (−0.21%, 95% interval −1.53% to +1.12%), so the gain is not shown to exceed the +0.5% floor. If the serving-cost case matters, decide it on its own efficiency rule.
 
-What the experiment was meant to decide: whether the new ranking model raises engagement enough to justify its serving cost. The rule, fixed before the illustrative draw was selected, ships if the lower bound of the 95% interval on relative lift in clicks per eligible user exceeds +0.5% and the negative-feedback guardrail passes its +5% margin.
+No real experiment ran, and the README holds the detail of the simulation this memo reads.
 
-What the dashboard showed: click-through rate up from 0.0904 to 0.0952 (5.37%), with a naive 95% interval of +5.07% to +5.66% and p far below 0.001.
+## The decision
 
-What we found: the dashboard divides all clicks by all impressions and treats each impression as an independent trial, although sampled user draws were randomised and a draw's impressions share that user's click propensity. On this draw the user-level interval is 1.49 times as wide as the dashboard's, and across 400 A/A splits of the real users the naive test rejects a true null at nominal 5% in 16.8% of splits (about 7,570 users per arm, MC SE 1.9 points). The ranking change also removes in-views that carried few clicks, so in-views per user fall by 5.29% (95% interval −6.60% to −3.97%) and the ratio rises. In the simulation's ground truth, the removal alone costs 2.44% of clicks per user and the +2.5% lift in click probability offsets that loss; on this draw, clicks per user were not shown to rise. Assignment and invariant checks raise no flag at alpha 0.001 (control 57,381 and treatment 57,819 draws, p = 0.197).
+The new ranking had to raise engagement enough to justify its serving cost. The rule, fixed before the draw was selected, ships if:
 
-What the corrected analysis says: with a user-level interval, click-through rate is still up 5.37% (95% interval +4.93% to +5.81%) and that statement concerns impression-weighted click-through. Clicks per eligible user, the quantity this decision reads, changed from 15.43 to 15.40 (−0.21%, 95% interval −1.53% to +1.12%), so the rule reaches row 5: the engagement gain is not shown to exceed the +0.5% floor. The simulated negative-feedback guardrail passes (−9.82%, interval −11.79% to −7.81%).
+- the lower bound of the 95% interval on relative lift in clicks per eligible user exceeds +0.5%, and
+- the negative-feedback guardrail passes its +5% margin.
 
-Why the recommendation follows: the rule is written on clicks per eligible user, and its lower bound (−1.53%) sits below the +0.5% floor. One caveat applies to the metric and is not an open decision blocker under row 2 of the rule, the row that stops the decision while any blocker is open: the click-through rate and the mean user-level rate have a post-treatment denominator, so neither supports an engagement claim, and the decision reads clicks per eligible user, which does not.
+## What we found
 
-What would change the decision: an experiment sized for the question, in which the lower bound on clicks per eligible user exceeds +0.5% with the guardrail passing; 57,600 resampled draws per arm give 0.81 and 0.82 probability of that outcome (two runs of B = 2,000, MC SE 0.0087 and 0.0086) if the true gain is +2.5%, measured by resampling the 15,143-user base with replacement (3.80 draws per user per arm), so it describes the harness and gives no sizing for real traffic. An inconclusive result at that size is no evidence of no effect for a +1.0% gain, where analytic power against the floor is 0.110. A separate decision on serving cost per impression would need its own floor and rule.
+- The team's dashboard reading was click-through rate up from 0.0904 to 0.0952 (5.37%), with a naive 95% interval of +5.07% to +5.66% and p far below 0.001.
+- That comparison treats each impression as an independent trial, although sampled user draws were randomised. The user-level interval is 1.49 times as wide, and across 400 A/A splits of the real users the naive test rejects a true null at nominal 5% in 16.8% of splits (MC SE 1.9 points).
+- The ranking change removes in-views that carried few clicks, so in-views per user fall by 5.29% (95% interval −6.60% to −3.97%) and the ratio rises.
+- With a user-level interval, click-through rate is still up 5.37% (95% interval +4.93% to +5.81%), an impression-weighted statement. Clicks per eligible user, the quantity this decision reads, were not shown to rise, and the simulated guardrail passes (−9.82%, interval −11.79% to −7.81%).
+- Assignment checks raise no flag at alpha 0.001 (control 57,381 and treatment 57,819 draws, p = 0.197).
 
-Open risks:
-- Every effect is simulated: baselines resample 15,143 EB-NeRD readers; treatment and the guardrail are simulated (the data records no negative feedback).
-- Population: EB-NeRD active readers (README, Data provenance), treated as independent; intervals are conditional on that selection and feed interference is not modelled.
-- One selected draw (first seed at or above 20261002 showing the story; README, Data provenance); a random seed shows it in 0.961 of 2,000 replicates (MC SE 0.0043).
+## Why the recommendation follows
+
+The lower bound on clicks per eligible user (−1.53%) sits below the +0.5% floor. Click-through rate and the mean user-level rate have a post-treatment denominator, so neither supports an engagement claim, a caveat that row 2 of the rule does not read.
+
+## What would change the decision
+
+An experiment sized for the question, with the lower bound on clicks per eligible user above +0.5% and the guardrail passing.
+
+- 57,600 resampled draws per arm give 0.81 and 0.82 probability of that outcome (two runs of B = 2,000, MC SE 0.0087 and 0.0086) if the true gain is +2.5%. The harness gives no sizing for real traffic.
+- An inconclusive result at that size is no evidence of no effect for a +1.0% gain, where analytic power against the floor is 0.110.
+
+## Open risks
+
+- Every effect is simulated. Baselines resample 15,143 EB-NeRD readers, while treatment and the guardrail are simulated because the data records no negative feedback.
+- The population is EB-NeRD active readers, treated as independent, so intervals are conditional on that selection and feed interference is not modelled.
+- The memo reads one selected draw of a simulation built on EB-NeRD reading data (first seed at or above 20261002 showing the story), and a random seed shows it in 0.961 of 2,000 replicates (MC SE 0.0043).

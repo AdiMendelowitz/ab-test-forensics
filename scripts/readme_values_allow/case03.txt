@@ -1,0 +1,168 @@
+# Numbers in the case03 README that no committed artefact holds as printed, or that the checker cannot place in a table; one line per token and place.
+4 | = 2l) at w = 4 also did not  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (E-C and E-D at w = 4)
+0 | shared by w = 0 and w = 4, an  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+4 | w = 0 and w = 4, and no seed  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+0 | ntrast at w = 0 is −0.0138 (9  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+8,760 | load series (8,760 hours). in th  # config.yaml key design.hours (8760), the length of the 2019 slice
+95% | d a two-sided 95% normal interv  # interval level 95% (two-sided) of the estimator definition, README section The experiment (design level 5%)
+256 | read. its sha-256 is recorded i  # SHA-256: the number in the hash-function name, not a data value
+8,760 | e 2019 slice (8,760 hours); the f  # config.yaml key design.hours (8760)
+1 | he values l = 1, 2, 4, 6, 12  # config.yaml grid.L / grid.k value (epoch length L = 1 or carryover order k = 1)
+2 | values l = 1, 2, 4, 6, 12 and  # config.yaml grid.L / grid.k value (L = 2 or k = 2)
+4 | ues l = 1, 2, 4, 6, 12 and 24  # config.yaml grid.L / grid.k value (L = 4 or k = 4)
+8,760 | h divides t = 8,760 (the epoch co  # config.yaml key design.hours (8760), T in the text
+1 | it equals log(1 - delta) exac  # formula notation: assignment value 1 (treated) in the potential-outcome path Y_t(0, ..., 0, 1)
+1 | and over j = 1 to k of the c  # formula notation: index j = 1 to k and the assignment value 1 in the tau_1 contrast
+1 | ver hours k + 1 to t with equ  # formula index: hours k + 1 to T of the estimand definition
+1 | arget. at l = 1 treated and c  # config.yaml grid.L value L = 1 (design label)
+0 | uch | tau_p = 0 | iid two-sam  # null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+0 | t w | tau_p = 0 | delete-one-  # null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+0 | t w | tau_p = 0 | one-depende  # null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+0 | ion | tau_p = 0 | bartlett ha  # null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+2 | rs of periods 2 to n_e, for k  # index label: periods 2 to n_e of the E-E-period estimand
+0 | = l | tau_p = 0 by the asympt  # null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+1 | ver hours k + 1 to t | tau_p  # formula index: hours k + 1 to T of the E-E-hour estimand
+0 | o t | tau_p = 0 by the asympt  # null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+0 | ity | tau_p = 0 | iid welch f  # null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+0 | u_0 | tau_0 = 0 | epoch-level  # null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+0 | u_1 | tau_1 = 0 | one-depende  # null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+0 | which at w = 0 equals e-a's,  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (w = 0)
+97.5% | _0, tau_1) at 97.5% each is also  # Bonferroni level for the joint rectangle, 1 - 0.05/2 = 97.5% each, from the 95% design level; README section Units, estimands and the estimator table
+5% | test rejects 5% of the time a  # nominal rejection level 5% (design level)
+95% | l covers zero 95% of the time.  # nominal coverage level 95% (design level)
+1.0 | ,188 | 32.4% (1.0) † | 34.0% (1  # value held by results/case03/oc_aa.csv data row 172 (opsd_2019, E-A, iid_welch, L=4, unadjusted, w=0), column rejection_mc_se x100; the checker finds no table-level evidence for this cell
+3.0 | ing more than 3.0 mc se from it  # config.yaml key operating_characteristics.flag_mc_se (3.0)
+1 | ominal at l = 1 and rejects a  # config.yaml grid.L value L = 1 (design label)
+95% | o at close to 95% at every l.  # nominal coverage level 95% (design level)
+0.001 | ags below p = 0.001. in the commi  # design-check flag threshold p = 0.001, stated in the analysis notebook (case_studies/03_when_time_becomes_the_unit/analysis.ipynb, markdown cell 2 and code cell 3 `flagged = p_binom < 0.001`); a spec constant, not a computed value
+55.2% | | 24 | 55.2% | 67.2% | 53.  # value held by results/case03/oc_robustness.csv data row 418 (series opsd_2017, E-A, iid_welch, L=24, unadjusted, w=0), column rejection = 0.552; the checker finds no table-level evidence for this cell
+53.7% | 67.2% | 53.7% | 70.0% | 53.  # value held by results/case03/oc_robustness.csv data row 880 (series opsd_2018, E-A, iid_welch, L=24, unadjusted, w=0), column rejection = 0.5365 (half-up); the checker finds no table-level evidence for this cell
+3.0 | ult more than 3.0 mc se from it  # config.yaml key operating_characteristics.flag_mc_se (3.0)
+4 | the w = 4 ship rate of  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+4 | e-b at w = 4 retains the last  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+0 | eject tau_p = 0 at the 5% two  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+96.5% | gle covers in 96.5% (mc se 0.4 po  # value held by results/case03/oc_effect.csv data row 3978 (JOINT, primary, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=0), column coverage; the checker finds no table-level evidence for this cell
+3.0 | its more than 3.0 mc se above 9  # config.yaml key operating_characteristics.flag_mc_se (3.0)
+95% | 0 mc se above 95%, the conserva  # nominal coverage level 95% (design level)
+18 | predictions, 18 band rows, 18  # count of items in the document: 18 band rows = P2 1 + P3 2 + P4 3 + P5 6 + P6 3 + P7 1 + P8 2
+18 | scored a hit (18 band rows, 18  # count of items in the document: 18 band rows and 18 hits (1 + 2 + 3 + 6 + 3 + 1 + 2 = 18)
+0 | ows, 18 hits, 0 misses, score  # count in the document: 0 misses = 18 band rows - 18 hits
+68286236 | ecord commit c68286236ac5.  # commit hash fragment: the record commit c68286236ac5 (git log lists it as c682862, "Case 03: record operating-characteristic tables"), an identifier, not a data value
+6 | usted, l = 6, 12, 24 | coverag  # config.yaml grid.L value (L = 6, 12, 24 of prediction P5)
+2.58 | ias more than 2.58 mc se from ze  # z-multiplier of prediction P6 (2.58 MC SE band), a design constant stated in the prediction text of README section Eight predictions (99% two-sided normal point 2.5758 rounded)
+−0.00282 | values); bias −0.00282 (mc se 9.51e-  # value held by results/case03/oc_effect.csv data row 3952 (E-B, jackknife, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=0), column bias; the checker finds no table-level evidence for this cell
+0.00949 | ratio 0.281 (mc se 0.00949, fr  # derived MC SE of the ratio: bias_mc_se divided by the absolute truth, 9.510390905e-05 / 0.01001652855 = 0.0094947, results/case03/oc_effect.csv data row 3952 (E-B, committed cell, w=0); no cell holds it
+29.6 | se 9.51e-05), 29.6 mc se from ze  # derived ratio |bias| / bias_mc_se = 29.6369 from oc_effect.csv data row 3952 (E-B, w=0, committed cell); no cell holds it
+2.58 | | bias within 2.58 mc se of zero  # z-multiplier of prediction P6 (2.58 MC SE band), a design constant stated in the prediction text of README section Eight predictions
+1.01e-04 | f zero | bias 1.01e-04 (mc se 1.10e-  # value held by results/case03/oc_effect.csv data row 3964 (E-B, jackknife, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=4), column bias; the checker finds no table-level evidence for this cell
+1.10e-04 | 01e-04 (mc se 1.10e-04), 0.918 mc se  # value held by results/case03/oc_effect.csv data row 3964 (E-B, jackknife, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=4), column bias_mc_se; the checker finds no table-level evidence for this cell
+135 | mptotic test, 135 effect cells  # derived count of effect cells with k <= L: grid.L x grid.k pairs with k <= L (15) x grid.delta (3) x grid.rho (3) = 135; oc_effect.csv holds 135 E-E-period bound rows per outcome (extension False), recounted
+0 | s that at w = 0 the epoch-lev  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+4 | d that at w = 4 the bias is w  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+0 | cident at w = 0 and the repai  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+4 | repair at w = 4</summary>  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+6 | ration at l = 6 (e-e-period a  # config.yaml key committed_cell.L (6)
+4 | shown at k = 4):  # config.yaml key committed_cell.k (4)
+0 | rategy at w = 0 against its o  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+5% | n null at the 5% two-sided lev  # nominal two-sided test level 5% (design level)
+0 | strategy, w = 0 | truth (gap)  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (table header w = 0)
+0 | ch | −0.0100 (0) | −0.00282 (  # value held by results/case03/oc_truths.csv data row 1318 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-A), column gap = 0; the checker finds no table-level evidence for this cell
+0 | fe | −0.0100 (0) | −0.00282 (  # value held by results/case03/oc_truths.csv data row 1315 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-B), column gap = 0; the checker finds no table-level evidence for this cell
+0 | nt | −0.0100 (0) | −0.00282 (  # value held by results/case03/oc_truths.csv data row 1316 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-C), column gap = 0; the checker finds no table-level evidence for this cell
+0 | l | −0.0100 (0) | −0.00282 (  # value held by results/case03/oc_truths.csv data row 1317 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-D), column gap = 0; the checker finds no table-level evidence for this cell
+−2.95e-08 | st | −0.0100 (−2.95e-08) | 1.57e-04 (  # value held by results/case03/oc_truths.csv data row 1320 (E-E-period, L=6, k=4, w=0, delta=0.02, rho=0.5), column gap = -2.953984075e-08; the checker finds no table-level evidence for this cell
+−2.15e-05 | ch | −0.0100 (−2.15e-05) | 1.49e-04 (  # value held by results/case03/oc_truths.csv data row 1321 (E-F, L=6, k=4, w=0, delta=0.02, rho=0.5), column gap = -2.147224416e-05; the checker finds no table-level evidence for this cell
+−2.15e-05 | nt | −0.0100 (−2.15e-05) | 1.49e-04 (  # value held by results/case03/oc_truths.csv data row 1321 (E-F, L=6, k=4, w=0, delta=0.02, rho=0.5), column gap; the checker finds no table-level evidence for this cell
+0 | at w = 0 the bias and  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+4 | flag. at w = 4, e-b, e-c and  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+4 | strategy, w = 4 | bias (mc se  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (table header w = 4)
+4 | or e-b at w = 4</summary>  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+10 | | e-a | 10 (w = 0) | 306  # derived count: rows of results/case03/oc_aa.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+306 | 10 (w = 0) | 306 (w = 0) | 204  # derived count: rows of results/case03/oc_effect.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+204 | 306 (w = 0) | 204 (w = 0) |  # derived count: rows of results/case03/oc_effect.csv with estimator=E-A, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+186 | | e-b | 0 | 186 (w = 0: 134,  # derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+134 | | 186 (w = 0: 134, w = 1: 43, w  # derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+43 | : 134, w = 1: 43, w = 2: 9, w  # derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+9 | 1: 43, w = 2: 9, w = 4: 0) |  # derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+318 | , w = 4: 0) | 318 (w = 0: 204,  # derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+204 | | 318 (w = 0: 204, w = 1: 89, w  # derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+89 | : 204, w = 1: 89, w = 2: 25, w  # derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+25 | 1: 89, w = 2: 25, w = 4: 0) |  # derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+189 | | e-c | 0 | 189 (w = 0: 135,  # derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+135 | | 189 (w = 0: 135, w = 1: 45, w  # derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+45 | : 135, w = 1: 45, w = 2: 9, w  # derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+9 | 1: 45, w = 2: 9, w = 4: 0) |  # derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+41 | | e-d | 41 (w = 0: 16, w  # derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+16 | | 41 (w = 0: 16, w = 1: 11, w  # derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+11 | 0: 16, w = 1: 11, w = 2: 9, w  # derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+9 | 1: 11, w = 2: 9, w = 4: 5) |  # derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+5 | 2: 9, w = 4: 5) | 1,283 (w =  # derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=4, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+1,283 | , w = 4: 5) | 1,283 (w = 0: 552,  # derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+552 | 1,283 (w = 0: 552, w = 1: 370,  # derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+370 | : 552, w = 1: 370, w = 2: 244,  # derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+244 | : 370, w = 2: 244, w = 4: 117)  # derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+117 | : 244, w = 4: 117) | 636 (w = 0  # derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=4, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+636 | w = 4: 117) | 636 (w = 0: 408,  # derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+408 | | 636 (w = 0: 408, w = 1: 178,  # derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+178 | : 408, w = 1: 178, w = 2: 50, w  # derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+50 | : 178, w = 2: 50, w = 4: 0) |  # derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+6 | -period | 0 | 6 (w = 0) | 0 |  # derived count: rows of results/case03/oc_effect.csv with estimator=E-E-period, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+36 | | e-f | 36 (w = 0) | 324  # derived count: rows of results/case03/oc_aa.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+324 | 36 (w = 0) | 324 (w = 0) | 0 |  # derived count: rows of results/case03/oc_effect.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+54 | e-g | 0 | 0 | 54 (w = 0) |  # derived count: rows of results/case03/oc_effect.csv with estimator=E-G, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+54 | e-h | 0 | 0 | 54 (w = 0) |  # derived count: rows of results/case03/oc_effect.csv with estimator=E-H, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+25 | t rectangle | 25 (w = 0) | 233  # derived count: rows of results/case03/oc_aa.csv with estimator=JOINT, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+233 | 25 (w = 0) | 233 (w = 0) | 0 |  # derived count: rows of results/case03/oc_effect.csv with estimator=JOINT, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+2.3 | | 199 of 852, 2.3 expected if n  # value held by results/case03/oc_meta.json flags[oc_aa.csv].expected_false_flags_if_nominal = 2.300226246; the checker finds no table-level evidence for this cell
+2,527 | if nominal | 2,527 of 7,038, 19.  # value held by results/case03/oc_meta.json flags[oc_effect.csv].flagged; the checker finds no table-level evidence for this cell
+7,038 | al | 2,527 of 7,038, 19.0 expecte  # value held by results/case03/oc_meta.json flags[oc_effect.csv].tests; the checker finds no table-level evidence for this cell
+6 | and e-f, and 6 bias flags ea  # derived count: rows of results/case03/oc_aa.csv with estimator=E-G, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+0 | and e-h (w = 0). both are ra  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (w = 0 in the bias-flag sentence)
+30 | ag counts are 30 for e-a, 156  # derived count: rows of results/case03/oc_robustness.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+156 | e 30 for e-a, 156 for e-d, 2 fo  # derived count: rows of results/case03/oc_robustness.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+2 | 156 for e-d, 2 for e-e-perio  # derived count: rows of results/case03/oc_robustness.csv with estimator=E-E-period, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+108 | r e-e-period, 108 for e-f and 6  # derived count: rows of results/case03/oc_robustness.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+67 | 8 for e-f and 67 for the joint  # derived count: rows of results/case03/oc_robustness.csv with estimator=JOINT, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+4 | on e-b at w = 4, so rule 2 (n  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+8,760 | e slice lacks 8,760 consecutive u  # config.yaml key design.hours (8760)
+0 | es e-b at w = 0, so the washo  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+4 | ch e-b at w = 4 does not.  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+0 | it is at w = 0.  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+0.02 | es are within 0.02 of the normal  # E-D fixed-b constants of the code: the grid start b = 0.02 (_GRID_START in src/abforensics/inference/time_block.py) and the largest shift of the critical value from 1.96 (0.0163 at b = 48/8760 from FIXED_B_COEFFICIENTS in the same file), not table cells
+95% | f a two-sided 95% interval, whi  # nominal level 95% (design level)
+97.5% | s a one-sided 97.5% bound, and so  # Bonferroni level 97.5% each = 1 - 0.05/2 (design)
+4.4 | 01.6 seconds (4.4 hours) with 4  # derived: oc_meta.json run.seconds 16001.6 / 3600 = 4.4449 hours, shown to one decimal; no cell holds hours
+10.25832 | 20-10-06 (doi 10.25832/time_series/2  # citation identifier: DOI prefix 10.25832 of the Open Power System Data package
+8,760 | 2019 slice of 8,760 hourly rows.  # config.yaml key design.hours (8760)
+03437691 | 1314cbf9c321cc03437691cd4be95c3a6f07  # SHA-256 hex fragment of the downloaded OPSD file (digits inside the hash string), an identifier, not a value
+2020 | system data. 2020. data package  # citation year (Open Power System Data 2020, version 2020-10-06)
+10.25832 | tps://doi.org/10.25832/time_series/2  # citation identifier: DOI prefix of the OPSD package
+32 | awn as random 32-bit numbers o  # seed width: 32-bit random numbers (the seeds in config.yaml key seeds)
+69 | ement science 69(12), 2023) re  # citation: Management Science volume 69
+2023 | ience 69(12), 2023) report a 14%  # citation year
+0.14 | rough delta = 0.14 s, as an illu  # figure reported by the cited paper (a 14% reduction) written as delta = 0.14 s; a scale illustration, not an experiment output
+69 | ement science 69(7), 2023, 375  # citation: Management Science volume 69
+7 | nt science 69(7), 2023, 3759  # citation: issue 69(7)
+2023 | cience 69(7), 2023, 3759 to 3777  # citation year
+3759 | 69(7), 2023, 3759 to 3777, doi  # citation page number
+3777 | 2023, 3759 to 3777, doi 10.1287/  # citation page number
+10.1287 | to 3777, doi 10.1287/mnsc.2022.458  # citation identifier: DOI prefix of the journal
+2009 | 10 from arxiv 2009.00148v4, whos  # citation identifier: arXiv 2009.00148
+2209.00197 | mixing. arxiv 2209.00197, v5 of 21 sep  # citation identifier: arXiv 2209.00197
+100,000 | on (the first 100,000 of 174,052 ch  # data fact of the cited paper text extraction (first 100,000 characters read); no committed table holds it
+174,052 | st 100,000 of 174,052 characters).  # data fact of the cited paper text extraction (174,052 characters in total); no committed table holds it
+21 | metric theory 21(6), 2005, 113  # citation: Econometric Theory volume 21
+6 | ric theory 21(6), 2005, 1130  # citation: issue 21(6)
+2005 | theory 21(6), 2005, 1130 to 1164  # citation year
+1130 | 21(6), 2005, 1130 to 1164. supp  # citation page number
+1164 | 2005, 1130 to 1164. supports the  # citation page number
+69 | ement science 69(12), 2023, 77  # citation: Management Science volume 69
+12 | nt science 69(12), 2023, 7784  # citation: issue 69(12)
+2023 | ience 69(12), 2023, 7784 to 7798  # citation year
+7784 | 69(12), 2023, 7784 to 7798; work  # citation page number
+7798 | 2023, 7784 to 7798; working pape  # citation page number
+25576 | ng paper nber 25576 (2019). suppo  # citation identifier: NBER working paper 25576
+14% | magnitude (a 14% reduction in  # figure reported by the cited paper (a 14% reduction in peak-hour consumption)
+300 | ts 2026, pmlr 300, 2422 to 2430  # citation: PMLR volume 300
+2422 | 26, pmlr 300, 2422 to 2430. supp  # citation page number
+2430 | 300, 2422 to 2430. supports the  # citation page number

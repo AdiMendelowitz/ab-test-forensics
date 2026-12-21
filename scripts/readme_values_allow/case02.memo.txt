@@ -1,0 +1,6 @@
+# Numbers in the case02 decision memo that no committed artefact holds as printed; one line per token and place.
++1.0% | effect for a +1.0% gain, where a  # analytic power at +1.0% true lift against the +0.5% floor, README Sizing
++5% | il passes its +5% margin.  # guardrail margin, config.yaml scenarios
+0.0952 | rom 0.0904 to 0.0952 (5.37%), with  # treatment level = control level 0.0904 x (1 + 0.0537), analysis.ipynb cell 15
+0.110 | the floor is 0.110.  # analytic power at +1.0% true lift against the +0.5% floor, README Sizing
+15.40 | from 15.43 to 15.40 (−0.21%, 95%  # treatment level = control level 15.43 x (1 - 0.0021), analysis.ipynb cell 15

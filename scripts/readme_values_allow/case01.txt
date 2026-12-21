@@ -1,0 +1,67 @@
+# Numbers in the case01 README that no committed artefact holds as printed; one line per token and place.
++0.3 | is below the +0.3-point margin,  # guardrail margin for packing-step errors, config.yaml decision_rule
++10% | - a +10% return margin  # sizing comment in config.yaml: return-rate margin power and cohort size
++10% | return rate (+10% relative) is  # guardrail margins in config.yaml key cycle_time_p95_max_increase_relative and return_rate_max_increase_relative
++18.8% | ncrease above +18.8% would cancel  # sizing comment in config.yaml: return-rate margin power and cohort size
++5% | 5 cycle time (+5% relative) mus  # guardrail margins in config.yaml key cycle_time_p95_max_increase_relative and return_rate_max_increase_relative
+0.5% | ffer by about 0.5% relative) lea  # dilution factor of the triggered scale, analysis.ipynb cell 9
+0.850 | ution factor (0.850; an estimate  # dilution factor of the triggered scale, analysis.ipynb cell 9
+1 | batch 1 to 6, untagge  # batch labels 1 to 6 in the data contract
+1 | enerates days 1 to 14 of inta  # design: simulation generates days 1 to 14 (config.yaml key days)
+1 | ok reads days 1 to 14 (24 mar  # design: 21-day test, interim look on day 14 (config.yaml key days)
+1.2 | p rule (mc se 1.2).  # 1,648 = 5,000 replicates x scenario D ship-rule rate; MC SE from the same table
+1.96 | - at z = 1.96 for the inter  # group-sequential calculation in the Interim look section, information fraction 14/21
+1.96 | 0% (7.7% with 1.96 at both of th  # group-sequential calculation in the Interim look section, information fraction 14/21; 8.3% is the published value of Armitage, McPherson and Rowe (1969)
+10% | heck misses a 10% loss 80.6% of  # scan-level SRM power at a 10% loss, results/case01 power tables
+10% | loss sweep: a 10% scan loss, wh  # scan-level SRM power at a 10% loss, results/case01 power tables
+10.07% | d population (10.07% old station,  # results/case01/older_batch_shares.csv, written by the notebook and not tracked
+12 | 6 april 2026, 12 and a half da  # timing of the interim look from the intake schedule in analysis.ipynb
+14 | 's story (day-14 dashboard rea  # design: day-14 dashboard reading (config.yaml key days)
+14 | ads days 1 to 14 (24 march, 12  # design: 21-day test, interim look on day 14 (config.yaml key days)
+14 | an land up to 14 days after th  # design: 14-day return window and share of open windows at the data-complete date
+14 | ing the first 14 days.  # design: 21-day test with the interim look on days 1 to 14 (config.yaml key days)
+14 | o d), the day-14 dashboard rea  # design: day-14 dashboard reading (config.yaml key days)
+14 | tes days 1 to 14 of intake onl  # design: simulation generates days 1 to 14 (config.yaml key days)
+14 | un shows (day-14 dashboard rea  # 1,648 = 5,000 replicates x scenario D ship-rule rate; MC SE from the same table
+15% | - about 15% of eligible p  # config.yaml key legacy_route_probability 0.15
+15% | loss and the 15% of products t  # config.yaml key legacy_route_probability 0.15 and scan_loss_probability 0.35
+15% | ms have about 15% of products w  # config.yaml key legacy_route_probability 0.15
+15% | runs against 15% elsewhere. th  # config.yaml key legacy_route_probability 0.15; 45% = 0.35 + 0.15 - 0.35 x 0.15
+1648 | 67.9% of the 1,648 replicates in  # 1,648 = 5,000 replicates x scenario D ship-rule rate; MC SE from the same table
+2 | - confirming +2.55% against t  # sizing: power calculation in the same bullet (80% power, +2.55% against +1.0%)
+2.00 | 45 at day 14, 2.00 at day 21) wo  # group-sequential calculation in the Interim look section, information fraction 14/21
+2.18 | this run and 2.18 points on ave  # results/case01/oc_deficit_sweep.csv, mean bias of scenario D (0.0218)
+2.24 | look and z = 2.24 for the final  # group-sequential calculation in the Interim look section, information fraction 14/21
+2.24 | nal look, z = 2.24) and the must  # group-sequential calculation in the Interim look section, information fraction 14/21
+2.45 | boundary (z = 2.45 at day 14, 2.  # group-sequential calculation in the Interim look section, information fraction 14/21
+2000 | ed bootstrap, 2,000 resamples), b  # bootstrap resamples set in the analysis code of analysis.ipynb
+21 | , 2.00 at day 21) would hold 2  # group-sequential calculation in the Interim look section, information fraction 14/21
+21 | t planned for 21 days of intak  # design: 21-day test with the interim look on days 1 to 14 (config.yaml key days)
+21 | take runs for 21 days. the int  # design: 21-day test, interim look on day 14 (config.yaml key days)
+3.85% | ngle look and 3.85% if the final  # group-sequential calculation in the Interim look section, information fraction 14/21
+30 | tion side, at 30 to 31 points  # figure 1 data: scan-rate gap table in analysis.ipynb; shares from config.yaml
+31 | ide, at 30 to 31 points of tho  # figure 1 data: scan-rate gap table in analysis.ipynb; shares from config.yaml
+33000 | ld need about 33,000 per arm, so t  # sizing comment in config.yaml: return-rate margin power and cohort size
+35% | ose products (35% of the ones t  # config.yaml key scan_loss_probability 0.35
+35% | the scan for 35% of the new-st  # config.yaml key scan_loss_probability 0.35
+3908578 | - at commit 3908578, before the i  # git commit identifier in the repository history
+45% | w is open for 45% of finished p  # design: 14-day return window and share of open windows at the data-complete date
+4500 | cohort (about 4,500 finished prod  # sizing comment in config.yaml: return-rate margin power and cohort size
+47% | e carlo se is 47% to 81% of the  # ratio of paired to unpaired Monte Carlo SE, results/case01/oc_contrasts.csv
+6 | batch 1 to 6, untagged  # batch labels 1 to 6 in the data contract
+6.0% | d analogue is 6.0% (7.7% with 1.  # group-sequential calculation in the Interim look section, information fraction 14/21; 8.3% is the published value of Armitage, McPherson and Rowe (1969)
+6.69% | 0.07% against 6.69%).">  # results/case01/older_batch_shares.csv, written by the notebook and not tracked
+7 | e in expected 7-day yield amo  # config.yaml key outcome_window_days 7
+7 | nished within 7 days of first  # config.yaml key outcome_window_days 7
+7 | the metric is 7-day yield per  # config.yaml key outcome_window_days 7
+7.7% | ogue is 6.0% (7.7% with 1.96 at  # group-sequential calculation in the Interim look section, information fraction 14/21; 8.3% is the published value of Armitage, McPherson and Rowe (1969)
+76% | scale (about 76% of eligible p  # derived: (1 - legacy route share 0.15) x (1 - older-batch share 0.10)
+8.3% | e, 1969, give 8.3% for two equal  # group-sequential calculation in the Interim look section, information fraction 14/21; 8.3% is the published value of Armitage, McPherson and Rowe (1969)
+8.4 | rom the first 8.4 days of intak  # timing of the interim look from the intake schedule in analysis.ipynb
+80% | ). passing it 80% of the time w  # sizing comment in config.yaml: return-rate margin power and cohort size
+80.6% | check misses 80.6% of the time,  # scan-level SRM power at a 10% loss, results/case01 power tables
+80.6% | es a 10% loss 80.6% of the time.  # scan-level SRM power at a 10% loss, results/case01 power tables
+80.6% | loss, missed 80.6% of the time (  # scan-level SRM power at a 10% loss, results/case01 power tables
+81% | se is 47% to 81% of the unpair  # ratio of paired to unpaired Monte Carlo SE, results/case01/oc_contrasts.csv
+95% | hen the upper 95% bound is at o  # decision rule interval level (95% bound), config.yaml decision_rule
+95% | t="animation: 95% intervals fro  # interval level of the animation (95%)

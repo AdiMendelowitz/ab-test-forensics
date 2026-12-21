@@ -74,6 +74,7 @@ biases come from the committed operating-characteristic tables, each with its fl
 code(
     """
 import json
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import matplotlib
@@ -579,10 +580,11 @@ cols = ["series", "L", "k", "w", "outcome", "estimator", "method", "B", "rejecti
 x_row = oc_aa[pick]
 assert len(x_row) == 1, "one A/A row for E-A at L = 24, unadjusted"
 print(x_row[cols].to_string(index=False))
-share = 100 * float(x_row["rejection"].iloc[0])
+# Round the table's decimal text half up, so a tie such as 0.5295 shows as 53.0%.
+share = (Decimal(str(x_row["rejection"].iloc[0])) * 100).quantize(Decimal("0.1"), ROUND_HALF_UP)
 print("Hours are not independent, and a treated hour leaves a trace in the next ones. "
       "A test that randomised by block and analysed by hour rejected a true null "
-      f"{share:.1f}% of the time on real load data with no intervention at all. "
+      f"{share}% of the time on real load data with no intervention at all. "
       "Analyse under the assignment you randomised, with the dependence it creates, "
       "and give carryover a washout.")
 """,

@@ -18,7 +18,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-CASES = {"case01": "01_lost_logs_found_lift", "case02": "02_metric_that_told_two_stories"}
+CASES = {
+    "case01": "01_lost_logs_found_lift",
+    "case02": "02_metric_that_told_two_stories",
+    "case03": "03_when_time_becomes_the_unit",
+}
 REPO = Path(__file__).resolve().parents[1]
 SNAPSHOT_DIR = REPO / "scripts" / "readme_values_claims"
 
@@ -38,15 +42,27 @@ def _wanted(rel: str) -> bool:
         return parts[2] in ("README.md", "analysis.ipynb")
     if len(parts) >= 3 and parts[0] == "results" and parts[1] in CASES:
         return rel.endswith((".csv", ".json"))
+    if parts[:2] == ["scripts", "readme_values_allow"]:
+        return len(parts) == 3 and rel.endswith(".txt")
     return False
 
 
 def tracked_tree(repo: Path, dest: Path) -> None:
-    """Copy the tracked README, notebook and result files of CASES into dest."""
+    """Copy the tracked README, notebook, result and allow-list files of CASES into dest."""
     if dest.exists() and any(dest.iterdir()):
         raise FileExistsError(f"{dest} is not empty")
     out = subprocess.run(
-        ["git", "-C", str(repo), "ls-files", "-z", "--", "case_studies", "results"],
+        [
+            "git",
+            "-C",
+            str(repo),
+            "ls-files",
+            "-z",
+            "--",
+            "case_studies",
+            "results",
+            "scripts/readme_values_allow",
+        ],
         check=True,
         capture_output=True,
     ).stdout.decode("utf-8")
@@ -60,6 +76,7 @@ def tracked_tree(repo: Path, dest: Path) -> None:
 
 def snapshot_text(tree: Path, case_id: str) -> str:
     """The claims map of one case as LF text."""
+    tree = tree.resolve()
     case_dir = tree / "case_studies" / CASES[case_id]
     with contextlib.redirect_stdout(io.StringIO()):
         result = check.check_case(tree, case_dir, tree / "scripts" / "readme_values_allow")
@@ -80,10 +97,13 @@ def main(argv: list[str] | None = None) -> int:
     cases = args.case or list(CASES)
     with contextlib.ExitStack() as stack:
         work = args.work or Path(stack.enter_context(tempfile.TemporaryDirectory()))
-        tree = work / "tree"
+        tree = (work / "tree").resolve()
         tracked_tree(REPO, tree)
         failed = False
         for case_id in cases:
+            if not (tree / "case_studies" / CASES[case_id] / "README.md").is_file():
+                print(f"SNAPSHOT SKIP {case_id} (no README)")
+                continue
             text = snapshot_text(tree, case_id)
             path = SNAPSHOT_DIR / f"{case_id}.tsv"
             rows = text.splitlines()[1:]

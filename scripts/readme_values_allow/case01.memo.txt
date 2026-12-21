@@ -1,0 +1,15 @@
+# Numbers in the case01 decision memo that no committed artefact holds as printed; one line per token and place.
++2.55% | mulated size (+2.55% on all produc  # analytic power at +2.55% against the +1.0% floor, README Sizing section
++5% | me within its +5% margin on the  # guardrail margin config.yaml key cycle_time_p95_max_increase_relative 0.05
+1.75 | 03). of that, 1.75 is bias from  # bias share of the 2.20-point overstatement, results/case01/oc_contrasts.csv
+10% | heck misses a 10% loss 80.6% of  # scan-level SRM power at a 10% loss, results/case01 power tables
+14% | ime in seven (14%, analytic) ev  # analytic power at +2.55% against the +1.0% floor, README Sizing section
+15% | runs against 15% elsewhere, so  # config.yaml key legacy_route_probability 0.15; 45% = 0.35 + 0.15 - 0.35 x 0.15
+35% | scanner loses 35% of scans.  # 4,200 = excess missing new-station products from the older batch; scan loss config.yaml key scan_loss_probability 0.35
+36 | elay is up to 36 hours and is  # records delay of up to 36 hours, simulation specification
+4200 | - about 4,200 new-station p  # 4,200 = excess missing new-station products from the older batch; scan loss config.yaml key scan_loss_probability 0.35
+5.12% | point margin (5.12% new station,  # analysis.ipynb cell 26 packing-step error rates by arm
+5.16% | new station, 5.16% old station).  # analysis.ipynb cell 26 packing-step error rates by arm
+7 | station raise 7-day yield eno  # config.yaml key outcome_window_days 7
+80.6% | es a 10% loss 80.6% of the time,  # scan-level SRM power at a 10% loss, results/case01 power tables
+97.5% | 5%) or final (97.5%) look.  # interval levels of the two looks (95% interim, 97.5% final), README Interim look

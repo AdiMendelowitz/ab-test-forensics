@@ -29,6 +29,8 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run python scripts/changelog_check.py
       - run: uv run python scripts/public_reader_check.py
+      - run: uv run python scripts/readme_values_check.py
+      - run: uv run python scripts/readme_values_check.py --doc decision_memo.md
       - run: uv run pytest
 
   canary:
