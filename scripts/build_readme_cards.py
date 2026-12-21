@@ -1,11 +1,11 @@
 """Build the SVG cards of the root README, a dark and a light twin of each.
 
-Inputs, all read under ``--root``: ``assets/readme/tokens.json`` (colours, font files, sizes),
-``assets/readme/cards.json`` (every word drawn), ``README.md`` (the printed numbers the cards must
+Inputs, all read under ``--root``: ``.github/readme/tokens.json`` (colours, font files, sizes),
+``.github/readme/cards.json`` (every word drawn), ``README.md`` (the printed numbers the cards must
 repeat), ``results/case01/oc_scenarios.csv`` (the six rates and the replicate count) and the Case 01
 notebook outputs (the two chi-square values). Result numbers are never typed here: each is read from
 its source, rounded to the precision the README prints, checked against the README text, and written
-to ``assets/readme/values.json`` before it is drawn.
+to ``.github/readme/values.json`` before it is drawn.
 
 Every text run is one path made from a font file at build time, so an output holds no font and no
 text element. The build is deterministic: two runs give identical bytes.
@@ -17,6 +17,7 @@ import argparse
 import csv
 import io
 import json
+import math
 import re
 import sys
 from dataclasses import dataclass, field
@@ -37,13 +38,10 @@ from matplotlib.textpath import TextPath, TextToPath  # noqa: E402
 from matplotlib.transforms import Affine2D  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = Path("assets/readme")
+ASSETS = Path(".github/readme")
 THEMES = ("dark", "light")
 CARD_ORDER = (
     "banner",
-    "hero",
-    "btn-case01",
-    "btn-run",
     "lead-case01",
     "stats-case01",
     "case-01",
@@ -333,6 +331,7 @@ class Card:
     label: str
     shapes: list[tuple] = field(default_factory=list)
     runs: list[Run] = field(default_factory=list)
+    problems: list[str] = field(default_factory=list)
 
 
 def _lines(m: Metrics, role: str, size: float, text: str, width: float) -> list[str]:
@@ -346,61 +345,27 @@ def _fill(text: str, values: dict[str, dict]) -> str:
     return text.format_map({k: v["value"] for k, v in values.items()})
 
 
-def _tile(card: Card, x: float, y: float, w: float, h: float, fill: str, dash=None) -> None:
-    card.shapes.append(("rect", x, y, w, h, fill, "line", 2, dash))
+def _tile(
+    card: Card, tk: dict, x: float, y: float, w: float, h: float, fill: str, dash=None
+) -> None:
+    card.shapes.append(("rect", x, y, w, h, fill, "line", tk["border_px"], dash))
 
 
-def _rule(card: Card, x: float, y: float, w: float, colour: str) -> None:
-    card.shapes.append(("rect", x, y, w, 6, colour, None, 0, None))
+def _rule(card: Card, tk: dict, x: float, y: float, w: float, colour: str) -> None:
+    card.shapes.append(("rect", x, y, w, tk["rule_px"], colour, None, 0, None))
 
 
 def layout_banner(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
-    card = Card("banner", 1200, 96, (20, 20, 1180, 76), f"{c['left']}. {c['right']}")
-    cap_l, cap_r = m.cap_height("mono", 32), m.cap_height("sans", 28)
-    card.runs.append(Run(c["left"], "mono", 32, 40, 48 + cap_l / 2, "ink", "ground"))
-    width = m.advance("sans", 28, c["right"])
-    card.runs.append(Run(c["right"], "sans", 28, 1160 - width, 48 + cap_r / 2, "muted", "ground"))
-    _rule(card, 0, 90, 1200, "butter")
+    card = Card("banner", 1200, 64, (0, 0, 1200, 60), f"{c['left']}. {c['right']}")
+    cap_l, cap_r = m.cap_height("mono", 30), m.cap_height("sans", 20)
+    card.runs.append(Run(c["left"], "mono", 30, 4, 30 + cap_l / 2, "ink", "ground"))
+    width = m.advance("sans", 20, c["right"])
+    card.runs.append(Run(c["right"], "sans", 20, 1196 - width, 30 + cap_r / 2, "muted", "ground"))
+    _rule(card, tk, 0, 60, 1200, "butter")
     return card
 
 
-def layout_hero(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
-    lead = tk["leading"]
-    head = c["headline"]
-    label = f"{c['chip'].title()}. {head[0]} {head[1]}{head[2]['accent']} {c['dek']}"
-    card = Card("hero", 1200, 440, (40, 40, 1160, 400), label)
-    _tile(card, 20, 20, 1160, 400, "tile")
-    cap = m.cap_height("mono", 28)
-    chip_w = m.advance("mono", 28, c["chip"]) + 24
-    card.shapes.append(("rect", 60, 60, chip_w, cap + 24, "butter", None, 0, None))
-    card.runs.append(Run(c["chip"], "mono", 28, 72, 72 + cap, "on_accent", "butter"))
-    base1 = 130 + 64
-    base2 = base1 + 64 * lead
-    card.runs.append(Run(head[0], "serif_bold", 64, 60, base1, "ink", "tile"))
-    card.runs.append(Run(head[1].rstrip(), "serif_bold", 64, 60, base2, "ink", "tile"))
-    start = 60 + m.advance("serif_bold", 64, head[1])
-    card.runs.append(Run(head[2]["accent"], "serif_bold", 64, start, base2, "butter_text", "tile"))
-    top = 130 + 2 * 64 * lead + 28
-    for i, line in enumerate(_lines(m, "sans", 32, c["dek"], 1080)):
-        card.runs.append(Run(line, "sans", 32, 60, top + 32 + i * 32 * lead, "body", "tile"))
-    return card
-
-
-def layout_button(name: str):
-    def build(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
-        card = Card(name, 360, 88, (20, 20, 340, 68), c["label"])
-        card.shapes.append(("rect", 0, 0, 360, 88, c["fill"], "line", 2, None))
-        colour = "on_accent" if c["fill"] != "tile" else "ink"
-        width = m.advance("sans_semibold", 32, c["label"])
-        cap = m.cap_height("sans_semibold", 32)
-        run = Run(c["label"], "sans_semibold", 32, 180 - width / 2, 44 + cap / 2, colour, c["fill"])
-        card.runs.append(run)
-        return card
-
-    return build
-
-
-AXIS_X0, AXIS_X1 = 600.0, 1120.0
+AXIS_X0, AXIS_X1 = 520.0, 1000.0
 
 
 def _axis_x(value: float) -> float:
@@ -408,113 +373,100 @@ def _axis_x(value: float) -> float:
 
 
 def layout_lead(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
-    lead = tk["leading"]
+    lead, bw = tk["leading"], tk["border_px"]
     headline = _fill(c["headline"], v)
     label = (
         f"{headline} Dot plot of three rates for the dashboard reading and intent-to-treat; "
         "the numbers are in the Case 01 operating characteristics table below."
     )
-    card = Card("lead-case01", 1200, 700, (40, 40, 1160, 660), label)
-    _tile(card, 20, 20, 1160, 660, "tile")
-    _rule(card, 22, 22, 1156, "coral")
-    card.runs.append(Run(c["kicker"], "mono", 28, 60, 60 + 28, "coral_text", "tile"))
-    top = 60 + 28 * lead + 20
-    lines = _lines(m, "serif_bold", 44, headline, 1080)
+    lines = _lines(m, "serif_bold", 26, headline, 1144)
+    last_head = 76 + (len(lines) - 1) * 26 * lead
+    centres = [last_head + 44 + 40 * i for i in range(3)]
+    legend = centres[-1] + 60
+    source_y = legend + 26
+    height = math.ceil(source_y + 0.25 * 17 + tk["pad_px"] + bw)
+    card = Card("lead-case01", 1200, height, (28, bw, 1172, height - bw), label)
+    _tile(card, tk, 0, 0, 1200, height, "tile")
+    _rule(card, tk, bw, bw, 1200 - 2 * bw, "coral")
+    card.runs.append(Run(c["kicker"], "mono", 17, 28, 40, "coral_text", "tile"))
     for i, line in enumerate(lines):
-        card.runs.append(Run(line, "serif_bold", 44, 60, top + 44 + i * 44 * lead, "ink", "tile"))
-    plot_top = top + len(lines) * 44 * lead + 40
-    centres = [plot_top + 20 + 90 * i for i in range(3)]
+        card.runs.append(Run(line, "serif_bold", 26, 28, 76 + i * 26 * lead, "ink", "tile"))
     for row, cy in zip(c["rows"], centres, strict=True):
-        wrapped = _lines(m, "sans", 30, row["label"], 500)
-        for k, line in enumerate(wrapped):
-            base = cy + (k - (len(wrapped) - 1) / 2) * 30 * lead + 10
-            card.runs.append(Run(line, "sans", 30, 60, base, "ink", "tile"))
-        card.shapes.append(("line", AXIS_X0, cy, AXIS_X1, cy, "muted", 2))
+        if len(m.wrap("sans", 18, row["label"], 480)) > 1:
+            card.problems.append(f"lead-case01: row label {row['label']!r} wraps at 480 px")
+        card.runs.append(Run(row["label"], "sans", 18, 28, cy + 6, "ink", "tile"))
+        card.shapes.append(("line", AXIS_X0, cy, AXIS_X1, cy, "muted", bw))
+        dash, itt = v[row["dash"]]["value"], v[row["itt"]]["value"]
+        for value, fill in ((dash, "coral"), (itt, "teal")):
+            card.shapes.append(("circle", _axis_x(float(value)), cy, 7, fill, "tile", bw))
         if row["nominal"] is not None:
             nx = _axis_x(row["nominal"])
-            card.shapes.append(("line", nx, cy - 15, nx, cy + 15, "muted", 2))
-            text = row["nominal_label"]
-            width = m.advance("mono", 28, text)
-            left = min(nx - width / 2, 1140 - width)
-            card.runs.append(Run(text, "mono", 28, left, cy + 15 + 4 + 20, "muted", "tile"))
-        dash, itt = float(v[row["dash"]]["value"]), float(v[row["itt"]]["value"])
-        for value, fill in ((dash, "coral"), (itt, "teal")):
-            card.shapes.append(("circle", _axis_x(value), cy, 12, fill, "line", 2))
-        labels = [
-            (f"{v[row['dash']]['value']}%", _axis_x(dash)),
-            (f"{v[row['itt']]['value']}%", _axis_x(itt)),
-        ]
-        base = cy - 12 - 8
-        near = abs(labels[0][1] - labels[1][1]) < 70
-        order = sorted(range(2), key=lambda i: labels[i][1])
-        for rank, i in enumerate(order):
-            text, cx = labels[i]
-            width = m.advance("mono", 28, text)
-            if near:
-                left = cx - 8 - width if rank == 0 else cx + 8
-            else:
-                left = cx - width / 2
-            left = max(60, min(left, 1140 - width))
-            card.runs.append(Run(text, "mono", 28, left, base, "ink", "tile"))
+            card.shapes.append(("line", nx, cy - 12, nx, cy + 12, "muted", bw))
+        card.runs.append(Run(f"{dash}% vs {itt}%", "mono", 17, 1020, cy + 6, "ink", "tile"))
     last = centres[-1]
     for value in (0, 50, 100):
         x = _axis_x(value)
-        card.shapes.append(("line", x, last + 4, x, last + 14, "muted", 2))
-        text = str(value)
-        width = m.advance("mono", 28, text)
-        card.runs.append(Run(text, "mono", 28, x - width / 2, last + 14 + 4 + 20, "muted", "tile"))
-    legend = last + 14 + 4 + 20 + 36
-    x = 60.0
-    for fill, key in (("coral", "legend_dash"), ("teal", "legend_itt")):
-        card.shapes.append(("circle", x + 12, legend - 9, 12, fill, "line", 2))
-        card.runs.append(Run(c[key], "sans", 28, x + 32, legend, "body", "tile"))
-        x += 32 + m.advance("sans", 28, c[key]) + 40
-    source = _fill(c["source"], v)
-    for i, line in enumerate(_lines(m, "mono", 28, source, 1120)):
-        card.runs.append(Run(line, "mono", 28, 60, legend + 34 + i * 28 * lead, "muted", "tile"))
+        card.shapes.append(("line", x, last + 10, x, last + 16, "muted", bw))
+        width = m.advance("mono", 17, str(value))
+        card.runs.append(Run(str(value), "mono", 17, x - width / 2, last + 30, "muted", "tile"))
+    x = 28.0
+    for fill, key in (("coral", "legend_dash"), ("teal", "legend_itt"), (None, "legend_tick")):
+        if fill is None:
+            card.shapes.append(
+                ("line", x + bw / 2, legend - 11, x + bw / 2, legend - 1, "muted", bw)
+            )
+            x += bw
+        else:
+            card.shapes.append(("circle", x + 6, legend - 6, 6, fill, "tile", bw))
+            x += 12
+        card.runs.append(Run(c[key], "sans", 17, x + 8, legend, "body", "tile"))
+        x += 8 + m.advance("sans", 17, c[key]) + 28
+    card.runs.append(Run(_fill(c["source"], v), "mono", 17, 28, source_y, "muted", "tile"))
     return card
 
 
 def layout_stats(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
-    lead = tk["leading"]
+    bw = tk["border_px"]
     tiles = [{**t, "big": _fill(t["big"], v), "small": _fill(t["small"], v)} for t in c["tiles"]]
     label = "; ".join(f"{t['big']} {t['small']}".replace("χ²", "chi-square") for t in tiles)
-    card = Card("stats-case01", 1200, 300, (40, 40, 1160, 260), label)
+    card = Card("stats-case01", 1200, 92, (0, 0, 1200, 92), label)
+    width = (1200 - 3 * 12) / 4
     for i, t in enumerate(tiles):
-        x = 20 + i * 295
-        _tile(card, x, 20, 275, 260, t["fill"])
-        card.runs.append(Run(t["big"], "serif_bold", 56, x + 20, 40 + 56, "on_accent", t["fill"]))
-        for k, line in enumerate(_lines(m, "sans", 28, t["small"], 235)):
-            y = 40 + 56 + 16 + 28 + k * 28 * lead
-            card.runs.append(Run(line, "sans", 28, x + 20, y, "on_accent", t["fill"]))
+        x = i * (width + 12)
+        _tile(card, tk, x, 0, width, 92, "tile")
+        card.shapes.append(
+            ("rect", x + bw, bw, tk["rule_px"], 92 - 2 * bw, t["fill"], None, 0, None)
+        )
+        big = Run(t["big"], "serif_bold", 30, x + 20.5, 42, f"{t['fill']}_text", "tile")
+        small = Run(t["small"], "sans", 17, x + 20.5, 72, "body", "tile")
+        card.runs += [big, small]
+        if len(m.wrap("sans", 17, t["small"], width - 40)) > 1:
+            card.problems.append(f"stats-case01: {t['small']!r} wraps at {width - 40:g} px")
+        for run in (big, small):
+            box = run_box(m, run)
+            if box and (box[0] < x + 20 - FIT_TOLERANCE or box[2] > x + width - 20 + FIT_TOLERANCE):
+                card.problems.append(f"stats-case01: {run.text!r} leaves its tile minus 20 px")
     return card
 
 
 def layout_case(name: str):
     def build(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
-        lead = tk["leading"]
-        question = c["question"]
+        lead, bw = tk["leading"], tk["border_px"]
+        question, planned = c["question"], c["status"] == "planned"
         label = f"Case {c['num']}: {c['title']}. {question}".strip()
-        card = Card(name, 590, 300, (30, 30, 560, 270), label)
-        dash = (10, 8) if c["status"] == "planned" else None
-        _tile(card, 10, 10, 570, 280, "tile", dash)
-        _rule(card, 12, 12, 566, c["accent"])
-        text_colour = f"{c['accent']}_text"
-        card.runs.append(Run(c["num"], "mono", 44, 32, 36 + 44, text_colour, "tile"))
-        top = 36 + 44 * lead + 4
-        title_lines = _lines(m, "serif_bold", 36, c["title"], 510)
-        for i, line in enumerate(title_lines):
-            card.runs.append(
-                Run(line, "serif_bold", 36, 32, top + 36 + i * 36 * lead, "ink", "tile")
-            )
-        qtop = top + len(title_lines) * 36 * lead + 8
-        if question:
-            for i, line in enumerate(_lines(m, "sans", 28, question, 510)):
-                card.runs.append(
-                    Run(line, "sans", 28, 32, qtop + 28 + i * 28 * lead, "body", "tile")
-                )
-        width = m.advance("mono", 28, c["status"])
-        card.runs.append(Run(c["status"], "mono", 28, 560 - width, 262, "muted", "tile"))
+        card = Card(name, 300, 132, (18, bw, 282, 132 - bw), label)
+        _tile(card, tk, 0, 0, 300, 132, "tile", (6, 5) if planned else None)
+        _rule(card, tk, bw, bw, 300 - 2 * bw, c["accent"])
+        card.runs.append(Run(c["num"], "mono", 17, 18, 30, f"{c['accent']}_text", "tile"))
+        lines = _lines(m, "serif_bold", 20, c["title"], 264)
+        if len(lines) > 2:
+            card.problems.append(f"{name}: the title wraps to {len(lines)} lines")
+        colour = "muted" if planned else "ink"
+        for i, line in enumerate(lines):
+            card.runs.append(Run(line, "serif_bold", 20, 18.5, 56 + i * 20 * lead, colour, "tile"))
+        last = 56 + (len(lines) - 1) * 20 * lead
+        for i, line in enumerate(_lines(m, "sans", 17, question, 264) if question else []):
+            card.runs.append(Run(line, "sans", 17, 18.5, last + 22 + i * 17 * lead, "body", "tile"))
         return card
 
     return build
@@ -522,9 +474,6 @@ def layout_case(name: str):
 
 LAYOUTS = {
     "banner": layout_banner,
-    "hero": layout_hero,
-    "btn-case01": layout_button("btn-case01"),
-    "btn-run": layout_button("btn-run"),
     "lead-case01": layout_lead,
     "stats-case01": layout_stats,
     "case-01": layout_case("case-01"),
@@ -547,6 +496,7 @@ def run_box(m: Metrics, run: Run) -> tuple[float, float, float, float] | None:
 def fit_problems(m: Metrics, card: Card) -> list[str]:
     problems: list[str] = []
     x0, y0, x1, y1 = card.box
+    problems.extend(card.problems)
     boxes: list[tuple[Run, tuple[float, float, float, float]]] = []
     for run in card.runs:
         box = run_box(m, run)
@@ -583,7 +533,7 @@ def _svg(card: Card, theme: dict[str, str], tk: dict, m: Metrics) -> str:
     rcParams["svg.fonttype"] = "path"
     rcParams["lines.scale_dashes"] = False
     fig = plt.figure(figsize=(card.width / 72, card.height / 72), dpi=72)
-    fig.patch.set_facecolor(theme["ground"])
+    fig.patch.set_alpha(0)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.axis("off")
     ax.set_xlim(0, card.width)
@@ -636,7 +586,7 @@ def _svg(card: Card, theme: dict[str, str], tk: dict, m: Metrics) -> str:
     fig.savefig(
         buffer,
         format="svg",
-        facecolor=theme["ground"],
+        transparent=True,
         metadata={"Date": None, "Creator": None},
     )
     plt.close(fig)
@@ -759,6 +709,9 @@ def build(
             deferred.append(name)
             continue
         card = LAYOUTS[name](cards[name], values, metrics, tokens)
+        small = [r.text for r in card.runs if r.size < tokens["min_text_px"]]
+        if small:
+            raise ValueError(f"{name}: font size below {tokens['min_text_px']} px in {small}")
         problems = glyph_problems(metrics, card)
         fit = fit_problems(metrics, card)
         for line in fit:

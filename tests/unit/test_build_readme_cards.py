@@ -19,9 +19,10 @@ mod = importlib.util.module_from_spec(spec)
 sys.modules["build_readme_cards_t"] = mod
 spec.loader.exec_module(mod)
 
-TOKENS = mod.load_json(SCRIPT.parents[1] / "assets" / "readme" / "tokens.json")
-FONT = findfont("DejaVu Sans")
+TOKENS = mod.load_json(SCRIPT.parents[1] / ".github" / "readme" / "tokens.json")
+FONT = str(findfont("DejaVu Sans"))
 FONTS = dict.fromkeys(("serif_bold", "sans", "sans_semibold", "mono"), FONT)
+TOKENS["fonts"] = dict(FONTS)
 RAW = {
     ("B", "dashboard_day14", "rejection_rate"): "0.23456",
     ("B", "itt_routed", "rejection_rate"): "0.04321",
@@ -33,28 +34,24 @@ RAW = {
 PRINTED = ("23.5", "4.3", "81.2", "93.5", "31.2", "12.3")
 CARDS = {
     "banner": {"left": "left text", "right": "right text"},
-    "btn-run": {"label": "Run it locally", "fill": "tile"},
     "lead-case01": {
         "kicker": "KICKER",
         "headline": "Reads {fpr_dash}% where the other keeps {fpr_itt}%",
         "rows": [
             {
                 "label": "False positives under a true null",
-                "nominal_label": "nominal 5%",
                 "nominal": 5,
                 "dash": "fpr_dash",
                 "itt": "fpr_itt",
             },
             {
                 "label": "Coverage of the 95% interval",
-                "nominal_label": "nominal 95%",
                 "nominal": 95,
                 "dash": "cov_dash",
                 "itt": "cov_itt",
             },
             {
                 "label": "Lift bound clears the +1.0% floor",
-                "nominal_label": "",
                 "nominal": None,
                 "dash": "ship_dash",
                 "itt": "ship_itt",
@@ -62,7 +59,16 @@ CARDS = {
         ],
         "legend_dash": "first",
         "legend_itt": "second",
+        "legend_tick": "tick",
         "source": "{B} runs",
+    },
+    "stats-case01": {
+        "tiles": [
+            {"fill": "butter", "big": "{fpr_dash}%", "small": "first"},
+            {"fill": "teal", "big": "{cov_dash}%", "small": "second"},
+            {"fill": "coral", "big": "{ship_dash}%", "small": "third"},
+            {"fill": "blue", "big": "{fpr_itt}%", "small": "fourth"},
+        ]
     },
     "case-01": {
         "num": "01",
@@ -70,6 +76,13 @@ CARDS = {
         "title": "A title",
         "question": "A question?",
         "status": "built",
+    },
+    "case-04": {
+        "num": "04",
+        "accent": "butter",
+        "title": "Planned",
+        "question": "",
+        "status": "planned",
     },
 }
 
@@ -148,6 +161,43 @@ def test_two_builds_are_identical(tmp_path):
     assert names
     for name in names:
         assert (tmp_path / "a" / name).read_bytes() == (tmp_path / "b" / name).read_bytes()
+
+
+def _filled_boxes(svg: str) -> list[tuple[float, float, float, float]]:
+    """Bounding boxes of filled paths (``M`` is absolute, the other commands are relative)."""
+    boxes = []
+    for data, style in re.findall(r'<path d="([^"]*)" style="([^"]*)"', svg):
+        fill = re.search(r"fill: ([^;]+)", style)
+        if fill is None or fill.group(1).strip() == "none":
+            continue
+        xs, ys = [], []
+        cur = (0.0, 0.0)
+        for cmd, args in re.findall(r"([MLQCZz])([^MLQCZz]*)", data):
+            nums = [float(t) for t in re.findall(r"-?\d+(?:\.\d+)?", args)]
+            if cmd in "Zz":
+                continue
+            base = (0.0, 0.0) if cmd == "M" else cur
+            pts = [(base[0] + nums[i], base[1] + nums[i + 1]) for i in range(0, len(nums), 2)]
+            xs += [p[0] for p in pts]
+            ys += [p[1] for p in pts]
+            cur = pts[-1]
+        boxes.append((min(xs), min(ys), max(xs), max(ys)))
+    return boxes
+
+
+def test_no_card_draws_a_ground_rectangle(tmp_path):
+    write_root(tmp_path / "root")
+    build(tmp_path / "root", tmp_path / "out")
+    for theme in mod.THEMES:
+        for path in sorted((tmp_path / "out" / theme).glob("*.svg")):
+            svg = path.read_text(encoding="utf-8")
+            size = re.search(r'width="(\d+)" height="(\d+)"', svg)
+            assert size is not None
+            canvas = (0.0, 0.0, float(size.group(1)), float(size.group(2)))
+            for box in _filled_boxes(svg):
+                assert any(abs(a - b) > 0.2 for a, b in zip(box, canvas, strict=True)), path
+            assert TOKENS[theme]["ground"].lower() not in svg.lower(), path
+            assert "fill-opacity" not in svg, path
 
 
 def test_twin_check_fails_when_a_printed_value_is_missing(tmp_path):

@@ -1,27 +1,11 @@
 <h1 align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/banner.svg">
-<img src="assets/readme/light/banner.svg" width="100%" alt="ab-test-forensics">
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/banner.svg">
+<img src=".github/readme/light/banner.svg" width="100%" alt="ab-test-forensics">
 </picture>
 </h1>
 
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/hero.svg">
-<img src="assets/readme/light/hero.svg" width="100%" alt="Experiment Forensics: measuring how A/B tests reach the wrong decision. Does the comparison in front of you still have a causal interpretation?">
-</picture>
-</p>
-
-<p align="center">
-<a href="case_studies/01_lost_logs_found_lift/README.md"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/btn-case01.svg">
-<img src="assets/readme/light/btn-case01.svg" width="240" alt="Read Case 01">
-</picture></a>
-<a href="#quick-start"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/btn-run.svg">
-<img src="assets/readme/light/btn-run.svg" width="240" alt="Run it locally">
-</picture></a>
-</p>
+<p align="center"><strong>Experiment Forensics: measuring how A/B tests reach the wrong decision.</strong></p>
 
 <p align="center">
   <a href="https://github.com/AdiMendelowitz/ab-test-forensics/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/AdiMendelowitz/ab-test-forensics/actions/workflows/ci.yml/badge.svg"></a>
@@ -44,15 +28,15 @@
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/lead-case01.svg">
-<img src="assets/readme/light/lead-case01.svg" width="100%" alt="Reading only the logged scans gives a 10.7% false-positive rate, where intent-to-treat keeps 5.1%. Dot plot of three rates for the dashboard reading and intent-to-treat; the numbers are in the Case 01 operating characteristics table below.">
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/lead-case01.svg">
+<img src=".github/readme/light/lead-case01.svg" width="100%" alt="Reading only the logged scans gives a 10.7% false-positive rate, where intent-to-treat keeps 5.1%. Dot plot of three rates for the dashboard reading and intent-to-treat; the numbers are in the Case 01 operating characteristics table below.">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stats-case01.svg">
-<img src="assets/readme/light/stats-case01.svg" width="100%" alt="10.7%; false positives under a true null, nominal 5%; 85.8%; coverage of the 95% interval, nominal 95%; 33.0%; runs where the bound clears the +1.0% floor; chi-square 85.6; scan-level SRM flags, routing chi-square 0.38">
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/stats-case01.svg">
+<img src=".github/readme/light/stats-case01.svg" width="100%" alt="10.7%; false positives, nominal 5%; 85.8%; coverage, nominal 95%; 33.0%; clear the +1.0% floor; chi-square 85.6; scan SRM flags; routing chi-square 0.38">
 </picture>
 </p>
 
@@ -71,31 +55,30 @@ Reproducible case studies in how online experiments produce the wrong decision, 
 
 <p align="center">
 <a href="case_studies/01_lost_logs_found_lift/README.md"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/case-01.svg">
-<img src="assets/readme/light/case-01.svg" width="49%" alt="Case 01: Lost Logs, Found Lift. Can we trust the data?">
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-01.svg">
+<img src=".github/readme/light/case-01.svg" width="24%" alt="Case 01: Lost Logs, Found Lift. Can we trust the data?">
 </picture></a>
 <a href="case_studies/02_metric_that_told_two_stories/README.md"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/case-02.svg">
-<img src="assets/readme/light/case-02.svg" width="49%" alt="Case 02: The metric that told two stories. Are we estimating the right quantity?">
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-02.svg">
+<img src=".github/readme/light/case-02.svg" width="24%" alt="Case 02: The metric that told two stories. Are we estimating the right quantity?">
 </picture></a>
-<br>
 <a href="case_studies/03_when_time_becomes_the_unit/README.md"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/case-03.svg">
-<img src="assets/readme/light/case-03.svg" width="49%" alt="Case 03: When time becomes the treatment unit. Is the design valid for the system?">
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-03.svg">
+<img src=".github/readme/light/case-03.svg" width="24%" alt="Case 03: When time becomes the treatment unit. Is the design valid for the system?">
 </picture></a>
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/case-04.svg">
-<img src="assets/readme/light/case-04.svg" width="49%" alt="Case 04: specification planned">
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-04.svg">
+<img src=".github/readme/light/case-04.svg" width="24%" alt="Case 04: specification planned">
 </picture>
 </p>
 
-| Case | Failure mechanism | Symptom | Measured consequence | Valid read | Evidence |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 01, simulated | Scans lost for one component batch on the new-station side, so the dashboard compares only products with a logged scan | Routing SRM check passes (chi-square 0.38), scan-level SRM check flags (chi-square 85.6) | Under a true null the dashboard reading rejects at 10.7% (MC SE 0.4) at nominal 5% | Intent-to-treat on all routed products, 5.1% (MC SE 0.3) | [Case 01](case_studies/01_lost_logs_found_lift/README.md#operating-characteristics) |
-| 02, real readers (EB-NeRD), simulated treatment | Users are randomised and impressions are analysed as independent trials, and the treatment moves the denominator | A narrow click-through interval, with in-views per user down 5.29% | Across 400 A/A splits of real users the naive test rejects a true null in 16.8% of splits (MC SE 1.9 points) | User-level delta-method interval, 4.5% in the same splits (MC SE 1.0 points), with the decision read on clicks per eligible user | [Case 02](case_studies/02_metric_that_told_two_stories/README.md) |
-| 03, real hourly load (OPSD, 2019), simulated incentive | Hours inside one epoch share a coin, and an hour-level test treats them as independent | An hour-level interval that is too narrow | The hour-level test (E-A, unadjusted) rejects a true null in 53.0% of 2,000 assignment draws with 24-hour epochs (MC SE 1.1 points) | Epoch-level jackknife (E-B, w = 0), covering zero in 95.2% (MC SE 0.5 points) | [Case 03](case_studies/03_when_time_becomes_the_unit/README.md) |
+| Case | What breaks | Naive read, true null | Valid read |
+| :--- | :--- | :--- | :--- |
+| [01](case_studies/01_lost_logs_found_lift/README.md#operating-characteristics) · simulated | Scans lost on one side | Dashboard rejects 10.7% | Intent-to-treat 5.1% |
+| [02](case_studies/02_metric_that_told_two_stories/README.md) · real readers | Impressions tested as independent | Naive test rejects 16.8% | User-level delta method 4.5% |
+| [03](case_studies/03_when_time_becomes_the_unit/README.md) · real load | Hours in one epoch share a coin | Hour-level test rejects 53.0% | Epoch jackknife covers zero 95.2% |
 
-<sub>Case 03 rates are conditional on the one year of load data. Rates come from the operating-characteristic tables in `results/`, quoted in each case README.</sub>
+<sub>Rejection rates at nominal 5%; Case 03's valid read is coverage at nominal 95%. Treatments are simulated in every case, and Case 03 rates are conditional on one year of load data. Monte Carlo errors and full tables are in each case README.</sub>
 
 <details>
 <summary><strong>Build status of each case</strong></summary>
