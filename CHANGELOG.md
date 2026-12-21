@@ -2,6 +2,10 @@
 
 All entries precede the first release (0.1.0). Dates are commit dates.
 
+## 21 December 2026
+
+- Tests and CI: a golden test compares one small unit of each of Cases 01 to 03 with fixtures in tests/golden/ (new script scripts/make_golden_fixtures.py), CI gains a Windows job, the public-reader check also catches JSON-escaped Windows paths, the pre-commit ruff revision matches uv.lock, an internal action id is removed from a docstring and a help text, the README values guard's docstrings and comments now describe its anchoring, code-span and standard-error rules as the code applies them (an unused noqa is removed if the linter flags it), the OPSD fetch script's docstring states that a missing column refuses before any count, the NumPy floor is 2.0 and array-api-strict joins the dev group (no matching commit).
+
 ## 19 November 2026
 
 - Cases 01 and 02: committed sources for the last decision-memo numbers: `scripts/power_table_case01.py --itt` writes `results/case01/power_itt_case01.csv` (per-arm size at the simulated ITT lift) and `scripts/aa_splits_case02.py` writes `results/case02/aa_splits_small.json` (400 A/A splits of the 15,143 users) (e874364).

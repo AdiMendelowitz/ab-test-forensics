@@ -2,13 +2,15 @@
 
 For each case folder under ``case_studies/`` the script reads ``README.md``, extracts the numeric
 tokens that are claims (table rows and sentences; section numbers, dates, years, figure and table
-numbers, versions, formula fragments and code spans are excluded by rule), and looks each one up in
+numbers, versions, formula fragments and code spans are excluded by rule, a code span being kept
+when the whole span is a number), and looks each one up in
 the artefact set: CSV cells and JSON leaves under ``results/<case>/`` and the committed cell outputs
 of ``analysis.ipynb`` (read with ``json``, never executed).
 
 Matching is at the README's displayed precision. The artefact value rounded to the token's decimals
-must equal the token. A percentage is compared as given and divided by 100, a bare number that sits
-beside a "points" or standard-error context is also compared divided by 100, thousands separators
+must equal the token. A percentage is compared as given and divided by 100, a bare number followed
+by a "points" word is also compared divided by 100 (as is a bracketed standard error beside such a
+number, or a number in a table whose header says points), thousands separators
 and the ASCII hyphen or U+2212 minus are normalised, and scientific notation is compared at the
 token's significant digits. A cell under a table header that holds ``%`` or "percent" that matches
 nothing as written is compared divided by 100 as well, and the values of HTML tag attributes
@@ -20,7 +22,8 @@ accumulated evidence, counted in decimal orders of magnitude ("bits"): how rare 
 its neighbouring values, how many other tokens of the same sentence or table row hit inside the same
 artefact record, whether a bracketed standard error sits in a standard-error column of its
 partner's record, and the words the sentence shares with the artefact's column names. A README
-table row must anchor to one artefact record, and every cell of the row has to match inside it.
+table row or column is explained by at most ``MAX_ANCHORS`` record groups, and every cell has to
+match inside one of them.
 Anything below the threshold is reported as unmatched with the reason in the review report.
 
 Residual prose numbers live in ``scripts/readme_values_allow/<case>.txt``, one entry per line:
@@ -29,8 +32,7 @@ the check, so the list cannot rot.
 
 With ``--doc decision_memo.md`` the same check runs on each case's decision memo against the
 same artefacts, with its own allow list ``<case>.memo.txt``: a number that the README and the memo
-both state then traces to one artefact place, so the two documents cannot drift apart unnoticed
-(A226, 2026-11-18).
+both state then traces to one artefact place, so the two documents cannot drift apart unnoticed.
 """
 
 from __future__ import annotations
@@ -85,7 +87,7 @@ NUMBER_RE = re.compile(
     rf"(?<![\w.,])(?P<sign>[+\-{MINUS}])?(?P<num>{_NUM})(?P<sci>{_SCI})?(?P<pct>%)?(?![A-Za-z_\d])"
 )
 SEED_RE = re.compile(
-    r"(?i:\bseeds?\b)[^0-9\n]{0,15}?(?P<seed>\d{6,})(?![\d,.]\d)|(?<![\d,.])(?P<bare>\d{8})(?![\d,.])"  # noqa: E501
+    r"(?i:\bseeds?\b)[^0-9\n]{0,15}?(?P<seed>\d{6,})(?![\d,.]\d)|(?<![\d,.])(?P<bare>\d{8})(?![\d,.])"
 )
 CODE_RE = re.compile(r"`([^`]*)`")
 IMAGE_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
@@ -1006,8 +1008,8 @@ def route(k: int) -> str:
 #           same artefact record (a CSV row, a JSON object, a notebook output line)
 #   pair    a bracketed standard error whose column extends its partner's column name
 #   words   content words shared by the sentence or row and the artefact's column and labels
-# In a README table the row (or the column, for a transposed table) must anchor to one artefact
-# record, and every cell has to match inside that record.
+# In a README table the row (or the column, for a transposed table) is explained by at most
+# MAX_ANCHORS record groups, and every cell has to match inside one of them.
 # ---------------------------------------------------------------------------------------------
 
 
@@ -1215,7 +1217,8 @@ def anchor_tables(tokens: list[Token]) -> None:
 
     A README row (or column) must be explained by artefact records or by a series; a cell of a
     row-anchored table must also sit in the (file, column) that the rest of its README column
-    agrees on, so a mistyped value cannot pass by landing on some other cell of the same record.
+    agrees on, when such a column exists, so a mistyped value cannot pass by landing on some other
+    cell of the same record.
     """
     for key, members in anchor_groups(tokens).items():
         if len(members) < 2:
@@ -1534,7 +1537,7 @@ def missing_artefacts(root: Path, case_dir: Path, case_id: str) -> list[str]:
 
 def check_case(root: Path, case_dir: Path, allow_dir: Path, doc: str = "README.md") -> CaseResult:
     """Check one case document. The README uses <case>.txt as its allow list and the decision
-    memo uses <case>.memo.txt, so a README entry never excuses a memo number (A226)."""
+    memo uses <case>.memo.txt, so a README entry never excuses a memo number."""
     case_id = case_id_of(case_dir.name)
     readme = (case_dir / doc).relative_to(root).as_posix()
     tokens = readme_tokens(case_dir / doc, readme)
@@ -1676,7 +1679,7 @@ def build_parser(default_root: Path) -> argparse.ArgumentParser:
         "--doc",
         choices=("README.md", "decision_memo.md"),
         default="README.md",
-        help="case document to check (A226); the memo's allow list is <case>.memo.txt",
+        help="case document to check; the memo's allow list is <case>.memo.txt",
     )
     return parser
 

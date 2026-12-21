@@ -16,6 +16,8 @@ PATTERNS = (
     "codex-report",
     "plan-2026-",
     "retro",
+    "C:\\\\Users",
+    "Users\\\\adime",
 )
 
 
