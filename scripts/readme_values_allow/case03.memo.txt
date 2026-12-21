@@ -1,0 +1,9 @@
+# Numbers in the case03 decision memo that no committed artefact holds as printed; one line per token and place.
+4 | = 2l) at w = 4 did not flag  # results/case03/oc_effect.csv, E-C and E-D at w = 4, k = 4, L = 6, rejection 0.5065 and 0.5325 (half-even rounding)
+4 | wn order (k = 4), so no cell  # simulated carryover order k = 4, results/case03/oc_aa.csv column k
+50.7% | t more often (50.7% and 53.3%). t  # results/case03/oc_effect.csv, E-C and E-D at w = 4, k = 4, L = 6, rejection 0.5065 and 0.5325 (half-up rounding)
+53.3% | en (50.7% and 53.3%). the rule st  # results/case03/oc_effect.csv, E-C and E-D at w = 4, k = 4, L = 6, rejection 0.5065 and 0.5325 (half-up rounding)
+4 | ws e-b at w = 4:  # design: washout w = 4 epochs, results/case03/oc_aa.csv column w
+4.1% | ected a true null in 4.1% (mc se  # results/case03/oc_aa.csv data row 230 (opsd_2019, L=6, k=0, w=4, E-B, jackknife, adjusted), rejection 0.0405 (half-up rounding)
+96.0% | own truth in 96.0% (mc se 0.4 po  # results/case03/oc_aa.csv, E-B at w = 4 and k = 0, coverage 0.9595 (95.95 rounds up)
+96.0% | vered zero in 96.0% (mc se 0.4 po  # results/case03/oc_aa.csv, E-B at w = 4 and k = 0, coverage 0.9595 (95.95 rounds up)

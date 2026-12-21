@@ -1,0 +1,118 @@
+# Numbers in the case02 README that no committed artefact holds as printed; one line per token and place.
++1.0% | true lift of +1.0%, analytic pow  # analytic power at +1.0% true lift against the +0.5% floor
++3% | passes at the +3% re-read.  # margin and effect parameters, config.yaml scenarios
+-0.126 | icle spearman −0.126 on 1,218 arti  # EB-NeRD small base data, computed outside the committed tables
+0 | at is exactly 0.0 on one syst  # count of differing cells (0 of 73,000)
+0 | calibration at no effect  # scenario parameter table: true effects of the four scenarios
+0 | e1 upper bound below 0 (row 3) in 0.9545  # scenario parameters; results/case02/oc_truths.csv
+0 | full ship rule fires in 0.814 (mc se 0.0  # scenario parameter table
+0 | null and the 0 to 36 hour ar  # simulation specification: arrival delay 0 to 36 hours
+0 | pass, 0 rows failed,  # count of changed files (7 of 8) and failed rows (0)
+0.0 | at is exactly 0.0 on one system  # count of differing cells (0 of 73,000)
+0.000 | o-click share 0.000), so e1 is cl  # EB-NeRD small base data, computed outside the committed tables
+0.0015 | 0.0015 s  # results/case02/oc_sweep_runtime.csv, seconds
+0.0028 | 0.0028 s  # results/case02/oc_sweep_runtime.csv, seconds
+0.0069 | 0.0069 s  # results/case02/oc_sweep_runtime.csv, seconds
+0.0206 | 0.0206 s  # results/case02/oc_sweep_runtime.csv, seconds
+0.0444 | ier clicks at 0.0444, which is 0.4  # EB-NeRD small base data, computed outside the committed tables
+0.0952 | draw, against 0.0952 in the treatm  # treatment level = control level 0.0904 x (1 + 0.0537), analysis.ipynb cell 15
+0.0952 | rom 0.0904 to 0.0952 (+5.37%, naiv  # treatment level = control level 0.0904 x (1 + relative lift 0.0537), analysis.ipynb cell 15
+0.1056 | draw against 0.1056 in the treatm  # treatment level of E3 from the committed draw, analysis.ipynb
+0.110 | 0.5% floor is 0.110 at 57,600 per  # analytic power at +1.0% true lift against the +0.5% floor
+0.167 | ws rises from 0.167 in the lighte  # EB-NeRD small base data, computed outside the committed tables
+0.385 | ity decile to 0.385 in the heavie  # EB-NeRD small base data, computed outside the committed tables
+0.43 | bootstrap, normal, 200 resamples  # results/case02/oc_sweep_runtime.csv, seconds
+0.49 | 444, which is 0.49 of e2.  # EB-NeRD small base data, computed outside the committed tables
+0.58 | e carlo se is 0.58 to 0.77 point  # results/case02/oc_sweep_size.csv, MC SE columns
+0.796 | 95% interval 0.796 to 0.831), in  # interpolation: 52,500 + (0.80 - 0.7575) / (0.8535 - 0.7575) x 11,600 = 57,635
+0.800 | and predicted 0.800, assuming the  # sizing: tolerance and standard-error overstatement, results/case02/oc_sizing_confirm.csv
+0.815 | e 0.822 gives 0.815 against the m  # derived counts: rates x 2,000 replicates (0.992 x 0.822 = 0.815)
+0.822 | s the e1 rate 0.822 gives 0.815 a  # derived counts: rates x 2,000 replicates (0.992 x 0.822 = 0.815)
+0.8535 | ) and 64,100 (0.8535) pointed to a  # interpolation: 52,500 + (0.80 - 0.7575) / (0.8535 - 0.7575) x 11,600 = 57,635
+0.8535 | ness measured 0.8535 there, outsid  # sizing: tolerance and standard-error overstatement, results/case02/oc_sizing_confirm.csv
+0.975 | the story in 0.975 of 200 seeds  # MC SE = sqrt(p(1-p)/n): 1.1 points for 200 seeds; 0.0043 for 2,000 replicates
+1 | - verdict 1 is the byte t  # verdict numbering of the clean-clone test (verdict 1, verdict 2)
+1 | ailed verdict 1 in wsl2. deci  # verdict numbering; relative tolerance 1e-9 of verdict 2
+1 | fails verdict 1.  # verdict numbering
+1 | st a relative 1.22e-11 and 4.  # floating-point differences between the clones, from the comparison run
+1 | verdict 1 (registered 2  # verdict numbering in the table header
+1 | which verdict 1 allows as ver  # verdict numbering
+1.0 | method (mc se 1.0 point).  # derived: 15,143 / 2 users per arm; MC SE = sqrt(p(1-p)/400)
+1.21 | hod coverage, 1.21 to 1.86 point  # results/case02/oc_sweep_size.csv, MC SE columns
+1.22e-11 | st a relative 1.22e-11 and 4.79e-15,  # floating-point differences between the clones, from the comparison run
+1.30 | opper-pearson 1.30 to 1.56, whic  # Clopper-Pearson interval and quantile inversion of the rejection rates in results/case02/oc_scenarios.csv and the base A/A run
+1.36 | implies 1.41 (1.36 to 1.47, belo  # Clopper-Pearson interval and quantile inversion of the rejection rates in results/case02/oc_scenarios.csv and the base A/A run
+1.41 | ints) implies 1.41 (1.36 to 1.47  # Clopper-Pearson interval and quantile inversion of the rejection rates in results/case02/oc_scenarios.csv and the base A/A run
+1.41 | overstated by 1.41 in the sizing  # sizing: tolerance and standard-error overstatement, results/case02/oc_sizing_confirm.csv
+1.42 | 16.8% implies 1.42 (clopper-pear  # Clopper-Pearson interval and quantile inversion of the rejection rates in results/case02/oc_scenarios.csv and the base A/A run
+1.45 | th percentile 1.45 to 1.49). a s  # ratio statistics computed from results/case02/oc_replicates.parquet
+1.46 | rror ratio of 1.46 (iqr 1.46 to  # results/case02/large_variant_feasibility/k5_feasibility.log
+1.47 | 1.41 (1.36 to 1.47, below 1.48).  # Clopper-Pearson interval and quantile inversion of the rejection rates in results/case02/oc_scenarios.csv and the base A/A run
+1.47 | stant (median 1.47, 1st to 99th  # ratio statistics computed from results/case02/oc_replicates.parquet
+1.472 | dian ratio of 1.472 would give 18  # ratio statistics computed from results/case02/oc_replicates.parquet
+1.56 | arson 1.30 to 1.56, which contai  # Clopper-Pearson interval and quantile inversion of the rejection rates in results/case02/oc_scenarios.csv and the base A/A run
+1.78 | pressions and 1.78 million click  # EB-NeRD small base data, computed outside the committed tables
+1.8 | 0.015, about 1.8 ses below 1),  # derived: (1 - 0.97) / MC SE
+1.8 | splits, mc se 1.8 points), so t  # results/case02/large_variant_feasibility/k5_feasibility.log
+1.86 | rage, 1.21 to 1.86 points for bo  # results/case02/oc_sweep_size.csv, MC SE columns
+1.96 | band of 5% ± 1.96 mc se.  # acceptance band: nominal 5% +- 1.96 MC SE
+1218 | man −0.126 on 1,218 articles, one  # EB-NeRD small base data, computed outside the committed tables
+13 | 3 users about 13 times per arm  # derived: 200,000 / 15,143 = 13.2 draws per user
+1483 | case02` took 1,483 s (24.7 minut  # results/case02/oc_meta.json key wall_clock_seconds = 1482.88 s (24.71 minutes)
+15.0% | pe i error of 15.0% (60 of 400 sp  # results/case02/large_variant_feasibility/k5_feasibility.log
+15.40 | draw, against 15.40 in the treatm  # treatment level = control level 15.43 x (1 - 0.0021), analysis.ipynb cell 15
+15.40 | from 15.43 to 15.40 (−0.21%, 95%  # derived from analysis.ipynb cells 9 and 15: control = difference / lift, treatment = control + difference
+16 | since in all 16 replicates wh  # derived counts: rates x 2,000 replicates (0.992 x 0.822 = 0.815)
+16.3% | tistics gives 16.3%, and each rep  # ratio statistics computed from results/case02/oc_replicates.parquet
+161.7 | from 170.8 to 161.7 (−5.29%) and  # derived from analysis.ipynb cells 9 and 15: control = difference / lift, treatment = control + difference
+1628 | 984 − 2,000 = 1,628 and 1,644 wha  # derived counts: rates x 2,000 replicates (0.992 x 0.822 = 0.815)
+1644 | lies between 1,644 + 1,984 − 2,0  # derived counts: rates x 2,000 replicates (0.992 x 0.822 = 0.815)
+168 | is more than 168 hours old at  # EB-NeRD small base data, computed outside the committed tables
+170.8 | ser fell from 170.8 to 161.7 (−5.  # derived from analysis.ipynb cells 9 and 15: control = difference / lift, treatment = control + difference
+18.3% | 72 would give 18.3%, applying it  # ratio statistics computed from results/case02/oc_replicates.parquet
+19.1 | so clean. the 19.1 million impre  # EB-NeRD small base data, computed outside the committed tables
+1984 | ail passes in 1,984 of 2,000 repl  # derived counts: rates x 2,000 replicates (0.992 x 0.822 = 0.815)
+1e-9 | in a relative 1e-9 on stated sca  # verdict numbering; relative tolerance 1e-9 of verdict 2
+1e-9 | s claimed for 1e-9, and verdict  # relative tolerance 1e-9 of verdict 2
+2 | , and verdict 2 does not dete  # relative tolerance 1e-9 of verdict 2
+2 | - verdict 2 is a numerica  # verdict numbering; relative tolerance 1e-9 of verdict 2
+2 | fails verdict 2 by design, as  # count of differing cells (0 of 73,000)
+2 | verdict 2 (added 2026-1  # verdict numbering in the table header
+2 | which verdict 2 recomputes).  # verdict numbering
+2.03 | bootstrap, normal, 200 resamples  # results/case02/oc_sweep_runtime.csv, seconds
+20.79 | case02` took 20.79 s wall-clock  # run log of 7 October 2026; the run time is not committed
+2012 | ufman et al. (2012) describe.  # EB-NeRD small base data, computed outside the committed tables
+21 | nd pre-period 21-day clicks pe  # EB-NeRD small base data, computed outside the committed tables
+233763 | in-views and 233,763 clicks. each  # EB-NeRD small base data, computed outside the committed tables
+24.7 | took 1,483 s (24.7 minutes) at 5  # results/case02/oc_meta.json key wall_clock_seconds = 1482.88 s (24.71 minutes)
+2464 | -sweeps` took 2,464 s (41.1 minut  # results/case02/oc_sweep_meta.json key wall_clock_seconds = 2464.11 s (41.07 minutes)
+2585747 | 15,143 users, 2,585,747 in-views and  # EB-NeRD small base data, computed outside the committed tables
+3 | od sat within 3 mc se of nomi  # acceptance rule: within 3 MC SE of nominal
+3.80 | aws, which is 3.80 per populatio  # derived: 115,200 draws / 15,143 users / 2 arms = 3.80
+3.80 | replacement (3.80 draws per use  # derived: 57,600 draws per arm / 15,143 users = 3.80
+36 | and the 0 to 36 hour arrival  # simulation specification: arrival delay 0 to 36 hours
+36 | window and a 36-hour maximum  # simulation specification: 7-day window, 36-hour maximum delay
+4.79e-15 | 1.22e-11 and 4.79e-15, which verdic  # floating-point differences between the clones, from the comparison run
+41.1 | took 2,464 s (41.1 minutes) with  # results/case02/oc_sweep_meta.json key wall_clock_seconds = 2464.11 s (41.07 minutes)
+5 | s, those with 5 to 1,000 clic  # EB-NeRD activity filter, from the dataset documentation (Kruse et al. 2024)
+5% | e its nominal 5% and the delta  # nominal level (5%)
+5% | tance band of 5% ± 1.96 mc se.  # acceptance band: nominal 5% +- 1.96 MC SE
+57635 | nted to about 57,635. 57,600 was r  # interpolation: 52,500 + (0.80 - 0.7575) / (0.8535 - 0.7575) x 11,600 = 57,635
+60 | ror of 15.0% (60 of 400 splits  # results/case02/large_variant_feasibility/k5_feasibility.log
+7 | click in the 7 days (zero-cl  # EB-NeRD small base data, computed outside the committed tables
+7 | effect within 7 days, with on  # simulation specification: 7-day window
+7 | er's observed 7-day rows are  # EB-NeRD small base data, computed outside the committed tables
+7 | n 2026-11-17: 7 of 8 changed  # count of changed files (7 of 8) and failed rows (0)
+7 | s? no, with a 7-day window an  # simulation specification: 7-day window, 36-hour maximum delay
+7 | ticle's first 7 days and over  # EB-NeRD small base data, computed outside the committed tables
+73000 | red, and 0 of 73,000 estimate cell  # count of differing cells (0 of 73,000)
+7570 | users (about 7,570 users per arm  # derived: 15,143 / 2 users per arm; MC SE = sqrt(p(1-p)/400)
+8 | 6-11-17: 7 of 8 changed files  # count of changed files (7 of 8) and failed rows (0)
+84.5% | the split on 84.5% of in-views,  # EB-NeRD small base data, computed outside the committed tables
+9.2 | inst a cut of 9.2 hours. the ti  # EB-NeRD small base data, computed outside the committed tables
+9.2 | ssion (cut at 9.2 hours).  # EB-NeRD small base data, computed outside the committed tables
+95% | hen the upper 95% bound is at o  # rule: one-sided bound of the 95% interval
+95% | mc se 0.0087; 95% interval 0.79  # interpolation: 52,500 + (0.80 - 0.7575) / (0.8535 - 0.7575) x 11,600 = 57,635
+95% | opper-pearson 95% interval of 1  # Clopper-Pearson level (95%)
+95% | the two-sided 95% interval, so  # rule: two-sided 95% interval
+95% | trative draw, 95% interval  # interval level (95%)

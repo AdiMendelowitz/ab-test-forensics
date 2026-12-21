@@ -10,7 +10,9 @@ Matching is at the README's displayed precision. The artefact value rounded to t
 must equal the token. A percentage is compared as given and divided by 100, a bare number that sits
 beside a "points" or standard-error context is also compared divided by 100, thousands separators
 and the ASCII hyphen or U+2212 minus are normalised, and scientific notation is compared at the
-token's significant digits. Seeds are matched as exact integers.
+token's significant digits. A cell under a table header that holds ``%`` or "percent" that matches
+nothing as written is compared divided by 100 as well, and the values of HTML tag attributes
+other than ``alt`` and ``title`` are not claims. Seeds are matched as exact integers.
 
 A rounded hit alone is weak evidence: in a results set that is dense in rates, a number with its
 last digit changed usually still lands on some other cell. A token is therefore accepted on
@@ -43,6 +45,7 @@ import math
 import re
 import sys
 from bisect import bisect_left, bisect_right
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
@@ -114,6 +117,11 @@ POINTS_AFTER_RE = re.compile(
     re.IGNORECASE,
 )
 POINTS_TABLE_RE = re.compile(r"\bpoints?\b|percentage", re.IGNORECASE)
+PERCENT_HEADER_RE = re.compile(r"%|\bpercent\b", re.IGNORECASE)
+TAG_OPEN_RE = re.compile(r"<[A-Za-z]")
+ATTR_NAME_RE = re.compile(r"([A-Za-z_:][\w:.\-]*)\s*=\s*")
+BARE_VALUE_RE = re.compile(r"[^\s>]+")
+CLAIM_ATTRS = frozenset({"alt", "title"})  # attribute text that is prose and stays tokenised
 PAREN_WORDS_RE = re.compile(r"^\(\s*(?:[A-Za-z\- ]{0,25})$")
 PAREN_SE_RE = re.compile(r"^\(\s*(?:[A-Za-z\- ]{0,20}\bSE\s*)?$")
 SE_COLUMN_RE = re.compile(r"(?:^|_)se$")
@@ -165,6 +173,7 @@ class Token:
     unit: tuple[int, int]
     line_text: str
     hint100: bool = False
+    column_hint: bool = False  # hint100 comes from a percent column header alone
     words: frozenset[str] = frozenset()
     table: int | None = None
     row: int = 0
@@ -177,6 +186,7 @@ class Token:
     probe_hits: dict[str, int] = field(default_factory=dict)
     rec_bits: dict[str, float] = field(default_factory=dict)
     scored: list[Scored] = field(default_factory=list)
+    by_rec: dict[str, list[Source]] | None = None  # candidates by record, built for pair_ok
     paired_out: bool = False
     anchors: list[tuple[str, float, str]] = field(default_factory=list)
     series: str = ""
@@ -193,7 +203,7 @@ class Token:
         return " ".join(self.line_text[lo : self.start + len(self.text) + 20].split())
 
 
-@dataclass
+@dataclass(slots=True)
 class Scored:
     """One candidate source for a token with the evidence behind it."""
 
@@ -276,11 +286,55 @@ def mask_dates(text: str) -> str:
     return blank(text, YEAR_RE, 1)
 
 
-def mask_line(raw: str) -> str:
+TagState = tuple[bool, str, str]  # inside a tag, the open quote character, the attribute name
+
+
+def attribute_spans(
+    raw: str, state: TagState = (False, "", "")
+) -> tuple[list[tuple[int, int]], TagState]:
+    """Spans of the HTML attribute values on one line, except those of ``alt`` and ``title``.
+
+    A tag starts at ``<`` and a letter and ends at the next ``>``; the returned state carries a tag
+    (or a quoted value) that is still open at the end of the line into the next one.
+    """
+    in_tag, quote, attr = state
+    spans: list[tuple[int, int]] = []
+    i, n = 0, len(raw)
+    while i < n:
+        if not in_tag:
+            m = TAG_OPEN_RE.search(raw, i)
+            if m is None:
+                break
+            in_tag, attr, i = True, "", m.end()
+        elif quote:
+            j = raw.find(quote, i)
+            end = n if j < 0 else j
+            if attr not in CLAIM_ATTRS and end > i:
+                spans.append((i, end))
+            quote, i = ("", j + 1) if j >= 0 else (quote, n)
+        elif raw[i] == ">":
+            in_tag, i = False, i + 1
+        elif raw[i] in "\"'":
+            quote, i = raw[i], i + 1
+        elif m := ATTR_NAME_RE.match(raw, i):
+            attr, i = m.group(1).lower(), m.end()
+            bare = BARE_VALUE_RE.match(raw, i) if i < n and raw[i] not in "\"'" else None
+            if bare:
+                if attr not in CLAIM_ATTRS:
+                    spans.append(bare.span())
+                i = bare.end()
+        else:
+            i += 1
+    return spans, (in_tag, quote, attr)
+
+
+def mask_line(raw: str, attrs: Sequence[tuple[int, int]] = ()) -> str:
     """Blank every span that is not a claim, keeping character offsets."""
     text = _blank_code(raw)
     for pattern in (IMAGE_RE, LINK_URL_RE, VERSION_RE, OS_RE, LABEL_RE, *FORMULA_RES):
         text = blank(text, pattern)
+    for lo, hi in attrs:
+        text = text[:lo] + " " * (hi - lo) + text[hi:]
     text = mask_dates(text)
     return blank(text, LIST_MARKER_RE)
 
@@ -357,6 +411,7 @@ class Layout:
     row: int = 0
     header_text: str = ""
     points: bool = False
+    percent_cols: frozenset[int] = frozenset()  # cells whose column header holds % or "percent"
 
 
 def make_token(raw: str, m: re.Match[str], no: int, rel: str, unit: tuple[int, int]) -> Token:
@@ -404,9 +459,13 @@ def prose_cells(raw: str) -> list[tuple[int, int]]:
     return [(lo, lo + len(cells[-1]))]
 
 
-def line_tokens(raw: str, no: int, rel: str, layout: Layout) -> list[Token]:
+def line_tokens(
+    raw: str, no: int, rel: str, layout: Layout, attrs: Sequence[tuple[int, int]] | None = None
+) -> list[Token]:
     stripped, seeds = seed_tokens(raw, no, rel)
-    masked = mask_line(stripped)
+    if attrs is None:  # a line read on its own: any tag it holds opens and closes on it
+        attrs = attribute_spans(_blank_code(raw))[0]
+    masked = mask_line(stripped, attrs)
     is_table = layout.table is not None
     edges = sentence_edges(raw, is_table)
     spans = prose_cells(raw) if is_table else []
@@ -429,6 +488,8 @@ def line_tokens(raw: str, no: int, rel: str, layout: Layout) -> list[Token]:
         tok.words = stems(text + " " + layout.header_text)
         if is_table and cell is None:
             attach_cell(tok, raw, layout, seen)
+            if tok.row > 0 and tok.cell in layout.percent_cols and not tok.hint100:
+                tok.hint100 = tok.column_hint = True  # a header describes the cells below it
             if is_label_number(tok, raw):
                 seen[tok.cell] -= 1  # a label does not take a place in the cell's value order
                 continue
@@ -477,9 +538,11 @@ def table_layouts(lines: list[str]) -> dict[int, Layout]:
     def close() -> None:
         text = " ".join(lines[n - 1] for n in block)
         points = bool(POINTS_TABLE_RE.search(text))
+        head = lines[block[0] - 1].split("|")
+        percent = frozenset(k for k, cell in enumerate(head) if PERCENT_HEADER_RE.search(cell))
         rows = [n for n in block if not is_table_separator(lines[n - 1])]
         for row, n in enumerate(rows):
-            layouts[n] = Layout(block[0], row, lines[block[0] - 1], points)
+            layouts[n] = Layout(block[0], row, lines[block[0] - 1], points, percent)
         block.clear()
 
     for no, raw in enumerate(lines, 1):
@@ -503,15 +566,20 @@ def readme_tokens(path: Path, rel: str) -> list[Token]:
     tokens: list[Token] = []
     section = ""
     in_fence = False
+    tag: TagState = (False, "", "")
     for no, raw in enumerate(lines, 1):
         if raw.lstrip().startswith("```"):
             in_fence = not in_fence
+            tag = (False, "", "")
         elif in_fence or not raw.strip():
-            continue
+            tag = (False, "", "")
         elif raw.startswith("#"):
             section = raw.lstrip("#").strip()
-        elif not SKIP_SECTION.match(section) and not is_table_separator(raw):
-            tokens.extend(line_tokens(raw, no, rel, layouts.get(no, Layout())))
+            tag = (False, "", "")
+        else:
+            attrs, tag = attribute_spans(_blank_code(raw), tag)
+            if not SKIP_SECTION.match(section) and not is_table_separator(raw):
+                tokens.extend(line_tokens(raw, no, rel, layouts.get(no, Layout()), attrs))
     return tokens
 
 
@@ -658,6 +726,13 @@ class SourceIndex:
     def __init__(self, sources: list[Source]) -> None:
         self.items = sorted(sources, key=lambda s: s.flt)
         self.keys = [s.flt for s in self.items]
+        self.records = [s.record for s in self.items]
+        self.nonwide = [i for i, s in enumerate(self.items) if s.dec is not None]
+        # One shared (source, kind, k) tuple per source, kind and scale: a token keeps pointers.
+        self.shared = {
+            (kind, k): [(s, kind, k) for s in self.items] for kind in "ER" for k in (1, 100)
+        }
+        self.by_value: dict[Decimal, list[int]] | None = None
         self.total = len(self.items)
         self.sizes: dict[str, int] = {}
         for src in self.items:
@@ -665,6 +740,14 @@ class SourceIndex:
 
     def size(self, record: str) -> int:
         return self.sizes.get(record, 1)
+
+    def positions_of(self, value: Decimal) -> list[int]:
+        """Positions of the sources whose value equals ``value`` exactly, in index order."""
+        if self.by_value is None:
+            self.by_value = {}
+            for pos, src in enumerate(self.items):
+                self.by_value.setdefault(src.value, []).append(pos)
+        return self.by_value.get(value, [])
 
     def window(self, lo: float, hi: float) -> list[Source]:
         return self.items[bisect_left(self.keys, lo) : bisect_right(self.keys, hi)]
@@ -727,15 +810,175 @@ def search_bounds(tok: Token, k: int) -> list[tuple[float, float]]:
     return [((c - half - slack) / k, (c + half + slack) / k) for c in centres]
 
 
-def candidates(tok: Token, index: SourceIndex) -> list[tuple[Source, str, int]]:
+Run = tuple[Sequence[int], str, int]  # positions in the index, kind and scale of matching sources
+
+
+def scan(
+    tok: Token, index: SourceIndex, k: int, positions: Iterable[int], bound: tuple[float, float]
+) -> Iterator[Run]:
+    """Match the listed positions one by one, in order.
+
+    A source stored in full (a CSV cell or JSON leaf) is decided without ``match_kind`` where its
+    float value is clearly inside the token's rounding cell and clearly off the token's own value
+    ("R"), or exactly equal ("E"); float error is below 1e-15 relative and the margins are 1e-12
+    and 4e-9, so ``match_kind`` runs only for sources near the cell edge or near equality.
+    """
+    tv = float(tok.value)
+    equal, inside = bound
+    point = tok.decimals == 0 and not tok.pct and k == 1
+    items, keys = index.items, index.keys
+    for pos in positions:
+        src = items[pos]
+        if src.dec is None and not tok.sci:
+            f = keys[pos] * k
+            gap = abs((f if tok.signed else abs(f)) - tv)
+            if gap > equal:
+                if point:
+                    continue
+                if gap < inside:
+                    yield range(pos, pos + 1), "R", k
+                    continue
+            else:
+                sv = src.value * k
+                if (sv if tok.signed else abs(sv)) == tok.value:
+                    yield range(pos, pos + 1), "E", k
+                    continue
+        kind = match_kind(tok, src, k)
+        if kind:
+            yield range(pos, pos + 1), kind, k
+
+
+def bulk(
+    tok: Token, index: SourceIndex, k: int, first: int, last: int, bound: tuple[float, float]
+) -> Iterator[Run]:
+    """Positions known to match by rounding, as ranges; other sources are matched one by one."""
+    at = first
+    nonwide = index.nonwide
+    for n in nonwide[bisect_left(nonwide, first) : bisect_left(nonwide, last)]:
+        if at < n:
+            yield range(at, n), "R", k
+        yield from scan(tok, index, k, (n,), bound)
+        at = n + 1
+    if at < last:
+        yield range(at, last), "R", k
+
+
+def near_value(
+    tok: Token,
+    index: SourceIndex,
+    k: int,
+    span: tuple[int, int],
+    target: Decimal,
+    bound: tuple[float, float],
+) -> Iterator[Run]:
+    """Positions within float error of the token's value. The sources whose value equals the
+    target exactly sit in one block there, matched as "E"; the few others go through ``scan``."""
+    first, last = span
+    exact = index.positions_of(target)
+    i, j = bisect_left(exact, first), bisect_left(exact, last)
+    if not (i < j and exact[j - 1] - exact[i] + 1 == j - i):
+        yield from scan(tok, index, k, range(first, last), bound)
+        return
+    start, end = exact[i], exact[j - 1] + 1
+    yield from scan(tok, index, k, range(first, start), bound)
+    at = start
+    nonwide = index.nonwide
+    for n in nonwide[bisect_left(nonwide, start) : bisect_left(nonwide, end)]:
+        if at < n:
+            yield range(at, n), "E", k
+        yield from scan(tok, index, k, (n,), bound)  # a source not stored in full is matched alone
+        at = n + 1
+    if at < end:
+        yield range(at, end), "E", k
+    yield from scan(tok, index, k, range(end, last), bound)
+
+
+def window_runs(
+    tok: Token, index: SourceIndex, k: int, span: tuple[int, int], bound: tuple[float, float]
+) -> Iterator[Run]:
+    """Runs for the sources of one search window (positions ``span``), in index order.
+
+    A source of one sign has a distance to the token's value (``m``, a signed value, in the units
+    the token is written in) that its float value fixes to within 1e-15 relative. The sources
+    between 2e-12 and 4e-9 short of half a unit of the token's last digit all match by rounding,
+    and they sit side by side in the sorted index: they are returned as one range. The sources
+    within 2e-12 of ``m`` are the near-value block, and the rest go through ``scan``.
+    """
+    first, last = span
+    equal, inside = bound
+    keys = index.keys
+    if tok.sci or inside <= 4 * equal:
+        yield from scan(tok, index, k, range(first, last), bound)
+        return
+    if tok.signed:
+        parts = [(first, last, tok.value)]
+    else:  # an unsigned token is compared to the magnitude of a source: split at zero
+        zero = min(max(bisect_left(keys, 0.0), first), last)
+        parts = [(first, zero, -tok.value), (zero, last, tok.value)]
+    for lo, hi, m_dec in parts:
+        if lo >= hi:
+            continue
+        m = float(m_dec)
+        cut = [
+            min(max(c, lo), hi)
+            for c in (
+                bisect_right(keys, (m - inside) / k),
+                bisect_left(keys, (m - 2 * equal) / k),
+                bisect_right(keys, (m + 2 * equal) / k),
+                bisect_left(keys, (m + inside) / k),
+            )
+        ]
+        yield from scan(tok, index, k, range(lo, cut[0]), bound)
+        yield from bulk(tok, index, k, cut[0], cut[1], bound)
+        target = m_dec.scaleb(-2) if k == 100 else m_dec
+        yield from near_value(tok, index, k, (cut[1], cut[2]), target, bound)
+        yield from bulk(tok, index, k, cut[2], cut[3], bound)
+        yield from scan(tok, index, k, range(cut[3], hi), bound)
+
+
+def hit_runs(tok: Token, index: SourceIndex) -> Iterator[Run]:
+    """Runs of the sources that match the token, in the order the match loop would list them.
+
+    A whole number read as it stands (no percent sign, no x100 route) matches only a source of
+    that exact value, which the index keeps in a list per value. The other tokens go through
+    ``window_runs``, one search window at a time.
+    """
     scales = (1, 100) if (tok.pct or tok.hint100) and not tok.sci else (1,)
-    found = []
+    tv = float(tok.value)
+    equal = 1e-12 * (1.0 + abs(tv))
+    margin = 4e-9 * abs(tv) + 4e-12
+    keys = index.keys
+    targets = [tok.value] if tok.signed else [tok.value, -tok.value]
     for k in scales:
-        for lo, hi in search_bounds(tok, k):
-            for src in index.window(min(lo, hi), max(lo, hi)):
-                kind = match_kind(tok, src, k)
-                if kind:
-                    found.append((src, kind, k))
+        point = tok.decimals == 0 and not tok.pct and k == 1
+        bound = (equal, 0.5 * 10.0**-tok.decimals - margin)
+        for (lo, hi), target in zip(search_bounds(tok, k), targets, strict=True):
+            if point and not tok.sci:
+                yield index.positions_of(target), "E", k
+                continue
+            span = (bisect_left(keys, min(lo, hi)), bisect_right(keys, max(lo, hi)))
+            yield from window_runs(tok, index, k, span, bound)
+
+
+def hit_records(tok: Token, index: SourceIndex) -> set[str]:
+    """The artefact records that hold at least one source matching the token."""
+    records: set[str] = set()
+    for positions, _, _ in hit_runs(tok, index):
+        if isinstance(positions, range):
+            records.update(index.records[positions.start : positions.stop])
+        else:
+            records.update([index.records[p] for p in positions])
+    return records
+
+
+def candidates(tok: Token, index: SourceIndex) -> list[tuple[Source, str, int]]:
+    found: list[tuple[Source, str, int]] = []
+    for positions, kind, k in hit_runs(tok, index):
+        shared = index.shared[kind, k]
+        if isinstance(positions, range):
+            found.extend(shared[positions.start : positions.stop])
+        else:
+            found.extend([shared[p] for p in positions])
     return found
 
 
@@ -785,17 +1028,25 @@ def neighbour_values(tok: Token) -> list[Decimal]:
 def probe(tok: Token, index: SourceIndex) -> None:
     """Count, per artefact record, how many neighbouring values also match something there."""
     tok.probe_hits = {}
+    tok.rec_bits = {}
     tok.probe_any = 0
     probes = neighbour_values(tok)
     tok.probes = len(probes)
     for value in probes:
         twin = copy.copy(tok)
         twin.value = value
-        records = {c[0].record for c in candidates(twin, index)}
+        records = hit_records(twin, index)
         tok.probe_any += bool(records)
         for rec in records:
             tok.probe_hits[rec] = tok.probe_hits.get(rec, 0) + 1
-    tok.rec_bits = {c[0].record: value_bits(tok, c[0].record) for c in tok.cands}
+    by_hits: dict[int, float] = {}  # value_bits depends on a record only through its hit count
+    for cand in tok.cands:
+        rec = cand[0].record
+        count = tok.probe_hits.get(rec, 0)
+        if count not in by_hits:
+            by_hits[count] = value_bits(tok, rec)
+        tok.rec_bits[rec] = by_hits[count]
+    tok.probe_hits = {}  # only value_bits reads it, and it has just been used
 
 
 def value_bits(tok: Token, rec: str) -> float:
@@ -814,9 +1065,12 @@ def pair_ok(col: str, record: str, partner: Token) -> float:
     """Bits for a bracketed standard error: its column extends the partner's column name
     (``coverage`` then ``coverage_mc_se``), or is some standard-error column of the same record."""
     best = 0.0
-    for other in partner.cands:
-        src = other[0]
-        if src.record != record or not src.col or not col or col == src.col:
+    if partner.by_rec is None:
+        partner.by_rec = {}
+        for other in partner.cands:
+            partner.by_rec.setdefault(other[0].record, []).append(other[0])
+    for src in partner.by_rec.get(record, ()):
+        if not src.col or not col or col == src.col:
             continue
         if col.startswith(src.col):
             return PAIR_BITS
@@ -837,23 +1091,40 @@ def score_unit(unit: list[Token]) -> None:
     for i, tok in enumerate(unit):
         for rec, bits in tok.rec_bits.items():
             by_record.setdefault(rec, {})[i] = bits
+    capped = {
+        rec: [(j, min(b, MATE_CAP)) for j, b in held.items()] for rec, held in by_record.items()
+    }
     for i, tok in enumerate(unit):
         tok.scored = []
         partner = next((t for t in unit if t.start == tok.partner and t.cands), None)
+        mate_ok = [near(unit, i, j) for j in range(len(unit))]
+        # What a candidate adds depends on its record, its column and its word set, not on the
+        # candidate itself: each is worked out once per token.
+        mates_of: dict[str, float] = {}
+        words_of: dict[frozenset[str], float] = {}
+        pairs: dict[tuple[str, str], float] = {}
         for cand in tok.cands:
             src = cand[0]
-            pair = pair_ok(src.col, src.record, partner) if partner is not None else 0.0
-            if partner is not None and not pair:
-                continue
+            pair = 0.0
+            if partner is not None:
+                pair = pairs.get((src.col, src.record))
+                if pair is None:
+                    pair = pairs[src.col, src.record] = pair_ok(src.col, src.record, partner)
+                if not pair:
+                    continue
             own = tok.rec_bits.get(src.record, 0.0)
-            mates = sum(
-                min(b, MATE_CAP)
-                for j, b in by_record[src.record].items()
-                if j != i and near(unit, i, j)
-            )
-            words = WORD_BITS * min(len(tok.words & src.words), WORD_CAP)
+            mates = mates_of.get(src.record)
+            if mates is None:
+                held = capped[src.record]
+                mates = mates_of[src.record] = sum(c for j, c in held if j != i and mate_ok[j])
+            words = words_of.get(src.words)
+            if words is None:
+                shared = min(len(tok.words & src.words), WORD_CAP)
+                words = words_of[src.words] = WORD_BITS * shared
             tok.scored.append(Scored(own + mates + words + pair, cand, own, mates, pair, words))
         tok.paired_out = partner is not None and not tok.scored
+    for tok in unit:
+        tok.by_rec = None
 
 
 def anchor_groups(tokens: list[Token]) -> dict[tuple, list[Token]]:
@@ -980,23 +1251,25 @@ def agree_columns(tokens: list[Token]) -> None:
 
 
 def table_support(tok: Token) -> tuple[Scored, str] | None:
-    """The best way a table cell is tied to the artefacts, if it is."""
-    options: list[tuple[Scored, str]] = []
+    """The best way a table cell is tied to the artefacts, if it is: the first anchor record
+    that holds a scored candidate, else the first candidate of the cell's series."""
+    by_record: dict[str, list[Scored]] | None = None
     for rec, bits, axis in tok.anchors:
-        cands = [s for s in tok.scored if s.cand[0].record == rec]
+        if by_record is None:
+            by_record = {}
+            for s in tok.scored:
+                by_record.setdefault(s.cand[0].record, []).append(s)
+        cands = by_record.get(rec, [])
         if axis == "row" and tok.columns:
             cands = [s for s in cands if (s.cand[0].artefact, s.cand[0].col) in tok.columns]
         if cands:
-            options.append(
-                (
-                    max(cands, key=lambda s: s.bits),
-                    f"table {axis} tied to one record ({bits:.1f} bits)",
-                )
-            )
+            return max(
+                cands, key=lambda s: s.bits
+            ), f"table {axis} tied to one record ({bits:.1f} bits)"
     for s in tok.scored:
         if tok.series and s.cand[0].series == tok.series:
-            options.append((s, "table cells share one labelled series of the artefact"))
-    return options[0] if options else None
+            return s, "table cells share one labelled series of the artefact"
+    return None
 
 
 def decide(tok: Token) -> None:
@@ -1056,28 +1329,130 @@ def accept_repeats(tokens: list[Token]) -> None:
             tok.chosen = twin.chosen
 
 
-def resolve(tokens: list[Token], index: SourceIndex) -> None:
-    units: dict[tuple[str, int, int], list[Token]] = {}
-    for tok in tokens:
-        tok.cands = seed_candidates(tok, index) if tok.seed else candidates(tok, index)
+def collapse_private(tok: Token, holders: dict[str, int]) -> None:
+    """Keep one candidate for each set of candidates that nothing can tell apart.
+
+    A record that no other token of the document holds cannot anchor a table row or column, give
+    a mate to another token or pair with a partner. Its candidates then reach the decision only
+    through their evidence (own bits, the capped count of words shared with the token), their
+    file, column and series, kind and scale. Of several such candidates with the same values the
+    first in candidate order is kept, which is the one that wins a tie, so the winner, the
+    anchors, the series and the record order of ``rec_bits`` are those of the full list.
+    """
+    kept: list[tuple[Source, str, int]] = []
+    seen: set[tuple] = set()
+    for cand in tok.cands:
+        src = cand[0]
+        if holders[src.record] == 1:
+            shared = min(len(tok.words & src.words), WORD_CAP)
+            key = (
+                tok.rec_bits[src.record],
+                shared,
+                src.artefact,
+                src.col,
+                src.series,
+                cand[1],
+                cand[2],
+            )
+            if key in seen:
+                continue
+            seen.add(key)
+        kept.append(cand)
+    tok.cands = kept
+    live = {c[0].record for c in kept}
+    tok.rec_bits = {rec: bits for rec, bits in tok.rec_bits.items() if rec in live}
+
+
+def solve(part: list[list[Token]], index: SourceIndex, holders: dict[str, int] | None) -> None:
+    """Decide the tokens of one component, a table or a sentence, given as its units."""
+    members = [tok for unit in part for tok in unit]
+    for tok in members:
         if tok.seed:
             tok.rec_bits = {c[0].record: 0.0 for c in tok.cands}
         else:
             probe(tok, index)
-        units.setdefault((tok.path, *tok.unit), []).append(tok)
-    for unit in units.values():
+            if holders is not None:
+                collapse_private(tok, holders)
+    anchor_tables(members)  # reads candidates and record bits only, never the scores
+    for unit in part:
         score_unit(unit)
-    anchor_tables(tokens)
-    for tok in tokens:
-        if tok.seed and tok.cands:
-            accept(
-                tok,
-                Scored(0.0, tok.cands[0], 0.0, 0.0, 0.0, 0.0),
-                "seed equals an artefact integer",
+        for tok in unit:
+            if tok.seed and tok.cands:
+                accept(
+                    tok,
+                    Scored(0.0, tok.cands[0], 0.0, 0.0, 0.0, 0.0),
+                    "seed equals an artefact integer",
+                )
+            else:
+                decide(tok)
+            tok.scored = []
+    for tok in members:
+        tok.rec_bits = {}
+
+
+def retry_percent_columns(part: list[list[Token]], index: SourceIndex) -> None:
+    """Read the cells of a percent column that matched nothing as written as percentages.
+
+    A cell under a ``%`` header is first read as written, like any other cell, so that no cell
+    that matched before can change its artefact. The table is then decided again in a copy in
+    which every such column has the x100 route on, and each cell that is still unmatched takes
+    the copy's match if the copy found one: a level cell of a row that the percentage cell kept
+    from anchoring to its artefact record is matched with it.
+    """
+    twins: dict[int, Token] = {}
+    twin_part: list[list[Token]] = []
+    for unit in part:
+        twin_unit = []
+        for tok in unit:
+            twin = copy.copy(tok)
+            twin.hint100 = tok.hint100 or tok.column_hint
+            twin.cands = seed_candidates(twin, index) if twin.seed else candidates(twin, index)
+            twin.status, twin.basis, twin.source, twin.chosen = "unmatched", "", "", None
+            twin.anchors, twin.columns, twin.series = [], set(), ""
+            twin.scored, twin.rec_bits, twin.by_rec, twin.paired_out = [], {}, None, False
+            twins[id(tok)] = twin
+            twin_unit.append(twin)
+        twin_part.append(twin_unit)
+    solve(twin_part, index, None)
+    for tok in (t for unit in part for t in unit):
+        twin = twins[id(tok)]
+        if tok.status != "unmatched":
+            continue
+        if tok.column_hint:
+            tok.cands = twin.cands  # a later repeat of a match reads the candidates it was given
+        if twin.status == "matched":
+            tok.status, tok.basis, tok.source, tok.chosen = (
+                twin.status,
+                twin.basis,
+                twin.source,
+                twin.chosen,
             )
-        else:
-            decide(tok)
+
+
+def resolve(tokens: list[Token], index: SourceIndex) -> None:
+    units: dict[tuple[str, int, int], list[Token]] = {}
+    holders: dict[str, int] = {}  # how many tokens of the document hold each artefact record
+    for tok in tokens:
+        tok.hint100 = tok.hint100 and not tok.column_hint  # percent columns: see the retry below
+        tok.cands = seed_candidates(tok, index) if tok.seed else candidates(tok, index)
+        for rec in {c[0].record for c in tok.cands}:
+            holders[rec] = holders.get(rec, 0) + 1
+        units.setdefault((tok.path, *tok.unit), []).append(tok)
+    # A table is decided as a whole (rows and columns anchor each other) and every other sentence
+    # on its own, so the record bits and scores of one component are dropped before the next.
+    parts: dict[tuple, list[list[Token]]] = {}
+    for key, unit in units.items():
+        table = next((t.table for t in unit if t.table is not None), None)
+        parts.setdefault(key if table is None else ("table", key[0], table), []).append(unit)
+    for part in parts.values():
+        solve(part, index, holders)
     accept_repeats(tokens)
+    for part in parts.values():
+        if any(t.column_hint and t.status == "unmatched" for unit in part for t in unit):
+            retry_percent_columns(part, index)
+    for tok in tokens:
+        tok.hint100 = tok.hint100 or tok.column_hint  # as tokenised again: repeats compare on it
+    accept_repeats(tokens)  # a repeat of a value that a percent column has just matched
 
 
 # ---------------------------------------------------------------------------------------------
