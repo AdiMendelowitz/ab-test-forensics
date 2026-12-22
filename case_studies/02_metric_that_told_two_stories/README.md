@@ -1,8 +1,13 @@
-# Case 02: The case of the ranking that's gone rank
+<p align="center">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../.github/readme/dark/head-02-narrow.svg">
+<source media="(max-width: 600px)" srcset="../../.github/readme/light/head-02-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="../../.github/readme/dark/head-02.svg">
+<img src="../../.github/readme/light/head-02.svg" width="100%" alt="Case 02: The case of the ranking that's gone rank. What does a ratio metric actually estimate? Decision: do not ship the ranking change as an engagement gain.">
+</picture>
+</p>
 
-*What does a ratio metric actually estimate?*
-
-[Decision memo](decision_memo.md) · [Data contract](data_contract.md) · [Notebook `analysis.ipynb`](analysis.ipynb) · [Large-variant check `large_variant_check.md`](large_variant_check.md) · [Blog post, part I](https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-1.html)
+Read the [decision memo](decision_memo.md), the [data contract](data_contract.md), the notebook [`analysis.ipynb`](analysis.ipynb), the [large-variant check](large_variant_check.md) or the blog post [part I](https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-1.html).
 
 > [!IMPORTANT]
 > **Do not ship the ranking change as an engagement gain.**

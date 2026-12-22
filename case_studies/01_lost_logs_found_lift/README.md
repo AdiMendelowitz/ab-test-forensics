@@ -1,8 +1,13 @@
-# Case 01: Lost Logs, Found Lift
+<p align="center">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../.github/readme/dark/head-01-narrow.svg">
+<source media="(max-width: 600px)" srcset="../../.github/readme/light/head-01-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="../../.github/readme/dark/head-01.svg">
+<img src="../../.github/readme/light/head-01.svg" width="100%" alt="Case 01: Lost Logs, Found Lift. Can you trust a lift after scan logs are lost? Decision: do not ship, stop the experiment.">
+</picture>
+</p>
 
-*Can you trust a lift after scan logs are lost?*
-
-[Decision memo](decision_memo.md) · [Data contract](data_contract.md) · Notebook [`analysis.ipynb`](analysis.ipynb) · Staged-rollout analysis [`rollout/README.md`](rollout/README.md)
+Read the [decision memo](decision_memo.md), the [data contract](data_contract.md), the notebook [`analysis.ipynb`](analysis.ipynb) or the staged-rollout analysis [`rollout/README.md`](rollout/README.md).
 
 > [!IMPORTANT]
 > **Do not ship.** Stop the experiment, repair the redesigned station's scanner, check the repaired scan logging against the routing records, and rerun with the fix in place under a pre-declared design sized for an effect the production lead approves.
