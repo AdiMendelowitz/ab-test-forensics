@@ -1,8 +1,13 @@
-# Case 03: When time becomes the treatment unit
+<p align="center">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../.github/readme/dark/head-03-narrow.svg">
+<source media="(max-width: 600px)" srcset="../../.github/readme/light/head-03-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="../../.github/readme/dark/head-03.svg">
+<img src="../../.github/readme/light/head-03.svg" width="100%" alt="Case 03: When time becomes the treatment unit. Can a team that can only switch an incentive on and off for a whole grid, in blocks of hours, tell whether it lowers load? Decision: continue; do not ship on this evidence and do not hold.">
+</picture>
+</p>
 
-*Can a team that can only switch an incentive on and off for a whole grid, in blocks of hours, tell whether it lowers load?*
-
-[Decision memo](decision_memo.md) · [Data contract](data_contract.md) · [Notebook](analysis.ipynb)
+Read the [decision memo](decision_memo.md), the [data contract](data_contract.md) or the [notebook](analysis.ipynb).
 
 > [!IMPORTANT]
 > **Do not ship on this evidence and do not hold. The pre-declared rule, read on E-B at a washout of w = 4 hours, returns continue.** The estimate is −0.0116 (95% interval −0.0215 to −0.0016, log scale), and its upper limit sits above the floor F = −0.00501. E-B at w = 4 estimates the sustained effect over the retained hours only, the last two of each six-hour epoch, which fall on the same eight UTC clock hours every day.

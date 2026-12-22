@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import copy
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
@@ -45,16 +46,16 @@ CARDS = {
     "lead-case01": {
         "accent": "coral",
         "kicker": "KICKER",
-        "headline": "Reads {fpr_dash}% where the other keeps {fpr_itt}%",
-        "rows": [
-            {"label": "First measure", "nominal": 5, "a": "fpr_dash", "b": "fpr_itt"},
-            {"label": "Second measure", "nominal": 95, "a": "cov_dash", "b": "cov_itt"},
-            {"label": "Third measure", "nominal": None, "a": "ship_dash", "b": "ship_itt"},
+        "headline": "{B} runs",
+        "sub": "A share",
+        "bars": [
+            {"label": "First", "key": "fpr_dash", "mark": "coral"},
+            {"label": "Second", "key": "fpr_itt", "mark": "teal"},
         ],
-        "legend_a": "first",
-        "legend_b": "second",
-        "legend_tick": "tick",
-        "source": "{B} runs",
+        "axis_max": 40,
+        "nominal": 5,
+        "nominal_label": "nominal",
+        "source": "A source",
     },
     **{
         f"lead-case0{n}": {
@@ -74,10 +75,10 @@ CARDS = {
     },
     "stats": {
         "tiles": [
-            {"fill": "butter", "kicker": "K1", "big": "{fpr_dash}%", "small": "first"},
-            {"fill": "teal", "kicker": "K2", "big": "{c02_naive}%", "small": "second"},
-            {"fill": "coral", "kicker": "K3", "big": "{c03_hour}%", "small": "third"},
-            {"fill": "blue", "kicker": "K4", "big": "{fpr_itt}%", "small": "fourth"},
+            {"fill": "butter", "kicker": "K1", "mark": "1", "big": "{fpr_dash}%", "small": "first"},
+            {"fill": "teal", "kicker": "K2", "mark": "2", "big": "{c02_naive}%", "small": "second"},
+            {"fill": "coral", "kicker": "K3", "mark": "3", "big": "{c03_hour}%", "small": "third"},
+            {"fill": "blue", "kicker": "K4", "mark": "4", "big": "{fpr_itt}%", "small": "fourth"},
         ]
     },
     "table-head": {"cols": ["ONE", "TWO", "THREE → FOUR"]},
@@ -108,8 +109,73 @@ CARDS = {
         "note": "PLANNED",
         "status": "planned",
     },
+    "chain": {
+        "label": "A chain",
+        "steps": [
+            {"q": f"Q{i}", "text": "A question?", "case": "A case", "accent": accent}
+            for i, accent in enumerate(("coral", "teal", "blue"), 1)
+        ],
+    },
+    **{
+        f"case-0{n}": {
+            "accent": accent,
+            "kicker": "KICKER",
+            "finding": finding,
+            "stamp": "Stop",
+            "stamp_lines": ["do it now"],
+            "cols": [["One", "a"], ["Two", "b"], ["Three", "c"]],
+        }
+        for n, accent, finding in (
+            (1, "coral", "Over {B} runs"),
+            (2, "teal", "A finding"),
+            (3, "blue", "Rate {c03_hour}%"),
+        )
+    },
+    "oc-01": {
+        "panels": [
+            {
+                "title": "A panel",
+                "nominal": nominal,
+                "nominal_label": "nominal",
+                "axis_max": 100,
+                "keys": keys,
+            }
+            for nominal, keys in (
+                (5, ["fpr_dash", "fpr_itt"]),
+                (95, ["cov_dash", "cov_itt"]),
+                (None, ["ship_dash", "ship_itt"]),
+            )
+        ],
+        "labels": ["First", "Second"],
+        "marks": ["coral", "teal"],
+        "source": "{B} runs",
+    },
+    "share": {
+        "tiles": [
+            {"icon": icon, "accent": accent, "text": ["one", "two"], "case": "A case"}
+            for icon, accent in (("population", "coral"), ("variance", "teal"), ("unit", "blue"))
+        ]
+    },
+    "roadmap": {"label": "Later", "items": ["one item", "another item"]},
+    **{
+        f"head-0{n}": {
+            "accent": accent,
+            "kicker": "KICKER",
+            "title": "A title",
+            "question": "A question?",
+            "stamp": "Stop",
+            "stamp_lines": ["do it now"],
+        }
+        for n, accent in ((1, "coral"), (2, "teal"), (3, "blue"))
+    },
 }
+OC_ALT = "777 runs: 23.5% 4.3% 81.2% 93.5% 31.2% 12.3%"
 ALTS = dict.fromkeys(CARDS, "a card") | {
+    "lead-case01": "777 runs: 23.5% and 4.3%",
+    "case-01": "777 runs",
+    "case-03": "53.0%",
+    "oc-01": OC_ALT,
+    "head-02": "the second case header",
     "lead-case02": "22.2% and 3.3% of 1,234 A/A splits",
     "row-02": "22.2% and 3.3%",
     "lead-case03": "53.0% and 6.7% of 999 draws",
@@ -153,9 +219,26 @@ def write_root(root: Path, drop: str | None = None, alts: dict[str, str] = ALTS)
         "<summary>Case 01 operating characteristics</summary>\n\n"
         "| Measure | A | B |\n| :--- | ---: | ---: |\n" + table + "\n\nAfter the table.\n"
     )
+    text += "The routing check (chi-square 0.40) and the scan-level check (chi-square 80.00).\n"
     for name, alt in alts.items():
-        text += f'<img src=".github/readme/light/{name}.svg" width="100%" alt="{alt}">\n'
+        if not name.startswith("head-"):
+            text += f'<img src=".github/readme/light/{name}.svg" width="100%" alt="{alt}">\n'
     (root / "README.md").write_text(text, encoding="utf-8")
+    for number, folder in mod.CASE_FOLDERS.items():
+        path = root / "case_studies" / folder
+        path.mkdir(parents=True)
+        alt = alts.get(f"head-{number}", "a card")
+        (path / "README.md").write_text(
+            f'<img src="../../.github/readme/light/head-{number}.svg" alt="{alt}">\n\n'
+            "We will do it now.\n\n> [!IMPORTANT]\n> **Stop.** Then repair.\n",
+            encoding="utf-8",
+        )
+    lines = (
+        "SRM check at assignment level: chi2=0.40\n",
+        "SRM check at scan level: chi2=80.00\n",
+    )
+    notebook = {"cells": [{"cell_type": "code", "outputs": [{"text": list(lines)}]}]}
+    (root / mod.NOTEBOOK_PATH).write_text(json.dumps(notebook), encoding="utf-8")
 
 
 def build(
@@ -174,10 +257,14 @@ def build(
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
-    """One build of the whole synthetic card set, shared by the tests that only read it."""
+    """One build of the whole synthetic card set, shared by the tests that only read it.
+
+    Light theme only: both themes share one layout, and the two-build test draws both."""
     base = tmp_path_factory.mktemp("cards")
     write_root(base / "root")
-    assert build(base / "root", base / "out") == []
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(mod, "THEMES", ("light",))
+        assert build(base / "root", base / "out") == []
     return base / "out"
 
 
@@ -191,13 +278,13 @@ def test_low_contrast_pair_is_refused(tmp_path):
     tokens = copy.deepcopy(TOKENS)
     tokens["dark"]["ink"] = tokens["dark"]["tile"]
     with pytest.raises(mod.ContrastError):
-        build(tmp_path / "root", tmp_path / "out", tokens)
+        _only(tmp_path / "root", tmp_path / "out", {"row-01": CARDS["row-01"]}, tokens)
     assert mod.main(["--root", str(tmp_path / "nowhere")]) != 0
 
 
 def test_built_cards_hold_no_text_or_url(built):
     files = sorted(built.rglob("*.svg"))
-    assert len(files) == 2 * len(CARDS)
+    assert len(files) == len(CARDS) + len(mod.NARROW)
     for path in files:
         svg = path.read_text(encoding="utf-8")
         for needle in ("<text", "<use", "<image", "<script", "<style", "filter"):
@@ -208,7 +295,8 @@ def test_built_cards_hold_no_text_or_url(built):
 
 def test_two_builds_are_identical(tmp_path):
     write_root(tmp_path / "root")
-    skip = ("lead-case01", "lead-case03", "row-02", "row-03", "row-04")
+    keep = ("hero", "lead-case01", "chain", "share", "head-03")
+    skip = tuple(n for n in CARDS if n not in keep)
     build(tmp_path / "root", tmp_path / "a", skip=skip)
     build(tmp_path / "root", tmp_path / "b", skip=skip)
     names = sorted(
@@ -242,7 +330,7 @@ def _filled_boxes(svg: str) -> list[tuple[float, float, float, float]]:
 
 
 def test_no_card_draws_a_ground_rectangle(built):
-    for theme in mod.THEMES:
+    for theme in ("light",):
         for path in sorted((built / theme).glob("*.svg")):
             svg = path.read_text(encoding="utf-8")
             size = re.search(r'width="(\d+)" height="(\d+)"', svg)
@@ -250,7 +338,8 @@ def test_no_card_draws_a_ground_rectangle(built):
             canvas = (0.0, 0.0, float(size.group(1)), float(size.group(2)))
             for box in _filled_boxes(svg):
                 assert any(abs(a - b) > 0.2 for a, b in zip(box, canvas, strict=True)), path
-            assert TOKENS[theme]["ground"].lower() not in svg.lower(), path
+            if not path.name.startswith(("chain", "roadmap")):  # boxes filled with ground
+                assert TOKENS[theme]["ground"].lower() not in svg.lower(), path
             assert "fill-opacity" not in svg, path
 
 
@@ -290,3 +379,68 @@ def test_each_pair_of_narrow_cards_shares_a_height_and_the_second_is_shorter():
     heights = [mod.LAYOUTS[n](cards[n], values, metrics, TOKENS).height for n in names]
     hero, first, second, third = heights
     assert hero == first and second == third and second < first
+
+
+def _real_cards() -> dict:
+    return mod.load_json(SCRIPT.parents[1] / ".github" / "readme" / "cards.json")
+
+
+def _only(root: Path, out: Path, cards: dict, tokens: dict = TOKENS) -> None:
+    mod.build(
+        root, out, fonts=FONTS, tokens=tokens, cards=cards, strict_fit=False, report=lambda *_: None
+    )
+
+
+def test_only_the_lead_card_moves_and_its_bars_are_to_scale(built, tmp_path):
+    card = _real_cards()["lead-case01"]
+    write_root(tmp_path / "root")
+    _only(tmp_path / "root", tmp_path / "out", {"lead-case01": card})
+    svg = (tmp_path / "out" / "light" / "lead-case01.svg").read_text(encoding="utf-8")
+    assert svg.count("<animateTransform") == 2 and svg.count('fill="freeze"') == 2
+    assert all(float(d) <= 1.5 for d in re.findall(r'dur="([\d.]+)s"', svg))
+    widths = [float(w) for w in re.findall(r'<rect width="([\d.]+)"', svg)]
+    for width, value in zip(widths, (23.5, 4.3), strict=True):
+        assert abs(width - 446 * value / card["axis_max"]) <= 0.01
+    for path in built.rglob("*.svg"):
+        if path.name != "lead-case01.svg":
+            assert "animate" not in path.read_text(encoding="utf-8"), path
+
+
+def test_oc_alt_without_a_value_is_refused(tmp_path):
+    write_root(tmp_path / "root", alts=ALTS | {"oc-01": OC_ALT.replace("93.5%", "")})
+    with pytest.raises(mod.TwinError, match="cov_itt"):
+        _only(tmp_path / "root", tmp_path / "out", {"oc-01": CARDS["oc-01"]})
+
+
+def test_stamp_missing_from_the_verdict_block_is_refused(tmp_path):
+    write_root(tmp_path / "root")
+    readme = tmp_path / "root" / "case_studies" / mod.CASE_FOLDERS["01"] / "README.md"
+    readme.write_text(readme.read_text(encoding="utf-8").replace("**Stop.**", ""), "utf-8")
+    with pytest.raises(mod.TwinError, match="verdict block"):
+        _only(tmp_path / "root", tmp_path / "out", {"case-01": CARDS["case-01"]})
+
+
+def test_every_narrow_card_keeps_its_label_and_the_larger_floor(built):
+    values = {k: {"value": "10.0"} for k in mod.needed_keys(CARDS)}
+    metrics = mod.Metrics(FONTS)
+    for name in mod.NARROW:
+        card = mod.LAYOUTS[f"{name}-narrow"](CARDS[name], values, metrics, TOKENS)
+        assert min(run.size for run in card.runs) >= mod.NARROW_MIN_PX, name
+        labels = [
+            re.search(r'aria-label="([^"]*)"', (built / "light" / f).read_text("utf-8")).group(1)
+            for f in (f"{name}.svg", f"{name}-narrow.svg")
+        ]
+        assert labels[0] == labels[1], name
+
+
+def test_a_low_contrast_mark_is_refused(tmp_path):
+    write_root(tmp_path / "root")
+    tokens = copy.deepcopy(TOKENS)
+    tokens["light"]["coral_text"] = tokens["light"]["tile"]
+    with pytest.raises(mod.ContrastError, match="non-text"):
+        _only(tmp_path / "root", tmp_path / "out", {"row-01": CARDS["row-01"]}, tokens)
+
+
+def test_header_card_takes_its_label_from_the_case_readme(built):
+    svg = (built / "light" / "head-02.svg").read_text(encoding="utf-8")
+    assert 'aria-label="the second case header"' in svg

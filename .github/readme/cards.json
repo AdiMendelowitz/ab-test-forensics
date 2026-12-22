@@ -1,38 +1,364 @@
 {
-  "banner":      {"left": "ab-test-forensics/", "right": "Case files on experiments that reached the wrong decision"},
-  "hero":        {"chip": "EXPERIMENT FORENSICS",
-                  "headline": ["How A/B tests reach ", "the wrong decision", ", and how to catch it first"],
-                  "accent": 1,
-                  "dek": "Most experimentation material teaches how to reach p < 0.05. These case files start a step earlier: does the comparison in front of you still have a causal interpretation?",
-                  "button": "Read Case 01 →"},
-  "lead-case01": {"accent": "coral", "kicker": "CASE 01 · LEAD FINDING",
-                  "headline": "Reading only the logged scans takes false positives from {fpr_itt}% to {fpr_dash}%",
-                  "rows": [
-                    {"label": "False positives under a true null", "nominal": 5, "a": "fpr_dash", "b": "fpr_itt"},
-                    {"label": "Coverage of the 95% interval", "nominal": 95, "a": "cov_dash", "b": "cov_itt"},
-                    {"label": "Lift bound clears the +1.0% floor", "nominal": null, "a": "ship_dash", "b": "ship_itt"}],
-                  "legend_a": "dashboard reading", "legend_b": "intent-to-treat", "legend_tick": "nominal",
-                  "source": "{B} runs per scenario · oc_scenarios.csv"},
-  "lead-case02": {"accent": "teal", "kicker": "CASE 02 · LEAD FINDING",
-                  "headline": "Testing impressions as independent rejects a true null in {c02_naive}% of A/A splits, where the user-level read keeps {c02_delta}%",
-                  "rows": [
-                    {"label": "False positives across {c02_splits} A/A splits of real users", "nominal": 5, "a": "c02_naive", "b": "c02_delta"}],
-                  "legend_a": "impression-level test", "legend_b": "user-level delta method", "legend_tick": "nominal",
-                  "source": "{c02_splits} A/A splits · EB-NeRD readers, simulated treatment"},
-  "lead-case03": {"accent": "blue", "kicker": "CASE 03 · LEAD FINDING",
-                  "headline": "With 24-hour epochs, an hour-level test rejects a true null in {c03_hour}% of draws, where the epoch jackknife rejects {c03_jack}%",
-                  "rows": [
-                    {"label": "False positives under a true null", "nominal": 5, "a": "c03_hour", "b": "c03_jack"}],
-                  "legend_a": "hour-level test", "legend_b": "epoch-level jackknife", "legend_tick": "nominal",
-                  "source": "{c03_B} draws · OPSD 2019 load, simulated incentive"},
-  "stats":       {"tiles": [
-                    {"fill": "coral",  "kicker": "CASE 01 · DASHBOARD",     "big": "{fpr_dash}%",   "small": "false positives, nominal 5%"},
-                    {"fill": "teal",   "kicker": "CASE 02 · PER IMPRESSION", "big": "{c02_naive}%",  "small": "false positives, nominal 5%"},
-                    {"fill": "blue",   "kicker": "CASE 03 · PER HOUR",       "big": "{c03_hour}%",   "small": "false positives, nominal 5%"},
-                    {"fill": "butter", "kicker": "CASE 01 · SRM ON SCANS",   "big": "χ² {chi_scan}", "small": "routing χ² {chi_route}"}]},
-  "table-head":  {"cols": ["CASE", "WHAT BREAKS", "NAIVE → VALID"]},
-  "row-01":      {"num": "01", "accent": "coral",  "title": "Lost Logs, Found Lift", "breaks": "Scans lost on one side", "naive": "fpr_dash", "valid": "fpr_itt", "note": "ITT", "status": "built"},
-  "row-02":      {"num": "02", "accent": "teal",   "title": "The case of the ranking that's gone rank", "breaks": "Impressions tested as independent", "naive": "c02_naive", "valid": "c02_delta", "note": "user level", "status": "built"},
-  "row-03":      {"num": "03", "accent": "blue",   "title": "When time becomes the treatment unit", "breaks": "Hours in one epoch share a coin", "naive": "c03_hour", "valid": "c03_jack", "note": "jackknife", "status": "built"},
-  "row-04":      {"num": "04", "accent": "butter", "title": "Specification planned", "breaks": "", "naive": null, "valid": null, "note": "PLANNED", "status": "planned"}
+ "banner": {
+  "left": "ab-test-forensics/",
+  "right": "Case files on experiments that reached the wrong decision"
+ },
+ "hero": {
+  "chip": "Experiment forensics",
+  "headline": [
+   "How A/B tests reach ",
+   "the wrong decision",
+   ", and how to catch it first"
+  ],
+  "accent": 1,
+  "dek": "Most experimentation material teaches how to reach p < 0.05. These case files start a step earlier: does the comparison in front of you still have a causal interpretation?",
+  "button": "Read Case 01"
+ },
+ "lead-case01": {
+  "accent": "coral",
+  "kicker": "Case 01, lead finding",
+  "headline": "{B} runs, no real effect",
+  "sub": "Share of runs that reject the true null",
+  "bars": [
+   {
+    "label": "Dashboard reading",
+    "key": "fpr_dash",
+    "mark": "coral"
+   },
+   {
+    "label": "Intent-to-treat",
+    "key": "fpr_itt",
+    "mark": "teal"
+   }
+  ],
+  "axis_max": 15,
+  "nominal": 5,
+  "nominal_label": "nominal 5%",
+  "source": "Source: oc_scenarios.csv, scenario B"
+ },
+ "lead-case02": {
+  "accent": "teal",
+  "kicker": "Case 02, lead finding",
+  "headline": "Testing impressions as independent rejects a true null in {c02_naive}% of A/A splits, where the user-level read keeps {c02_delta}%",
+  "rows": [
+   {
+    "label": "False positives across {c02_splits} A/A splits of real users",
+    "nominal": 5,
+    "a": "c02_naive",
+    "b": "c02_delta"
+   }
+  ],
+  "legend_a": "impression-level test",
+  "legend_b": "user-level delta method",
+  "legend_tick": "nominal",
+  "source": "{c02_splits} A/A splits, EB-NeRD readers, simulated treatment"
+ },
+ "lead-case03": {
+  "accent": "blue",
+  "kicker": "Case 03, lead finding",
+  "headline": "With 24-hour epochs, an hour-level test rejects a true null in {c03_hour}% of draws, where the epoch jackknife rejects {c03_jack}%",
+  "rows": [
+   {
+    "label": "False positives under a true null",
+    "nominal": 5,
+    "a": "c03_hour",
+    "b": "c03_jack"
+   }
+  ],
+  "legend_a": "hour-level test",
+  "legend_b": "epoch-level jackknife",
+  "legend_tick": "nominal",
+  "source": "{c03_B} draws, OPSD 2019 load, simulated incentive"
+ },
+ "stats": {
+  "tiles": [
+   {
+    "fill": "coral",
+    "kicker": "Case 01, dashboard",
+    "big": "{fpr_dash}%",
+    "mark": "1",
+    "small": "false positives, nominal 5%"
+   },
+   {
+    "fill": "teal",
+    "kicker": "Case 02, per impression",
+    "big": "{c02_naive}%",
+    "mark": "2",
+    "small": "false positives, nominal 5%"
+   },
+   {
+    "fill": "blue",
+    "kicker": "Case 03, per hour",
+    "big": "{c03_hour}%",
+    "mark": "3",
+    "small": "false positives, nominal 5%"
+   },
+   {
+    "fill": "butter",
+    "kicker": "Case 01, SRM on scans",
+    "big": "χ² {chi_scan}",
+    "mark": "4",
+    "small": "routing χ² {chi_route}"
+   }
+  ]
+ },
+ "table-head": {
+  "cols": [
+   "Case",
+   "What breaks",
+   "Naive read, valid read"
+  ]
+ },
+ "row-01": {
+  "num": "01",
+  "accent": "coral",
+  "title": "Lost Logs, Found Lift",
+  "breaks": "Scans lost on one side",
+  "naive": "fpr_dash",
+  "valid": "fpr_itt",
+  "note": "ITT",
+  "status": "built"
+ },
+ "row-02": {
+  "num": "02",
+  "accent": "teal",
+  "title": "The case of the ranking that's gone rank",
+  "breaks": "Impressions tested as independent",
+  "naive": "c02_naive",
+  "valid": "c02_delta",
+  "note": "user level",
+  "status": "built"
+ },
+ "row-03": {
+  "num": "03",
+  "accent": "blue",
+  "title": "When time becomes the treatment unit",
+  "breaks": "Hours in one epoch share a coin",
+  "naive": "c03_hour",
+  "valid": "c03_jack",
+  "note": "jackknife",
+  "status": "built"
+ },
+ "row-04": {
+  "num": "04",
+  "accent": "butter",
+  "title": "Specification planned",
+  "breaks": "",
+  "naive": null,
+  "valid": null,
+  "note": "planned",
+  "status": "planned"
+ },
+ "chain": {
+  "label": "One chain of questions",
+  "steps": [
+   {
+    "q": "Q1",
+    "text": "Can we trust the data?",
+    "case": "Case 01: lost scans",
+    "accent": "coral"
+   },
+   {
+    "q": "Q2",
+    "text": "Are we estimating the right quantity?",
+    "case": "Case 02: ratio metrics",
+    "accent": "teal"
+   },
+   {
+    "q": "Q3",
+    "text": "Is the design valid for the system?",
+    "case": "Case 03: time as the unit",
+    "accent": "blue"
+   }
+  ]
+ },
+ "case-01": {
+  "accent": "coral",
+  "kicker": "Case 01, Lost Logs, Found Lift",
+  "finding": "Lost scans made an unproven change look like a lift",
+  "stamp": "Do not ship",
+  "stamp_lines": [
+   "Stop the experiment"
+  ],
+  "cols": [
+   [
+    "Setup",
+    "Two stations, one faulty scanner"
+   ],
+   [
+    "Data",
+    "Simulated, {B} runs per scenario"
+   ],
+   [
+    "Randomised unit",
+    "Product, routed at random"
+   ]
+  ]
+ },
+ "case-02": {
+  "accent": "teal",
+  "kicker": "Case 02, The case of the ranking that's gone rank",
+  "finding": "Click-through rose, and clicks per user did not",
+  "stamp": "Do not ship",
+  "stamp_lines": [
+   "the ranking change as",
+   "an engagement gain"
+  ],
+  "cols": [
+   [
+    "Setup",
+    "User-randomised ratio metric"
+   ],
+   [
+    "Data",
+    "Real readers, simulated treatment"
+   ],
+   [
+    "Randomised unit",
+    "User, read per impression"
+   ]
+  ]
+ },
+ "case-03": {
+  "accent": "blue",
+  "kicker": "Case 03, When time becomes the treatment unit",
+  "finding": "Hour-level reads rejected a true null in {c03_hour}% of draws",
+  "stamp": "Continue",
+  "stamp_lines": [
+   "Do not ship on this evidence",
+   "and do not hold"
+  ],
+  "cols": [
+   [
+    "Setup",
+    "Epoch-randomised, with carryover"
+   ],
+   [
+    "Data",
+    "Real 2019 load, simulated incentive"
+   ],
+   [
+    "Randomised unit",
+    "Epoch of consecutive hours"
+   ]
+  ]
+ },
+ "oc-01": {
+  "panels": [
+   {
+    "title": "False positives under a true null",
+    "nominal": 5,
+    "nominal_label": "nominal 5%",
+    "axis_max": 15,
+    "keys": [
+     "fpr_dash",
+     "fpr_itt"
+    ]
+   },
+   {
+    "title": "Coverage of the 95% interval",
+    "nominal": 95,
+    "nominal_label": "nominal 95%",
+    "axis_max": 100,
+    "keys": [
+     "cov_dash",
+     "cov_itt"
+    ]
+   },
+   {
+    "title": "Lift bound clears the +1.0% floor",
+    "nominal": null,
+    "nominal_label": null,
+    "axis_max": 40,
+    "keys": [
+     "ship_dash",
+     "ship_itt"
+    ]
+   }
+  ],
+  "labels": [
+   "Dashboard reading",
+   "Intent-to-treat"
+  ],
+  "marks": [
+   "coral",
+   "teal"
+  ],
+  "source": "Source: oc_scenarios.csv, scenario B (true null) and D (true lift), {B} runs each"
+ },
+ "share": {
+  "tiles": [
+   {
+    "icon": "population",
+    "accent": "coral",
+    "text": [
+     "Population fixed before",
+     "the data are read"
+    ],
+    "case": "Case 01"
+   },
+   {
+    "icon": "variance",
+    "accent": "teal",
+    "text": [
+     "Variance follows the",
+     "assignment design"
+    ],
+    "case": "Cases 02 and 03"
+   },
+   {
+    "icon": "unit",
+    "accent": "blue",
+    "text": [
+     "The epoch is the",
+     "randomised unit"
+    ],
+    "case": "Case 03"
+   }
+  ]
+ },
+ "roadmap": {
+  "label": "Phase 2 roadmap",
+  "items": [
+   "CUPED under covariate drift and leakage",
+   "Continuous peeking and sequential tests",
+   "Metric governance and delayed outcomes",
+   "Time-varying effects",
+   "Heterogeneity on real randomised data",
+   "Interference between units",
+   "A guardrail on real negative-feedback data"
+  ]
+ },
+ "head-01": {
+  "accent": "coral",
+  "kicker": "Case 01",
+  "title": "Lost Logs, Found Lift",
+  "question": "Can you trust a lift after scan logs are lost?",
+  "stamp": "Do not ship",
+  "stamp_lines": [
+   "Stop the experiment"
+  ]
+ },
+ "head-02": {
+  "accent": "teal",
+  "kicker": "Case 02",
+  "title": "The case of the ranking that's gone rank",
+  "question": "What does a ratio metric actually estimate?",
+  "stamp": "Do not ship",
+  "stamp_lines": [
+   "the ranking change as",
+   "an engagement gain"
+  ]
+ },
+ "head-03": {
+  "accent": "blue",
+  "kicker": "Case 03",
+  "title": "When time becomes the treatment unit",
+  "question": "Can a team that can only switch an incentive on and off for a whole grid, in blocks of hours, tell whether it lowers load?",
+  "stamp": "Continue",
+  "stamp_lines": [
+   "Do not ship on this evidence",
+   "and do not hold"
+  ]
+ }
 }
