@@ -5,6 +5,7 @@ case03	95%	8	csv-cell	results/case03/oc_effect.csv	row 6754 column continue	matc
 case03	−0.0215	8	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 20	matched	ABF_VALUE E-B jackknife adjusted w=4 estimate=-0.01156977847 lower=-0.02154062834 upper=-0
 case03	−0.0016	8	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 20	matched	ABF_VALUE E-B jackknife adjusted w=4 estimate=-0.01156977847 lower=-0.02154062834 upper=-0
 case03	−0.00501	8	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
+case03	4	8	allow-list	scripts/readme_values_allow/case03.txt	line 43	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
 case03	−0.0138	10	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 7 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] estimate -0.013831, 95% interval (-0.017358, -0.010304), stat
 case03	95%	10	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 7 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] estimate -0.013831, 95% interval (-0.017358, -0.010304), stat
 case03	−0.0174	10	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 7 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] estimate -0.013831, 95% interval (-0.017358, -0.010304), stat
@@ -24,719 +25,724 @@ case03	0.1%	12	notebook-output	case_studies/03_when_time_becomes_the_unit/analys
 case03	0.1	12	csv-cell	results/case03/oc_effect.csv	row 3965 column hold_mc_se	matched	0.0007067531394
 case03	84.3%	12	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 19 output 0 line 2	matched	opsd_2019 6 4 4 0.02 0.5 adjusted E-B jackknife 2000 0.1565 0.008124 0.001 0.000707 0.8425
 case03	0.8	12	csv-cell	results/case03/oc_effect.csv	row 3965 column continue_mc_se	matched	0.008145359108
-case03	−0.0101	19	csv-cell	results/case03/oc_effect.csv	row 3965 column truth	matched	-0.01010221219
-case03	15.7%	19	csv-cell	results/case03/oc_effect.csv	row 3965 column ship	matched	0.1565
-case03	4	19	allow-list	scripts/readme_values_allow/case03.txt	line 2	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (E-C and E-D at w = 4)
-case03	50.7%	19	csv-cell	results/case03/oc_effect.csv	row 3966 column rejection	matched	0.5065
-case03	53.3%	19	csv-cell	results/case03/oc_effect.csv	row 3968 column rejection	matched	0.5325
-case03	49.8%	19	csv-cell	results/case03/oc_effect.csv	row 3965 column rejection	matched	0.4975
-case03	0	24	allow-list	scripts/readme_values_allow/case03.txt	line 3	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	4	24	allow-list	scripts/readme_values_allow/case03.txt	line 4	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	−0.0202	24	csv-cell	results/case03/oc_truths.csv	row 42 column ref_tau_0	matched	-0.02020270732
-case03	−0.0100	24	csv-cell	results/case03/oc_truths.csv	row 178 column ref_tau_p	matched	-0.01001652855
-case03	0.00434	24	csv-cell	results/case03/oc_truths.csv	row 178 column ref_tau_1	matched	0.004339264335
-case03	0	33	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 8	matched	ABF_VALUE E-B jackknife adjusted w=0 estimate=-0.0138311055 lower=-0.02238484935 upper=-0.
-case03	−0.0138	33	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 3	matched	adjusted E-B jackknife 0 tau_p -0.010017 -0.013831 -0.022385 -0.005277 True True 1.528626e
-case03	95%	33	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 7 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] estimate -0.013831, 95% interval (-0.017358, -0.010304), stat
-case03	−0.0224	33	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 3	matched	adjusted E-B jackknife 0 tau_p -0.010017 -0.013831 -0.022385 -0.005277 True True 1.528626e
-case03	−0.00528	33	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 3	matched	adjusted E-B jackknife 0 tau_p -0.010017 -0.013831 -0.022385 -0.005277 True True 1.528626e
-case03	4	33	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 3	matched	adjusted E-B jackknife 0 tau_p -0.010017 -0.013831 -0.022385 -0.005277 True True 1.528626e
-case03	0	33	allow-list	scripts/readme_values_allow/case03.txt	line 5	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	4	35	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
-case03	6	35	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
-case03	2019	63	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	8,760	63	allow-list	scripts/readme_values_allow/case03.txt	line 6	allowed	config.yaml key design.hours (8760), the length of the 2019 slice
-case03	95%	65	allow-list	scripts/readme_values_allow/case03.txt	line 7	allowed	interval level 95% (two-sided) of the estimator definition, README section The experiment (design level 5%)
-case03	1.959964	65	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 0	matched	[L=6 k=4 delta=0.02 rho=0.5] Bonferroni critical value over K = 4 offsets: 2.497705 (per-o
-case03	95%	66	csv-cell	results/case03/oc_effect.csv	row 5786 column coverage	matched	0.9475
-case03	1	66	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
-case03	0.005	66	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
-case03	−0.00501	66	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
-case03	0.5%	66	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
-case03	6	66	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
-case03	4	66	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
-case03	2%	66	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
-case03	0.5	66	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
-case03	256	79	allow-list	scripts/readme_values_allow/case03.txt	line 8	allowed	SHA-256: the number in the hash-function name, not a data value
-case03	2019	86	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	8,760	86	allow-list	scripts/readme_values_allow/case03.txt	line 9	allowed	config.yaml key design.hours (8760)
-case03	1	91	json-key	results/case03/oc_meta.json	key grid.lengths[0]	matched	1
-case03	2	91	json-key	results/case03/oc_meta.json	key grid.lengths[1]	matched	2
-case03	4	91	json-key	results/case03/oc_meta.json	key grid.lengths[2]	matched	4
-case03	6	91	json-key	results/case03/oc_meta.json	key grid.lengths[3]	matched	6
-case03	12	91	json-key	results/case03/oc_meta.json	key grid.lengths[4]	matched	12
-case03	24	91	json-key	results/case03/oc_meta.json	key grid.lengths[5]	matched	24
-case03	8,760	91	allow-list	scripts/readme_values_allow/case03.txt	line 13	allowed	config.yaml key design.hours (8760), T in the text
-case03	1	91	allow-list	scripts/readme_values_allow/case03.txt	line 10	allowed	config.yaml grid.L / grid.k value (epoch length L = 1 or carryover order k = 1)
-case03	2	91	allow-list	scripts/readme_values_allow/case03.txt	line 11	allowed	config.yaml grid.L / grid.k value (L = 2 or k = 2)
-case03	4	91	allow-list	scripts/readme_values_allow/case03.txt	line 12	allowed	config.yaml grid.L / grid.k value (L = 4 or k = 4)
-case03	2019	91	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	1	95	allow-list	scripts/readme_values_allow/case03.txt	line 14	allowed	formula notation: assignment value 1 (treated) in the potential-outcome path Y_t(0, ..., 0, 1)
-case03	1	96	allow-list	scripts/readme_values_allow/case03.txt	line 15	allowed	formula notation: index j = 1 to k and the assignment value 1 in the tau_1 contrast
-case03	1	96	allow-list	scripts/readme_values_allow/case03.txt	line 15	allowed	formula notation: index j = 1 to k and the assignment value 1 in the tau_1 contrast
-case03	1	97	csv-cell	results/case03/oc_effect.csv	row 8 column L	matched	1
-case03	1	97	csv-cell	results/case03/oc_effect.csv	row 8 column L	matched	1
-case03	1	99	allow-list	scripts/readme_values_allow/case03.txt	line 16	allowed	formula index: hours k + 1 to T of the estimand definition
-case03	2018	101	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	2018	101	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	1	105	allow-list	scripts/readme_values_allow/case03.txt	line 17	allowed	config.yaml grid.L value L = 1 (design label)
-case03	0	105	allow-list	scripts/readme_values_allow/case03.txt	line 18	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
-case03	0	106	allow-list	scripts/readme_values_allow/case03.txt	line 19	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
-case03	0	107	allow-list	scripts/readme_values_allow/case03.txt	line 20	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
-case03	0	108	allow-list	scripts/readme_values_allow/case03.txt	line 21	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
-case03	2	109	allow-list	scripts/readme_values_allow/case03.txt	line 22	allowed	index label: periods 2 to n_e of the E-E-period estimand
-case03	0	109	allow-list	scripts/readme_values_allow/case03.txt	line 23	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
-case03	1	110	allow-list	scripts/readme_values_allow/case03.txt	line 24	allowed	formula index: hours k + 1 to T of the E-E-hour estimand
-case03	0	110	allow-list	scripts/readme_values_allow/case03.txt	line 25	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
-case03	0	111	allow-list	scripts/readme_values_allow/case03.txt	line 26	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
-case03	0	112	allow-list	scripts/readme_values_allow/case03.txt	line 27	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
-case03	0	113	allow-list	scripts/readme_values_allow/case03.txt	line 28	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
-case03	0	115	allow-list	scripts/readme_values_allow/case03.txt	line 29	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (w = 0)
-case03	97.5%	117	allow-list	scripts/readme_values_allow/case03.txt	line 30	allowed	Bonferroni level for the joint rectangle, 1 - 0.05/2 = 97.5% each, from the 95% design level; README section Units, estimands and the estimator table
-case03	2019	124	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	5.4%	124	csv-cell	results/case03/oc_robustness.csv	row 424 column rejection	matched	0.0535
-case03	1	124	csv-cell	results/case03/oc_effect.csv	row 6013 column rejection	matched	1
-case03	53.0%	124	csv-cell	results/case03/oc_effect.csv	row 6090 column rejection	matched	0.53
-case03	24	124	csv-cell	results/case03/oc_effect.csv	row 5689 column L	matched	24
-case03	67.1%	124	csv-cell	results/case03/oc_effect.csv	row 5860 column rejection	matched	0.671
-case03	0	124	csv-cell	results/case03/oc_effect.csv	row 6013 column rejection_mc_se	matched	0
-case03	94.7%	124	csv-cell	results/case03/oc_robustness.csv	row 285 column coverage	matched	0.947
-case03	96.1%	124	csv-cell	results/case03/oc_effect.csv	row 4146 column rejection	matched	0.961
-case03	2,000	126	csv-cell	results/case03/oc_aa.csv	row 2 column B	matched	2000
-case03	2959726433	126	json-key	results/case03/oc_meta.json	key oc_seed	matched	2959726433
-case03	5%	128	allow-list	scripts/readme_values_allow/case03.txt	line 31	allowed	nominal rejection level 5% (design level)
-case03	95%	128	allow-list	scripts/readme_values_allow/case03.txt	line 32	allowed	nominal coverage level 95% (design level)
-case03	0	128	csv-cell	results/case03/oc_effect.csv	row 3 column rejection_mc_se	matched	0
-case03	2,000	128	csv-cell	results/case03/oc_aa.csv	row 317 column B	matched	2000
-case03	8,758	132	results-column	results/case03/oc_aa.csv	row 2 column epochs	matched	8758
-case03	5.4%	132	results-column	results/case03/oc_aa.csv	row 2 column rejection	matched	0.0535
-case03	0.5	132	results-column	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
-case03	5.4%	132	results-column	results/case03/oc_aa.csv	row 2 column rejection	matched	0.0535
-case03	0.5	132	results-column	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
-case03	94.7%	132	results-column	results/case03/oc_aa.csv	row 2 column coverage	matched	0.9465
-case03	0.5	132	results-column	results/case03/oc_aa.csv	row 2 column coverage_mc_se	matched	0.005031786462
-case03	94.7%	132	results-column	results/case03/oc_aa.csv	row 2 column coverage	matched	0.9465
-case03	0.5	132	results-column	results/case03/oc_aa.csv	row 2 column coverage_mc_se	matched	0.005031786462
-case03	4,378	133	json-key	results/case03/oc_meta.json	key epochs.2	matched	4378
-case03	15.7%	133	results-column	results/case03/oc_aa.csv	row 92 column rejection	matched	0.1565
-case03	0.8	133	results-column	results/case03/oc_effect.csv	row 3965 column ship_mc_se	matched	0.008124276891
-case03	16.4%	133	results-column	results/case03/oc_aa.csv	row 56 column rejection	matched	0.164
-case03	0.8	133	results-column	results/case03/oc_effect.csv	row 3965 column ship_mc_se	matched	0.008124276891
-case03	94.8%	133	results-column	results/case03/oc_aa.csv	row 93 column coverage	matched	0.948
-case03	0.5	133	csv-cell	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
-case03	95.2%	133	results-column	results/case03/oc_aa.csv	row 58 column coverage	matched	0.9515
-case03	0.5	133	results-column	results/case03/oc_aa.csv	row 58 column coverage_mc_se	matched	0.00480352735
-case03	4	134	results-column	results/case03/oc_effect.csv	row 1680 column L	matched	4
-case03	2,188	134	json-key	results/case03/oc_meta.json	key epochs.4	matched	2188
-case03	32.4%	134	results-column	results/case03/oc_aa.csv	row 173 column rejection	matched	0.324
-case03	1.0	134	allow-list	scripts/readme_values_allow/case03.txt	line 33	allowed	value held by results/case03/oc_aa.csv data row 172 (opsd_2019, E-A, iid_welch, L=4, unadjusted, w=0), column rejection_mc_se x100; the checker finds no table-level evidence for this cell
-case03	34.0%	134	results-column	results/case03/oc_aa.csv	row 128 column rejection	matched	0.3395
-case03	1.1	134	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
-case03	95.6%	134	results-column	results/case03/oc_effect.csv	row 1680 column coverage	matched	0.956
-case03	0.5	134	results-column	results/case03/oc_effect.csv	row 1680 column coverage_mc_se	matched	0.004586065852
-case03	94.7%	134	results-column	results/case03/oc_aa.csv	row 129 column coverage	matched	0.9465
-case03	0.5	134	csv-cell	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
-case03	6	135	json-key	results/case03/oc_meta.json	key grid.lengths[3]	matched	6
-case03	1,458	135	json-key	results/case03/oc_meta.json	key epochs.6	matched	1458
-case03	40.2%	135	results-column	results/case03/oc_effect.csv	row 3385 column rejection	matched	0.4015
-case03	1.1	135	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
-case03	40.1%	135	results-column	results/case03/oc_aa.csv	row 218 column rejection	matched	0.401
-case03	1.1	135	results-column	results/case03/oc_aa.csv	row 218 column rejection_mc_se	matched	0.01095899174
-case03	94.6%	135	results-column	results/case03/oc_effect.csv	row 70 column coverage	matched	0.946
-case03	0.5	135	csv-cell	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
-case03	95.9%	135	results-column	results/case03/oc_effect.csv	row 1111 column rejection	matched	0.959
-case03	0.4	135	results-column	results/case03/oc_effect.csv	row 1371 column rejection_mc_se	matched	0.004109440351
-case03	12	136	json-key	results/case03/oc_meta.json	key grid.lengths[4]	matched	12
-case03	728	136	json-key	results/case03/oc_meta.json	key epochs.12	matched	728
-case03	41.6%	136	results-column	results/case03/oc_aa.csv	row 365 column rejection	matched	0.4155
-case03	1.1	136	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
-case03	57.4%	136	results-column	results/case03/oc_effect.csv	row 4640 column ship	matched	0.5735
-case03	1.1	136	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
-case03	95.4%	136	results-column	results/case03/oc_effect.csv	row 4227 column coverage	matched	0.9535
-case03	0.5	136	results-column	results/case03/oc_effect.csv	row 4227 column coverage_mc_se	matched	0.004708383481
-case03	95.4%	136	results-column	results/case03/oc_effect.csv	row 4227 column coverage	matched	0.9535
-case03	0.5	136	results-column	results/case03/oc_effect.csv	row 4227 column coverage_mc_se	matched	0.004708383481
-case03	24	137	json-key	results/case03/oc_meta.json	key grid.lengths[5]	matched	24
-case03	363	137	json-key	results/case03/oc_meta.json	key epochs.24	matched	363
-case03	53.0%	137	results-column	results/case03/oc_aa.csv	row 463 column rejection	matched	0.5295
-case03	1.1	137	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
-case03	67.1%	137	results-column	results/case03/oc_effect.csv	row 2961 column rejection	matched	0.671
-case03	1.1	137	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
-case03	95.2%	137	results-column	results/case03/oc_effect.csv	row 4246 column coverage	matched	0.9515
+case03	24	19	csv-cell	results/case03/oc_aa.csv	row 463 column L	matched	24
+case03	53.0%	19	csv-cell	results/case03/oc_aa.csv	row 463 column rejection	matched	0.5295
+case03	−0.0101	23	csv-cell	results/case03/oc_effect.csv	row 3965 column truth	matched	-0.01010221219
+case03	15.7%	23	csv-cell	results/case03/oc_effect.csv	row 3965 column ship	matched	0.1565
+case03	4	23	allow-list	scripts/readme_values_allow/case03.txt	line 2	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (E-C and E-D at w = 4)
+case03	50.7%	23	csv-cell	results/case03/oc_effect.csv	row 3966 column rejection	matched	0.5065
+case03	53.3%	23	csv-cell	results/case03/oc_effect.csv	row 3968 column rejection	matched	0.5325
+case03	49.8%	23	csv-cell	results/case03/oc_effect.csv	row 3965 column rejection	matched	0.4975
+case03	0	28	allow-list	scripts/readme_values_allow/case03.txt	line 3	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	4	28	allow-list	scripts/readme_values_allow/case03.txt	line 4	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	−0.0202	28	csv-cell	results/case03/oc_truths.csv	row 42 column ref_tau_0	matched	-0.02020270732
+case03	−0.0100	28	csv-cell	results/case03/oc_truths.csv	row 178 column ref_tau_p	matched	-0.01001652855
+case03	0.00434	28	csv-cell	results/case03/oc_truths.csv	row 178 column ref_tau_1	matched	0.004339264335
+case03	0	37	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 8	matched	ABF_VALUE E-B jackknife adjusted w=0 estimate=-0.0138311055 lower=-0.02238484935 upper=-0.
+case03	−0.0138	37	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 3	matched	adjusted E-B jackknife 0 tau_p -0.010017 -0.013831 -0.022385 -0.005277 True True 1.528626e
+case03	95%	37	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 7 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] estimate -0.013831, 95% interval (-0.017358, -0.010304), stat
+case03	−0.0224	37	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 3	matched	adjusted E-B jackknife 0 tau_p -0.010017 -0.013831 -0.022385 -0.005277 True True 1.528626e
+case03	−0.00528	37	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 3	matched	adjusted E-B jackknife 0 tau_p -0.010017 -0.013831 -0.022385 -0.005277 True True 1.528626e
+case03	4	37	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 3	matched	adjusted E-B jackknife 0 tau_p -0.010017 -0.013831 -0.022385 -0.005277 True True 1.528626e
+case03	0	37	allow-list	scripts/readme_values_allow/case03.txt	line 5	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	4	39	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
+case03	6	39	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
+case03	2019	67	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	8,760	67	allow-list	scripts/readme_values_allow/case03.txt	line 6	allowed	config.yaml key design.hours (8760), the length of the 2019 slice
+case03	95%	69	allow-list	scripts/readme_values_allow/case03.txt	line 7	allowed	interval level 95% (two-sided) of the estimator definition, README section The experiment (design level 5%)
+case03	1.959964	69	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 0	matched	[L=6 k=4 delta=0.02 rho=0.5] Bonferroni critical value over K = 4 offsets: 2.497705 (per-o
+case03	95%	70	csv-cell	results/case03/oc_effect.csv	row 5786 column coverage	matched	0.9475
+case03	1	70	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
+case03	0.005	70	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
+case03	−0.00501	70	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
+case03	0.5%	70	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
+case03	6	70	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
+case03	4	70	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
+case03	2%	70	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
+case03	0.5	70	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 3	matched	[L=6 k=4 delta=0.02 rho=0.5] run_cell.csv rows: 42; source: opsd
+case03	256	83	allow-list	scripts/readme_values_allow/case03.txt	line 8	allowed	SHA-256: the number in the hash-function name, not a data value
+case03	2019	90	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	8,760	90	allow-list	scripts/readme_values_allow/case03.txt	line 9	allowed	config.yaml key design.hours (8760)
+case03	1	95	json-key	results/case03/oc_meta.json	key grid.lengths[0]	matched	1
+case03	2	95	json-key	results/case03/oc_meta.json	key grid.lengths[1]	matched	2
+case03	4	95	json-key	results/case03/oc_meta.json	key grid.lengths[2]	matched	4
+case03	6	95	json-key	results/case03/oc_meta.json	key grid.lengths[3]	matched	6
+case03	12	95	json-key	results/case03/oc_meta.json	key grid.lengths[4]	matched	12
+case03	24	95	json-key	results/case03/oc_meta.json	key grid.lengths[5]	matched	24
+case03	8,760	95	allow-list	scripts/readme_values_allow/case03.txt	line 13	allowed	config.yaml key design.hours (8760), T in the text
+case03	1	95	allow-list	scripts/readme_values_allow/case03.txt	line 10	allowed	config.yaml grid.L / grid.k value (epoch length L = 1 or carryover order k = 1)
+case03	2	95	allow-list	scripts/readme_values_allow/case03.txt	line 11	allowed	config.yaml grid.L / grid.k value (L = 2 or k = 2)
+case03	4	95	allow-list	scripts/readme_values_allow/case03.txt	line 12	allowed	config.yaml grid.L / grid.k value (L = 4 or k = 4)
+case03	2019	95	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	1	99	allow-list	scripts/readme_values_allow/case03.txt	line 14	allowed	formula notation: assignment value 1 (treated) in the potential-outcome path Y_t(0, ..., 0, 1)
+case03	1	100	allow-list	scripts/readme_values_allow/case03.txt	line 15	allowed	formula notation: index j = 1 to k and the assignment value 1 in the tau_1 contrast
+case03	1	100	allow-list	scripts/readme_values_allow/case03.txt	line 15	allowed	formula notation: index j = 1 to k and the assignment value 1 in the tau_1 contrast
+case03	1	101	csv-cell	results/case03/oc_effect.csv	row 8 column L	matched	1
+case03	1	101	csv-cell	results/case03/oc_effect.csv	row 8 column L	matched	1
+case03	1	103	allow-list	scripts/readme_values_allow/case03.txt	line 16	allowed	formula index: hours k + 1 to T of the estimand definition
+case03	2018	105	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	2018	105	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	1	109	allow-list	scripts/readme_values_allow/case03.txt	line 17	allowed	config.yaml grid.L value L = 1 (design label)
+case03	0	109	allow-list	scripts/readme_values_allow/case03.txt	line 18	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+case03	0	110	allow-list	scripts/readme_values_allow/case03.txt	line 19	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+case03	0	111	allow-list	scripts/readme_values_allow/case03.txt	line 20	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+case03	0	112	allow-list	scripts/readme_values_allow/case03.txt	line 21	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+case03	2	113	allow-list	scripts/readme_values_allow/case03.txt	line 22	allowed	index label: periods 2 to n_e of the E-E-period estimand
+case03	0	113	allow-list	scripts/readme_values_allow/case03.txt	line 23	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+case03	1	114	allow-list	scripts/readme_values_allow/case03.txt	line 24	allowed	formula index: hours k + 1 to T of the E-E-hour estimand
+case03	0	114	allow-list	scripts/readme_values_allow/case03.txt	line 25	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+case03	0	115	allow-list	scripts/readme_values_allow/case03.txt	line 26	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+case03	0	116	allow-list	scripts/readme_values_allow/case03.txt	line 27	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+case03	0	117	allow-list	scripts/readme_values_allow/case03.txt	line 28	allowed	null-hypothesis label (tau_p = 0, tau_0 = 0 or tau_1 = 0) in the estimator table, README section Units, estimands and the estimator table
+case03	0	119	allow-list	scripts/readme_values_allow/case03.txt	line 29	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (w = 0)
+case03	97.5%	121	allow-list	scripts/readme_values_allow/case03.txt	line 30	allowed	Bonferroni level for the joint rectangle, 1 - 0.05/2 = 97.5% each, from the 95% design level; README section Units, estimands and the estimator table
+case03	2019	128	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	5.4%	128	csv-cell	results/case03/oc_robustness.csv	row 424 column rejection	matched	0.0535
+case03	1	128	csv-cell	results/case03/oc_effect.csv	row 6013 column rejection	matched	1
+case03	53.0%	128	csv-cell	results/case03/oc_effect.csv	row 6090 column rejection	matched	0.53
+case03	24	128	csv-cell	results/case03/oc_effect.csv	row 5689 column L	matched	24
+case03	67.1%	128	csv-cell	results/case03/oc_effect.csv	row 5860 column rejection	matched	0.671
+case03	0	128	csv-cell	results/case03/oc_effect.csv	row 6013 column rejection_mc_se	matched	0
+case03	94.7%	128	csv-cell	results/case03/oc_robustness.csv	row 285 column coverage	matched	0.947
+case03	96.1%	128	csv-cell	results/case03/oc_effect.csv	row 4146 column rejection	matched	0.961
+case03	2,000	130	csv-cell	results/case03/oc_aa.csv	row 2 column B	matched	2000
+case03	2959726433	130	json-key	results/case03/oc_meta.json	key oc_seed	matched	2959726433
+case03	5%	132	allow-list	scripts/readme_values_allow/case03.txt	line 31	allowed	nominal rejection level 5% (design level)
+case03	95%	132	allow-list	scripts/readme_values_allow/case03.txt	line 32	allowed	nominal coverage level 95% (design level)
+case03	0	132	csv-cell	results/case03/oc_effect.csv	row 3 column rejection_mc_se	matched	0
+case03	2,000	132	csv-cell	results/case03/oc_aa.csv	row 317 column B	matched	2000
+case03	8,758	136	results-column	results/case03/oc_aa.csv	row 2 column epochs	matched	8758
+case03	5.4%	136	results-column	results/case03/oc_aa.csv	row 2 column rejection	matched	0.0535
+case03	0.5	136	results-column	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
+case03	5.4%	136	results-column	results/case03/oc_aa.csv	row 2 column rejection	matched	0.0535
+case03	0.5	136	results-column	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
+case03	94.7%	136	results-column	results/case03/oc_aa.csv	row 2 column coverage	matched	0.9465
+case03	0.5	136	results-column	results/case03/oc_aa.csv	row 2 column coverage_mc_se	matched	0.005031786462
+case03	94.7%	136	results-column	results/case03/oc_aa.csv	row 2 column coverage	matched	0.9465
+case03	0.5	136	results-column	results/case03/oc_aa.csv	row 2 column coverage_mc_se	matched	0.005031786462
+case03	4,378	137	json-key	results/case03/oc_meta.json	key epochs.2	matched	4378
+case03	15.7%	137	results-column	results/case03/oc_aa.csv	row 92 column rejection	matched	0.1565
+case03	0.8	137	results-column	results/case03/oc_effect.csv	row 3965 column ship_mc_se	matched	0.008124276891
+case03	16.4%	137	results-column	results/case03/oc_aa.csv	row 56 column rejection	matched	0.164
+case03	0.8	137	results-column	results/case03/oc_effect.csv	row 3965 column ship_mc_se	matched	0.008124276891
+case03	94.8%	137	results-column	results/case03/oc_aa.csv	row 93 column coverage	matched	0.948
 case03	0.5	137	csv-cell	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
-case03	96.1%	137	results-column	results/case03/oc_effect.csv	row 5701 column coverage	matched	0.9605
-case03	0.4	137	csv-cell	results/case03/oc_effect.csv	row 1371 column rejection_mc_se	matched	0.004109440351
-case03	3.0	139	allow-list	scripts/readme_values_allow/case03.txt	line 34	allowed	config.yaml key operating_characteristics.flag_mc_se (3.0)
-case03	1	141	allow-list	scripts/readme_values_allow/case03.txt	line 35	allowed	config.yaml grid.L value L = 1 (design label)
-case03	95%	141	allow-list	scripts/readme_values_allow/case03.txt	line 36	allowed	nominal coverage level 95% (design level)
-case03	0.001	146	allow-list	scripts/readme_values_allow/case03.txt	line 37	allowed	design-check flag threshold p = 0.001, stated in the analysis notebook (case_studies/03_when_time_becomes_the_unit/analysis.ipynb, markdown cell 2 and code cell 3 `flagged = p_binom < 0.001`); a spec constant, not a computed value
-case03	723	146	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 5	matched	ABF_VALUE treated_share treated=723 epochs=1458 share=0.49588477366255146 p=0.773296658035
-case03	1,458	146	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 5	matched	ABF_VALUE treated_share treated=723 epochs=1458 share=0.49588477366255146 p=0.773296658035
-case03	49.6%	146	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 5	matched	ABF_VALUE treated_share treated=723 epochs=1458 share=0.49588477366255146 p=0.773296658035
-case03	0.773	146	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 5	matched	ABF_VALUE treated_share treated=723 epochs=1458 share=0.49588477366255146 p=0.773296658035
-case03	2794105013	150	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 2	matched	ABF_VALUE provenance source=opsd case_seed=2794105013 draw_code=75090446a279 record_code=3
-case03	0	154	csv-cell	results/case03/oc_aa.csv	row 333 column n_no_variance	matched	0
-case03	2794105013	158	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 2	matched	ABF_VALUE provenance source=opsd case_seed=2794105013 draw_code=75090446a279 record_code=3
-case03	95%	160	csv-cell	results/case03/oc_effect.csv	row 5647 column coverage	matched	0.954
-case03	1	160	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
-case03	4	160	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 6	matched	exit 1 365 370 0.007192 -0.005368 0.019752 -0.008814 0.023198 False False 6 4 0.02 0.5 adj
-case03	1	160	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
-case03	0.00719	160	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
-case03	−0.00537	160	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
-case03	0.0198	160	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
-case03	2017	169	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
-case03	2018	169	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	2017	171	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
-case03	2018	171	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	0.5	171	csv-cell	results/case03/oc_robustness.csv	row 145 column rejection	matched	0.475
-case03	1.1	171	csv-cell	results/case03/oc_robustness.csv	row 145 column rejection_mc_se	matched	0.01116635572
-case03	2017	173	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
+case03	95.2%	137	results-column	results/case03/oc_aa.csv	row 58 column coverage	matched	0.9515
+case03	0.5	137	results-column	results/case03/oc_aa.csv	row 58 column coverage_mc_se	matched	0.00480352735
+case03	4	138	results-column	results/case03/oc_effect.csv	row 1680 column L	matched	4
+case03	2,188	138	json-key	results/case03/oc_meta.json	key epochs.4	matched	2188
+case03	32.4%	138	results-column	results/case03/oc_aa.csv	row 173 column rejection	matched	0.324
+case03	1.0	138	allow-list	scripts/readme_values_allow/case03.txt	line 33	allowed	value held by results/case03/oc_aa.csv data row 172 (opsd_2019, E-A, iid_welch, L=4, unadjusted, w=0), column rejection_mc_se x100; the checker finds no table-level evidence for this cell
+case03	34.0%	138	results-column	results/case03/oc_aa.csv	row 128 column rejection	matched	0.3395
+case03	1.1	138	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
+case03	95.6%	138	results-column	results/case03/oc_effect.csv	row 1680 column coverage	matched	0.956
+case03	0.5	138	results-column	results/case03/oc_effect.csv	row 1680 column coverage_mc_se	matched	0.004586065852
+case03	94.7%	138	results-column	results/case03/oc_aa.csv	row 129 column coverage	matched	0.9465
+case03	0.5	138	csv-cell	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
+case03	6	139	json-key	results/case03/oc_meta.json	key grid.lengths[3]	matched	6
+case03	1,458	139	json-key	results/case03/oc_meta.json	key epochs.6	matched	1458
+case03	40.2%	139	results-column	results/case03/oc_effect.csv	row 3385 column rejection	matched	0.4015
+case03	1.1	139	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
+case03	40.1%	139	results-column	results/case03/oc_aa.csv	row 218 column rejection	matched	0.401
+case03	1.1	139	results-column	results/case03/oc_aa.csv	row 218 column rejection_mc_se	matched	0.01095899174
+case03	94.6%	139	results-column	results/case03/oc_effect.csv	row 70 column coverage	matched	0.946
+case03	0.5	139	csv-cell	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
+case03	95.9%	139	results-column	results/case03/oc_effect.csv	row 1111 column rejection	matched	0.959
+case03	0.4	139	results-column	results/case03/oc_effect.csv	row 1371 column rejection_mc_se	matched	0.004109440351
+case03	12	140	json-key	results/case03/oc_meta.json	key grid.lengths[4]	matched	12
+case03	728	140	json-key	results/case03/oc_meta.json	key epochs.12	matched	728
+case03	41.6%	140	results-column	results/case03/oc_aa.csv	row 365 column rejection	matched	0.4155
+case03	1.1	140	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
+case03	57.4%	140	results-column	results/case03/oc_effect.csv	row 4640 column ship	matched	0.5735
+case03	1.1	140	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
+case03	95.4%	140	results-column	results/case03/oc_effect.csv	row 4227 column coverage	matched	0.9535
+case03	0.5	140	results-column	results/case03/oc_effect.csv	row 4227 column coverage_mc_se	matched	0.004708383481
+case03	95.4%	140	results-column	results/case03/oc_effect.csv	row 4227 column coverage	matched	0.9535
+case03	0.5	140	results-column	results/case03/oc_effect.csv	row 4227 column coverage_mc_se	matched	0.004708383481
+case03	24	141	json-key	results/case03/oc_meta.json	key grid.lengths[5]	matched	24
+case03	363	141	json-key	results/case03/oc_meta.json	key epochs.24	matched	363
+case03	53.0%	141	results-column	results/case03/oc_aa.csv	row 463 column rejection	matched	0.5295
+case03	1.1	141	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
+case03	67.1%	141	results-column	results/case03/oc_effect.csv	row 2961 column rejection	matched	0.671
+case03	1.1	141	results-column	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
+case03	95.2%	141	results-column	results/case03/oc_effect.csv	row 4246 column coverage	matched	0.9515
+case03	0.5	141	csv-cell	results/case03/oc_aa.csv	row 2 column rejection_p_exact	matched	0.4723477266
+case03	96.1%	141	results-column	results/case03/oc_effect.csv	row 5701 column coverage	matched	0.9605
+case03	0.4	141	csv-cell	results/case03/oc_effect.csv	row 1371 column rejection_mc_se	matched	0.004109440351
+case03	3.0	143	allow-list	scripts/readme_values_allow/case03.txt	line 34	allowed	config.yaml key operating_characteristics.flag_mc_se (3.0)
+case03	1	145	allow-list	scripts/readme_values_allow/case03.txt	line 35	allowed	config.yaml grid.L value L = 1 (design label)
+case03	95%	145	allow-list	scripts/readme_values_allow/case03.txt	line 36	allowed	nominal coverage level 95% (design level)
+case03	0.001	150	allow-list	scripts/readme_values_allow/case03.txt	line 37	allowed	design-check flag threshold p = 0.001, stated in the analysis notebook (case_studies/03_when_time_becomes_the_unit/analysis.ipynb, markdown cell 2 and code cell 3 `flagged = p_binom < 0.001`); a spec constant, not a computed value
+case03	723	150	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 5	matched	ABF_VALUE treated_share treated=723 epochs=1458 share=0.49588477366255146 p=0.773296658035
+case03	1,458	150	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 5	matched	ABF_VALUE treated_share treated=723 epochs=1458 share=0.49588477366255146 p=0.773296658035
+case03	49.6%	150	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 5	matched	ABF_VALUE treated_share treated=723 epochs=1458 share=0.49588477366255146 p=0.773296658035
+case03	0.773	150	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 5	matched	ABF_VALUE treated_share treated=723 epochs=1458 share=0.49588477366255146 p=0.773296658035
+case03	2794105013	154	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 2	matched	ABF_VALUE provenance source=opsd case_seed=2794105013 draw_code=75090446a279 record_code=3
+case03	0	158	csv-cell	results/case03/oc_aa.csv	row 333 column n_no_variance	matched	0
+case03	2794105013	162	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 2	matched	ABF_VALUE provenance source=opsd case_seed=2794105013 draw_code=75090446a279 record_code=3
+case03	95%	164	csv-cell	results/case03/oc_effect.csv	row 5647 column coverage	matched	0.954
+case03	1	164	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
+case03	4	164	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 6	matched	exit 1 365 370 0.007192 -0.005368 0.019752 -0.008814 0.023198 False False 6 4 0.02 0.5 adj
+case03	1	164	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
+case03	0.00719	164	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
+case03	−0.00537	164	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
+case03	0.0198	164	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 20	matched	ABF_VALUE exit_profile offset=1 estimate=0.007192336819574004 lower=-0.005367572015028805
+case03	4	164	json-key	results/case03/oc_meta.json	key run.units.simulated_L1.jobs	matched	4
+case03	4	164	json-key	results/case03/oc_meta.json	key run.units.simulated_L1.jobs	matched	4
+case03	4	164	json-key	results/case03/oc_meta.json	key run.units.simulated_L1.jobs	matched	4
 case03	2017	173	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
 case03	2018	173	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	2018	173	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	5.2%	175	results-column	results/case03/oc_effect.csv	row 5643 column rejection	matched	0.052
-case03	5.6%	175	results-column	results/case03/oc_effect.csv	row 3849 column rejection	matched	0.0555
-case03	4.5%	175	results-column	results/case03/oc_effect.csv	row 6445 column rejection	matched	0.0445
-case03	5.8%	175	results-column	results/case03/oc_effect.csv	row 4497 column rejection	matched	0.0575
-case03	4.9%	175	results-column	results/case03/oc_effect.csv	row 4335 column rejection	matched	0.049
-case03	4.3%	175	results-column	results/case03/oc_effect.csv	row 5959 column rejection	matched	0.0425
-case03	24	176	csv-cell	results/case03/oc_effect.csv	row 5823 column L	matched	24
-case03	55.2%	176	allow-list	scripts/readme_values_allow/case03.txt	line 38	allowed	value held by results/case03/oc_robustness.csv data row 418 (series opsd_2017, E-A, iid_welch, L=24, unadjusted, w=0), column rejection = 0.552; the checker finds no table-level evidence for this cell
-case03	67.2%	176	results-column	results/case03/oc_effect.csv	row 6106 column continue	matched	0.6725
-case03	53.7%	176	allow-list	scripts/readme_values_allow/case03.txt	line 39	allowed	value held by results/case03/oc_robustness.csv data row 880 (series opsd_2018, E-A, iid_welch, L=24, unadjusted, w=0), column rejection = 0.5365 (half-up); the checker finds no table-level evidence for this cell
-case03	70.0%	176	results-column	results/case03/oc_effect.csv	row 4428 column continue	matched	0.7
-case03	53.5%	176	csv-cell	results/case03/oc_effect.csv	row 5823 column rejection	matched	0.535
-case03	65.6%	176	results-column	results/case03/oc_effect.csv	row 6102 column continue	matched	0.656
-case03	0	178	csv-cell	results/case03/oc_effect.csv	row 33 column coverage_p_exact	matched	0
-case03	2,000	178	csv-cell	results/case03/oc_aa.csv	row 317 column B	matched	2000
-case03	2017	180	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
-case03	2018	180	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	94.2%	180	csv-cell	results/case03/oc_effect.csv	row 5670 column continue	matched	0.942
-case03	2017	180	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
-case03	12	180	csv-cell	results/case03/oc_effect.csv	row 5670 column L	matched	12
-case03	0.5	180	csv-cell	results/case03/oc_robustness.csv	row 354 column coverage_q_bh	matched	0.5277084706
-case03	95.6%	180	csv-cell	results/case03/oc_robustness.csv	row 354 column coverage	matched	0.9555
-case03	2017	180	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
-case03	6	180	csv-cell	results/case03/oc_robustness.csv	row 265 column L	matched	6
-case03	2018	180	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	1	180	csv-cell	results/case03/oc_robustness.csv	row 354 column k	matched	1
-case03	0.5	180	csv-cell	results/case03/oc_robustness.csv	row 265 column coverage_q_bh	matched	0.5277084706
-case03	94.1%	181	csv-cell	results/case03/oc_robustness.csv	row 1052 column coverage	matched	0.941
-case03	4	181	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] adjusted outcome, offsets 1 to 6 hours after the switch; epoc
-case03	0.5	181	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] adjusted outcome, offsets 1 to 6 hours after the switch; epoc
-case03	95.8%	181	csv-cell	results/case03/oc_effect.csv	row 1421 column rejection	matched	0.958
-case03	1	181	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] adjusted outcome, offsets 1 to 6 hours after the switch; epoc
-case03	0.5	181	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] adjusted outcome, offsets 1 to 6 hours after the switch; epoc
-case03	2,000	187	csv-cell	results/case03/oc_aa.csv	row 31 column B	matched	2000
-case03	0.49	187	csv-cell	results/case03/oc_aa.csv	row 80 column coverage_mc_se	matched	0.004919298731
-case03	5%	187	csv-cell	results/case03/oc_aa.csv	row 80 column rejection	matched	0.051
-case03	95%	187	csv-cell	results/case03/oc_aa.csv	row 80 column coverage_q_bh	matched	0.9486584043
-case03	2019	187	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	95%	190	csv-cell	results/case03/oc_robustness.csv	row 572 column coverage	matched	0.9455
-case03	5%	190	csv-cell	results/case03/oc_robustness.csv	row 572 column rejection	matched	0.0545
-case03	3.0	190	allow-list	scripts/readme_values_allow/case03.txt	line 40	allowed	config.yaml key operating_characteristics.flag_mc_se (3.0)
-case03	1,458	194	csv-cell	results/case03/oc_aa.csv	row 247 column epochs	matched	1458
-case03	0.0%	194	csv-cell	results/case03/oc_aa.csv	row 247 column excluded_share	matched	0
-case03	2,000	194	csv-cell	results/case03/oc_aa.csv	row 2 column B	matched	2000
-case03	0	198	results-column	results/case03/oc_effect.csv	row 3890 column w	matched	0
-case03	44.4%	198	results-column	results/case03/oc_effect.csv	row 3953 column ship	matched	0.444
-case03	1.1	198	results-column	results/case03/oc_effect.csv	row 3953 column ship_mc_se	matched	0.0111099955
-case03	0.0%	198	results-column	results/case03/oc_effect.csv	row 3890 column coverage_p_exact	matched	0
-case03	0.0	198	results-column	results/case03/oc_effect.csv	row 3953 column hold_mc_se	matched	0
-case03	55.6%	198	results-column	results/case03/oc_effect.csv	row 3953 column continue	matched	0.556
-case03	1.1	198	results-column	results/case03/oc_effect.csv	row 3953 column continue_mc_se	matched	0.0111099955
-case03	4	199	results-column	results/case03/oc_effect.csv	row 3965 column w	matched	4
-case03	15.7%	199	results-column	results/case03/oc_effect.csv	row 3965 column ship	matched	0.1565
-case03	0.8	199	results-column	results/case03/oc_effect.csv	row 3965 column ship_mc_se	matched	0.008124276891
-case03	0.1%	199	csv-cell	results/case03/oc_aa.csv	row 52 column bias_mc_se	matched	0.1085373873
-case03	0.1	199	csv-cell	results/case03/oc_effect.csv	row 1264 column continue_mc_se	matched	0.0007067531394
-case03	84.3%	199	results-column	results/case03/oc_effect.csv	row 3965 column continue	matched	0.8425
-case03	0.8	199	results-column	results/case03/oc_effect.csv	row 3965 column continue_mc_se	matched	0.008145359108
-case03	0	201	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 7 output 0 line 2	matched	ABF_VALUE E-A iid_welch adjusted w=0 estimate=-0.0138311055 lower=-0.01735826694 upper=-0.
-case03	−0.0103	201	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 7 output 0 line 2	matched	ABF_VALUE E-A iid_welch adjusted w=0 estimate=-0.0138311055 lower=-0.01735826694 upper=-0.
-case03	−0.00528	201	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 8	matched	ABF_VALUE E-B jackknife adjusted w=0 estimate=-0.0138311055 lower=-0.02238484935 upper=-0.
-case03	−0.00501	201	csv-cell	results/case03/oc_effect.csv	row 4785 column truth	matched	-0.005014821613
-case03	6	201	csv-cell	results/case03/oc_effect.csv	row 4186 column L	matched	6
-case03	4	201	csv-cell	results/case03/oc_truths.csv	row 1403 column k	matched	4
-case03	5%	201	csv-cell	results/case03/oc_truths.csv	row 1403 column delta	matched	0.05
-case03	1	201	csv-cell	results/case03/oc_truths.csv	row 1403 column rho	matched	1
-case03	−2.64e-04	201	csv-cell	results/case03/oc_truths.csv	row 1403 column truth	matched	-0.0002639644177
-case03	4	201	csv-cell	results/case03/oc_effect.csv	row 585 column k	matched	4
-case03	1.62e-04	201	csv-cell	results/case03/oc_effect.csv	row 585 column truth	matched	0.0001623188224
-case03	0	201	csv-cell	results/case03/oc_effect.csv	row 585 column w	matched	0
-case03	56.7%	201	csv-cell	results/case03/oc_effect.csv	row 4173 column ship	matched	0.5665
-case03	0	201	csv-cell	results/case03/oc_effect.csv	row 5360 column w	matched	0
-case03	1.1	201	csv-cell	results/case03/oc_effect.csv	row 4173 column ship_mc_se	matched	0.01108101417
-case03	0.15%	201	csv-cell	results/case03/oc_effect.csv	row 1296 column ship	matched	0.151
-case03	4	201	csv-cell	results/case03/oc_effect.csv	row 5360 column k	matched	4
-case03	0.09	201	csv-cell	results/case03/oc_effect.csv	row 1296 column hold_mc_se	matched	0.000865375641
-case03	2,000	201	csv-cell	results/case03/oc_effect.csv	row 5360 column B	matched	2000
-case03	4	203	csv-cell	results/case03/oc_effect.csv	row 3965 column k	matched	4
-case03	15.7%	203	csv-cell	results/case03/oc_effect.csv	row 3965 column ship	matched	0.1565
-case03	49.8%	203	csv-cell	results/case03/oc_effect.csv	row 3965 column rejection	matched	0.4975
-case03	0	203	csv-cell	results/case03/oc_effect.csv	row 3965 column excluded_share	matched	0
-case03	5%	203	csv-cell	results/case03/oc_effect.csv	row 3965 column coverage_p_exact	matched	0.05113090717
-case03	0	203	allow-list	scripts/readme_values_allow/case03.txt	line 43	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	44.4%	203	csv-cell	results/case03/oc_effect.csv	row 3953 column ship	matched	0.444
-case03	0.00855	203	csv-cell	results/case03/oc_effect.csv	row 3737 column mean_half_width	matched	0.008552020741
-case03	0.00996	203	csv-cell	results/case03/oc_effect.csv	row 2135 column mean_half_width	matched	0.009955690325
-case03	4	203	allow-list	scripts/readme_values_allow/case03.txt	line 41	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	94.5%	207	csv-cell	results/case03/oc_effect.csv	row 3434 column coverage	matched	0.945
-case03	0.5	207	csv-cell	results/case03/oc_effect.csv	row 3434 column coverage_q_bh	matched	0.4936255153
-case03	364.1	207	csv-cell	results/case03/oc_effect.csv	row 3433 column mean_qualifying_first	matched	364.129
-case03	364.4	207	csv-cell	results/case03/oc_effect.csv	row 3433 column mean_qualifying_second	matched	364.3615
-case03	95.0%	208	csv-cell	results/case03/oc_robustness.csv	row 724 column coverage	matched	0.95
-case03	0.5	208	csv-cell	results/case03/oc_robustness.csv	row 724 column coverage_mc_se	matched	0.004873397172
-case03	364.1	208	csv-cell	results/case03/oc_robustness.csv	row 724 column mean_qualifying_first	matched	364.1055
-case03	364.4	208	csv-cell	results/case03/oc_robustness.csv	row 724 column mean_qualifying_second	matched	364.3615
-case03	96.5%	209	allow-list	scripts/readme_values_allow/case03.txt	line 44	allowed	value held by results/case03/oc_effect.csv data row 3978 (JOINT, primary, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=0), column coverage; the checker finds no table-level evidence for this cell
-case03	0.4	209	csv-cell	results/case03/oc_effect.csv	row 1371 column rejection_mc_se	matched	0.004109440351
-case03	3.0	209	allow-list	scripts/readme_values_allow/case03.txt	line 45	allowed	config.yaml key operating_characteristics.flag_mc_se (3.0)
-case03	95%	209	allow-list	scripts/readme_values_allow/case03.txt	line 46	allowed	nominal coverage level 95% (design level)
-case03	18	212	allow-list	scripts/readme_values_allow/case03.txt	line 47	allowed	count of items in the document: 18 band rows = P2 1 + P3 2 + P4 3 + P5 6 + P6 3 + P7 1 + P8 2
-case03	18	212	allow-list	scripts/readme_values_allow/case03.txt	line 47	allowed	count of items in the document: 18 band rows = P2 1 + P3 2 + P4 3 + P5 6 + P6 3 + P7 1 + P8 2
-case03	18	214	allow-list	scripts/readme_values_allow/case03.txt	line 48	allowed	count of items in the document: 18 band rows and 18 hits (1 + 2 + 3 + 6 + 3 + 1 + 2 = 18)
-case03	18	214	allow-list	scripts/readme_values_allow/case03.txt	line 48	allowed	count of items in the document: 18 band rows and 18 hits (1 + 2 + 3 + 6 + 3 + 1 + 2 = 18)
-case03	0	214	allow-list	scripts/readme_values_allow/case03.txt	line 49	allowed	count in the document: 0 misses = 18 band rows - 18 hits
-case03	68286236	214	allow-list	scripts/readme_values_allow/case03.txt	line 50	allowed	commit hash fragment: the record commit c68286236ac5 (git log lists it as c682862, "Case 03: record operating-characteristic tables"), an identifier, not a data value
-case03	1	218	results-column	results/case03/oc_effect.csv	row 2174 column coverage_p_exact	matched	0.005522992809
-case03	2	218	results-column	results/case03/oc_effect.csv	row 6452 column coverage_p_exact	matched	0.01583767045
-case03	1	219	results-column	results/case03/oc_effect.csv	row 1093 column continue	matched	0.0055
-case03	3.5%	219	results-column	results/case03/oc_effect.csv	row 3042 column coverage_p_exact	matched	0.03523407703
-case03	6.5%	219	csv-cell	results/case03/oc_robustness.csv	row 420 column hold	matched	0.0645
-case03	5.4%	219	results-column	results/case03/oc_effect.csv	row 5833 column rejection	matched	0.0545
-case03	0.5	219	csv-cell	results/case03/oc_robustness.csv	row 420 column rejection_mc_se	matched	0.005053909378
-case03	24	220	results-column	results/case03/oc_effect.csv	row 6090 column L	matched	24
-case03	25%	220	results-column	results/case03/oc_effect.csv	row 2795 column rejection	matched	0.247
-case03	10%	220	results-column	results/case03/oc_effect.csv	row 2776 column coverage_p_exact	matched	0.1006752386
-case03	53.0%	220	results-column	results/case03/oc_effect.csv	row 6090 column rejection	matched	0.53
-case03	1.1	220	csv-cell	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
-case03	0	221	results-column	results/case03/oc_effect.csv	row 5759 column coverage_p_exact	matched	0.003393149183
-case03	6	221	results-column	results/case03/oc_effect.csv	row 5770 column rejection	matched	0.0645
-case03	12	221	results-column	results/case03/oc_effect.csv	row 5642 column rejection	matched	0.115
-case03	24	221	results-column	results/case03/oc_effect.csv	row 5770 column L	matched	24
-case03	93%	221	results-column	results/case03/oc_effect.csv	row 982 column rejection	matched	0.929
-case03	97%	221	results-column	results/case03/oc_effect.csv	row 2120 column rejection	matched	0.969
-case03	95.9%	221	results-column	results/case03/oc_effect.csv	row 37 column coverage_p_exact	matched	0.9591035699
-case03	95.4%	221	results-column	results/case03/oc_effect.csv	row 1706 column rejection	matched	0.9545
-case03	96.1%	221	results-column	results/case03/oc_effect.csv	row 4320 column continue	matched	0.9605
-case03	0.4	221	csv-cell	results/case03/oc_effect.csv	row 5770 column ship_mc_se	matched	0.003558370414
-case03	0.5	221	results-column	results/case03/oc_effect.csv	row 5770 column coverage_mc_se	matched	0.004850244839
-case03	0.4	221	results-column	results/case03/oc_effect.csv	row 5905 column coverage_mc_se	matched	0.004433903472
-case03	0	222	results-column	results/case03/oc_effect.csv	row 65 column coverage	matched	0
-case03	6	222	allow-list	scripts/readme_values_allow/case03.txt	line 51	allowed	config.yaml grid.L value (L = 6, 12, 24 of prediction P5)
-case03	12	222	csv-cell	results/case03/oc_effect.csv	row 5720 column rejection	matched	0.125
-case03	24	222	results-column	results/case03/oc_effect.csv	row 5720 column L	matched	24
-case03	87%	222	results-column	results/case03/oc_effect.csv	row 7099 column coverage	matched	0.865
-case03	92%	222	results-column	results/case03/oc_effect.csv	row 3855 column coverage	matched	0.918
-case03	89.9%	222	results-column	results/case03/oc_effect.csv	row 6613 column coverage	matched	0.8985
-case03	89.2%	222	results-column	results/case03/oc_effect.csv	row 3851 column coverage	matched	0.8915
-case03	89.5%	222	results-column	results/case03/oc_effect.csv	row 5799 column coverage	matched	0.895
-case03	0.7	222	csv-cell	results/case03/oc_effect.csv	row 5720 column rejection_mc_se	matched	0.007395099729
-case03	0.7	222	results-column	results/case03/oc_effect.csv	row 5720 column rejection_mc_se	matched	0.007395099729
-case03	0.7	222	results-column	results/case03/oc_effect.csv	row 5637 column coverage	matched	0.653
-case03	90.5%	223	csv-cell	results/case03/oc_effect.csv	row 6070 column rejection	matched	0.905
-case03	94.5%	223	results-column	results/case03/oc_effect.csv	row 4395 column rejection	matched	0.945
-case03	93.7%	223	results-column	results/case03/oc_effect.csv	row 5728 column continue	matched	0.9365
-case03	92.7%	223	results-column	results/case03/oc_effect.csv	row 4254 column continue	matched	0.9265
-case03	93.5%	223	results-column	results/case03/oc_effect.csv	row 6070 column coverage	matched	0.9345
-case03	0.5	223	csv-cell	results/case03/oc_effect.csv	row 6070 column rho	matched	0.5
-case03	0.6	223	results-column	results/case03/oc_effect.csv	row 6070 column coverage_mc_se	matched	0.005532167297
-case03	0.6	223	results-column	results/case03/oc_effect.csv	row 6070 column coverage_mc_se	matched	0.005532167297
-case03	6	224	results-column	results/case03/oc_effect.csv	row 3952 column L	matched	6
-case03	4	224	results-column	results/case03/oc_effect.csv	row 2613 column coverage_p_exact	matched	0.03523407703
-case03	0.5	224	csv-cell	results/case03/oc_effect.csv	row 3952 column rho	matched	0.5
-case03	2%	224	results-column	results/case03/oc_effect.csv	row 751 column continue	matched	0.023
-case03	0	224	csv-cell	results/case03/oc_effect.csv	row 3952 column bias	matched	-0.002818585616
-case03	+0.20	224	results-column	results/case03/oc_effect.csv	row 5671 column coverage_p_exact	matched	0.1993548904
-case03	+0.40	224	results-column	results/case03/oc_effect.csv	row 5609 column coverage_p_exact	matched	0.004012119549
-case03	2.58	224	allow-list	scripts/readme_values_allow/case03.txt	line 52	allowed	z-multiplier of prediction P6 (2.58 MC SE band), a design constant stated in the prediction text of README section Eight predictions (99% two-sided normal point 2.5758 rounded)
-case03	0.281	224	results-column	results/case03/oc_effect.csv	row 1589 column coverage_p_exact	matched	0.2811382192
-case03	0.00949	224	allow-list	scripts/readme_values_allow/case03.txt	line 54	allowed	derived MC SE of the ratio: bias_mc_se divided by the absolute truth, 9.510390905e-05 / 0.01001652855 = 0.0094947, results/case03/oc_effect.csv data row 3952 (E-B, committed cell, w=0); no cell holds it
-case03	−0.00282	224	allow-list	scripts/readme_values_allow/case03.txt	line 53	allowed	value held by results/case03/oc_effect.csv data row 3952 (E-B, jackknife, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=0), column bias; the checker finds no table-level evidence for this cell
-case03	9.51e-05	224	csv-cell	results/case03/oc_effect.csv	row 3952 column bias_mc_se	matched	9.510390905e-05
-case03	29.6	224	allow-list	scripts/readme_values_allow/case03.txt	line 55	allowed	derived ratio |bias| / bias_mc_se = 29.6369 from oc_effect.csv data row 3952 (E-B, w=0, committed cell); no cell holds it
-case03	4	225	results-column	results/case03/oc_effect.csv	row 5091 column continue	matched	0.0375
-case03	2.58	225	allow-list	scripts/readme_values_allow/case03.txt	line 56	allowed	z-multiplier of prediction P6 (2.58 MC SE band), a design constant stated in the prediction text of README section Eight predictions
-case03	1.01e-04	225	allow-list	scripts/readme_values_allow/case03.txt	line 57	allowed	value held by results/case03/oc_effect.csv data row 3964 (E-B, jackknife, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=4), column bias; the checker finds no table-level evidence for this cell
-case03	1.10e-04	225	allow-list	scripts/readme_values_allow/case03.txt	line 58	allowed	value held by results/case03/oc_effect.csv data row 3964 (E-B, jackknife, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=4), column bias_mc_se; the checker finds no table-level evidence for this cell
-case03	0.918	225	results-column	results/case03/oc_effect.csv	row 3390 column continue	matched	0.9175
-case03	135	226	allow-list	scripts/readme_values_allow/case03.txt	line 59	allowed	derived count of effect cells with k <= L: grid.L x grid.k pairs with k <= L (15) x grid.delta (3) x grid.rho (3) = 135; oc_effect.csv holds 135 E-E-period bound rows per outcome (extension False), recounted
-case03	94.0%	226	results-column	results/case03/oc_effect.csv	row 6472 column continue	matched	0.9395
-case03	95%	226	csv-cell	results/case03/oc_effect.csv	row 6148 column coverage	matched	0.9495
-case03	135	226	allow-list	scripts/readme_values_allow/case03.txt	line 59	allowed	derived count of effect cells with k <= L: grid.L x grid.k pairs with k <= L (15) x grid.delta (3) x grid.rho (3) = 135; oc_effect.csv holds 135 E-E-period bound rows per outcome (extension False), recounted
-case03	135	226	allow-list	scripts/readme_values_allow/case03.txt	line 59	allowed	derived count of effect cells with k <= L: grid.L x grid.k pairs with k <= L (15) x grid.delta (3) x grid.rho (3) = 135; oc_effect.csv holds 135 E-E-period bound rows per outcome (extension False), recounted
-case03	95.0%	226	results-column	results/case03/oc_effect.csv	row 6148 column coverage	matched	0.9495
-case03	135	226	allow-list	scripts/readme_values_allow/case03.txt	line 59	allowed	derived count of effect cells with k <= L: grid.L x grid.k pairs with k <= L (15) x grid.delta (3) x grid.rho (3) = 135; oc_effect.csv holds 135 E-E-period bound rows per outcome (extension False), recounted
-case03	0.4	226	results-column	results/case03/oc_effect.csv	row 604 column rejection_mc_se	matched	0.003524893615
-case03	6	227	results-column	results/case03/oc_effect.csv	row 3467 column L	matched	6
-case03	81	227	results-column	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
-case03	93%	227	csv-cell	results/case03/oc_effect.csv	row 3467 column coverage	matched	0.93
-case03	95%	227	results-column	results/case03/oc_effect.csv	row 3791 column continue	matched	0.9475
-case03	81	227	results-column	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
-case03	81	227	csv-cell	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
-case03	0.4	227	results-column	results/case03/oc_effect.csv	row 6053 column rejection_mc_se	matched	0.003994433627
-case03	81	227	csv-cell	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
-case03	81	227	results-column	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
-case03	0.4	227	results-column	results/case03/oc_effect.csv	row 6053 column rejection_mc_se	matched	0.003994433627
-case03	0	229	allow-list	scripts/readme_values_allow/case03.txt	line 60	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	4	229	allow-list	scripts/readme_values_allow/case03.txt	line 61	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	0	234	allow-list	scripts/readme_values_allow/case03.txt	line 62	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	4	234	allow-list	scripts/readme_values_allow/case03.txt	line 63	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	6	236	allow-list	scripts/readme_values_allow/case03.txt	line 64	allowed	config.yaml key committed_cell.L (6)
-case03	4	236	allow-list	scripts/readme_values_allow/case03.txt	line 65	allowed	config.yaml key committed_cell.k (4)
-case03	40.1%	240	results-column	results/case03/oc_aa.csv	row 218 column rejection	matched	0.401
-case03	1.1	240	results-column	results/case03/oc_aa.csv	row 218 column rejection_mc_se	matched	0.01095899174
-case03	59.9%	240	results-column	results/case03/oc_aa.csv	row 218 column coverage	matched	0.599
-case03	1.1	240	results-column	results/case03/oc_aa.csv	row 218 column coverage_mc_se	matched	0.01095899174
-case03	0	241	results-column	results/case03/oc_aa.csv	row 219 column k	matched	0
-case03	4.2%	241	results-column	results/case03/oc_aa.csv	row 219 column rejection	matched	0.0415
-case03	0.4	241	results-column	results/case03/oc_aa.csv	row 219 column rejection_mc_se	matched	0.004459694496
-case03	95.9%	241	results-column	results/case03/oc_aa.csv	row 219 column coverage	matched	0.9585
-case03	0.4	241	results-column	results/case03/oc_aa.csv	row 219 column coverage_mc_se	matched	0.004459694496
-case03	4	242	results-column	results/case03/oc_aa.csv	row 231 column w	matched	4
-case03	4.1%	242	results-column	results/case03/oc_aa.csv	row 231 column rejection	matched	0.0405
-case03	0.4	242	results-column	results/case03/oc_aa.csv	row 231 column rejection_mc_se	matched	0.004407933189
-case03	96.0%	242	results-column	results/case03/oc_aa.csv	row 231 column coverage	matched	0.9595
-case03	0.4	242	results-column	results/case03/oc_aa.csv	row 231 column coverage_mc_se	matched	0.004407933189
-case03	0	243	results-column	results/case03/oc_aa.csv	row 220 column k	matched	0
-case03	4.1%	243	results-column	results/case03/oc_aa.csv	row 220 column rejection	matched	0.0405
-case03	0.4	243	results-column	results/case03/oc_aa.csv	row 220 column rejection_mc_se	matched	0.004407933189
-case03	96.0%	243	results-column	results/case03/oc_aa.csv	row 220 column coverage	matched	0.9595
-case03	0.4	243	results-column	results/case03/oc_aa.csv	row 220 column coverage_mc_se	matched	0.004407933189
-case03	0	244	results-column	results/case03/oc_aa.csv	row 221 column k	matched	0
-case03	10.2%	244	results-column	results/case03/oc_aa.csv	row 221 column rejection	matched	0.1015
-case03	0.7	244	results-column	results/case03/oc_aa.csv	row 221 column rejection_mc_se	matched	0.006752693907
-case03	89.9%	244	results-column	results/case03/oc_aa.csv	row 221 column coverage	matched	0.8985
-case03	0.7	244	results-column	results/case03/oc_aa.csv	row 221 column coverage_mc_se	matched	0.006752693907
-case03	0	245	results-column	results/case03/oc_aa.csv	row 222 column k	matched	0
-case03	6.4%	245	results-column	results/case03/oc_aa.csv	row 222 column rejection	matched	0.0635
-case03	0.5	245	results-column	results/case03/oc_aa.csv	row 222 column rejection_mc_se	matched	0.005452877681
-case03	93.7%	245	results-column	results/case03/oc_aa.csv	row 222 column coverage	matched	0.9365
-case03	0.5	245	results-column	results/case03/oc_aa.csv	row 222 column coverage_mc_se	matched	0.005452877681
-case03	3.7%	246	results-column	results/case03/oc_aa.csv	row 235 column rejection	matched	0.037
-case03	0.4	246	results-column	results/case03/oc_aa.csv	row 235 column rejection_mc_se	matched	0.004220841148
-case03	96.3%	246	results-column	results/case03/oc_aa.csv	row 235 column coverage	matched	0.963
-case03	0.4	246	results-column	results/case03/oc_aa.csv	row 235 column coverage_mc_se	matched	0.004220841148
-case03	48.2%	247	results-column	results/case03/oc_aa.csv	row 259 column rejection	matched	0.4815
-case03	1.1	247	results-column	results/case03/oc_aa.csv	row 259 column rejection_mc_se	matched	0.01117268432
-case03	51.9%	247	results-column	results/case03/oc_aa.csv	row 259 column coverage	matched	0.5185
-case03	1.1	247	results-column	results/case03/oc_aa.csv	row 259 column coverage_mc_se	matched	0.01117268432
-case03	4.5%	248	results-column	results/case03/oc_aa.csv	row 175 column rejection	matched	0.0445
-case03	0.5	248	results-column	results/case03/oc_aa.csv	row 175 column rejection_mc_se	matched	0.004610843198
-case03	95.6%	248	results-column	results/case03/oc_aa.csv	row 175 column coverage	matched	0.9555
-case03	0.5	248	results-column	results/case03/oc_aa.csv	row 175 column coverage_mc_se	matched	0.004610843198
-case03	0	250	allow-list	scripts/readme_values_allow/case03.txt	line 66	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	5%	250	allow-list	scripts/readme_values_allow/case03.txt	line 67	allowed	nominal two-sided test level 5% (design level)
-case03	−0.0100	250	csv-cell	results/case03/oc_effect.csv	row 128 column truth	matched	-0.01003966535
-case03	0	252	allow-list	scripts/readme_values_allow/case03.txt	line 68	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (table header w = 0)
-case03	−0.0100	254	results-column	results/case03/oc_effect.csv	row 3952 column truth	matched	-0.01001652855
-case03	0	254	allow-list	scripts/readme_values_allow/case03.txt	line 69	allowed	value held by results/case03/oc_truths.csv data row 1318 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-A), column gap = 0; the checker finds no table-level evidence for this cell
-case03	−0.00282	254	results-column	results/case03/oc_effect.csv	row 3952 column bias	matched	-0.002818585616
-case03	9.51e-05	254	results-column	results/case03/oc_effect.csv	row 3952 column bias_mc_se	matched	9.510390905e-05
-case03	47.9%	254	results-column	results/case03/oc_effect.csv	row 3952 column coverage	matched	0.479
-case03	1.1	254	results-column	results/case03/oc_effect.csv	row 3952 column coverage_mc_se	matched	0.01117047448
-case03	0.00353	254	results-column	results/case03/oc_effect.csv	row 3952 column mean_half_width	matched	0.003527948519
-case03	98.3%	254	results-column	results/case03/oc_effect.csv	row 3952 column rejection	matched	0.9825
-case03	0.3	254	results-column	results/case03/oc_effect.csv	row 3952 column rejection_mc_se	matched	0.002932042803
-case03	−0.0100	255	results-column	results/case03/oc_effect.csv	row 3953 column truth	matched	-0.01001652855
-case03	0	255	allow-list	scripts/readme_values_allow/case03.txt	line 70	allowed	value held by results/case03/oc_truths.csv data row 1315 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-B), column gap = 0; the checker finds no table-level evidence for this cell
-case03	−0.00282	255	results-column	results/case03/oc_effect.csv	row 3953 column bias	matched	-0.002818585616
-case03	9.51e-05	255	results-column	results/case03/oc_effect.csv	row 3953 column bias_mc_se	matched	9.510390905e-05
-case03	90.6%	255	results-column	results/case03/oc_effect.csv	row 3953 column coverage	matched	0.9055
-case03	0.7	255	results-column	results/case03/oc_effect.csv	row 3953 column coverage_mc_se	matched	0.00654101483
-case03	0.00855	255	results-column	results/case03/oc_effect.csv	row 3953 column mean_half_width	matched	0.008553747349
-case03	84.6%	255	results-column	results/case03/oc_effect.csv	row 3953 column rejection	matched	0.8455
-case03	0.8	255	results-column	results/case03/oc_effect.csv	row 3953 column rejection_mc_se	matched	0.008081761875
-case03	−0.0100	256	results-column	results/case03/oc_effect.csv	row 3954 column truth	matched	-0.01001652855
-case03	0	256	allow-list	scripts/readme_values_allow/case03.txt	line 71	allowed	value held by results/case03/oc_truths.csv data row 1316 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-C), column gap = 0; the checker finds no table-level evidence for this cell
-case03	−0.00282	256	results-column	results/case03/oc_effect.csv	row 3954 column bias	matched	-0.002818585616
-case03	9.51e-05	256	results-column	results/case03/oc_effect.csv	row 3954 column bias_mc_se	matched	9.510390905e-05
-case03	90.9%	256	results-column	results/case03/oc_effect.csv	row 3954 column coverage	matched	0.9085
-case03	0.6	256	results-column	results/case03/oc_effect.csv	row 3954 column coverage_mc_se	matched	0.006447005119
-case03	0.00852	256	results-column	results/case03/oc_effect.csv	row 3954 column mean_half_width	matched	0.008519073652
-case03	85.1%	256	results-column	results/case03/oc_effect.csv	row 3954 column rejection	matched	0.8505
-case03	0.8	256	results-column	results/case03/oc_effect.csv	row 3954 column rejection_mc_se	matched	0.007973385416
-case03	−0.0100	257	results-column	results/case03/oc_effect.csv	row 3955 column truth	matched	-0.01001652855
-case03	0	257	allow-list	scripts/readme_values_allow/case03.txt	line 72	allowed	value held by results/case03/oc_truths.csv data row 1317 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-D), column gap = 0; the checker finds no table-level evidence for this cell
-case03	−0.00282	257	results-column	results/case03/oc_effect.csv	row 3955 column bias	matched	-0.002818585616
-case03	9.51e-05	257	results-column	results/case03/oc_effect.csv	row 3955 column bias_mc_se	matched	9.510390905e-05
-case03	82.7%	257	results-column	results/case03/oc_effect.csv	row 3955 column coverage	matched	0.8265
-case03	0.8	257	results-column	results/case03/oc_effect.csv	row 3955 column coverage_mc_se	matched	0.008467518822
-case03	0.00700	257	results-column	results/case03/oc_effect.csv	row 3955 column mean_half_width	matched	0.006996919184
-case03	91.2%	257	results-column	results/case03/oc_effect.csv	row 3955 column rejection	matched	0.9115
-case03	0.6	257	results-column	results/case03/oc_effect.csv	row 3955 column rejection_mc_se	matched	0.006350895606
-case03	−0.0100	258	results-column	results/case03/oc_effect.csv	row 3956 column truth	matched	-0.01001652855
-case03	0	258	allow-list	scripts/readme_values_allow/case03.txt	line 72	allowed	value held by results/case03/oc_truths.csv data row 1317 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-D), column gap = 0; the checker finds no table-level evidence for this cell
-case03	−0.00282	258	results-column	results/case03/oc_effect.csv	row 3956 column bias	matched	-0.002818585616
-case03	9.51e-05	258	results-column	results/case03/oc_effect.csv	row 3956 column bias_mc_se	matched	9.510390905e-05
-case03	87.4%	258	results-column	results/case03/oc_effect.csv	row 3956 column coverage	matched	0.8735
-case03	0.7	258	results-column	results/case03/oc_effect.csv	row 3956 column coverage_mc_se	matched	0.007432958698
-case03	0.00781	258	results-column	results/case03/oc_effect.csv	row 3956 column mean_half_width	matched	0.007806525809
-case03	87.9%	258	results-column	results/case03/oc_effect.csv	row 3956 column rejection	matched	0.8785
-case03	0.7	258	results-column	results/case03/oc_effect.csv	row 3956 column rejection_mc_se	matched	0.0073054004
-case03	−0.0100	259	results-column	results/case03/oc_effect.csv	row 3483 column truth	matched	-0.01003064584
-case03	−2.95e-08	259	allow-list	scripts/readme_values_allow/case03.txt	line 73	allowed	value held by results/case03/oc_truths.csv data row 1320 (E-E-period, L=6, k=4, w=0, delta=0.02, rho=0.5), column gap = -2.953984075e-08; the checker finds no table-level evidence for this cell
-case03	1.57e-04	259	results-column	results/case03/oc_effect.csv	row 3483 column bias	matched	0.0001570501486
-case03	1.91e-04	259	results-column	results/case03/oc_effect.csv	row 3483 column bias_mc_se	matched	0.0001907332859
-case03	96.3%	259	results-column	results/case03/oc_effect.csv	row 3483 column coverage	matched	0.963
-case03	0.4	259	results-column	results/case03/oc_effect.csv	row 3483 column coverage_mc_se	matched	0.004220841148
-case03	0.0174	259	results-column	results/case03/oc_effect.csv	row 3483 column mean_half_width	matched	0.01737160413
-case03	19.3%	259	results-column	results/case03/oc_effect.csv	row 3483 column rejection	matched	0.193
-case03	0.9	259	results-column	results/case03/oc_effect.csv	row 3483 column rejection_mc_se	matched	0.008824709627
-case03	−0.0100	260	results-column	results/case03/oc_effect.csv	row 3973 column truth	matched	-0.01003800079
-case03	−2.15e-05	260	allow-list	scripts/readme_values_allow/case03.txt	line 74	allowed	value held by results/case03/oc_truths.csv data row 1321 (E-F, L=6, k=4, w=0, delta=0.02, rho=0.5), column gap = -2.147224416e-05; the checker finds no table-level evidence for this cell
-case03	1.49e-04	260	results-column	results/case03/oc_effect.csv	row 3973 column bias	matched	0.0001486737386
-case03	1.41e-04	260	results-column	results/case03/oc_effect.csv	row 3973 column bias_mc_se	matched	0.0001405864618
-case03	52.0%	260	results-column	results/case03/oc_effect.csv	row 3973 column coverage	matched	0.52
-case03	1.1	260	results-column	results/case03/oc_effect.csv	row 3973 column coverage_mc_se	matched	0.01117139204
-case03	0.00437	260	results-column	results/case03/oc_effect.csv	row 3973 column mean_half_width	matched	0.004373125257
-case03	83.0%	260	results-column	results/case03/oc_effect.csv	row 3973 column rejection	matched	0.83
-case03	0.8	260	results-column	results/case03/oc_effect.csv	row 3973 column rejection_mc_se	matched	0.008399404741
-case03	−0.0100	261	results-column	results/case03/oc_effect.csv	row 3974 column truth	matched	-0.01003800079
-case03	−2.15e-05	261	allow-list	scripts/readme_values_allow/case03.txt	line 75	allowed	value held by results/case03/oc_truths.csv data row 1321 (E-F, L=6, k=4, w=0, delta=0.02, rho=0.5), column gap; the checker finds no table-level evidence for this cell
-case03	1.49e-04	261	results-column	results/case03/oc_effect.csv	row 3974 column bias	matched	0.0001486737386
-case03	1.41e-04	261	results-column	results/case03/oc_effect.csv	row 3974 column bias_mc_se	matched	0.0001405864618
-case03	95.6%	261	results-column	results/case03/oc_effect.csv	row 3974 column coverage	matched	0.9555
-case03	0.5	261	results-column	results/case03/oc_effect.csv	row 3974 column coverage_mc_se	matched	0.004610843198
-case03	0.0127	261	results-column	results/case03/oc_effect.csv	row 3974 column mean_half_width	matched	0.01265856921
-case03	33.9%	261	results-column	results/case03/oc_effect.csv	row 3974 column rejection	matched	0.339
-case03	1.1	261	results-column	results/case03/oc_effect.csv	row 3974 column rejection_mc_se	matched	0.01058487128
-case03	200	263	csv-cell	results/case03/oc_aa.csv	row 236 column B	matched	200
-case03	200	263	csv-cell	results/case03/oc_aa.csv	row 236 column B	matched	200
-case03	999	263	json-key	results/case03/oc_meta.json	key settings.resamples	matched	999
-case03	6	263	csv-cell	results/case03/oc_aa.csv	row 236 column L	matched	6
-case03	3.5%	263	csv-cell	results/case03/oc_aa.csv	row 236 column rejection	matched	0.035
-case03	1.3	263	csv-cell	results/case03/oc_aa.csv	row 236 column rejection_mc_se	matched	0.01299519142
-case03	2019	263	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	0.0842	263	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 3	matched	ABF_VALUE residual_sd adjusted=0.08419380507940913 unadjusted=0.18133720557453847
-case03	0.181	263	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 2	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, unadjusted ou
-case03	0	265	allow-list	scripts/readme_values_allow/case03.txt	line 76	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	4	265	allow-list	scripts/readme_values_allow/case03.txt	line 77	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	−0.0101	265	csv-cell	results/case03/oc_truths.csv	row 1331 column truth	matched	-0.01010221219
-case03	−8.57e-05	265	csv-cell	results/case03/oc_truths.csv	row 1331 column gap	matched	-8.568364096e-05
-case03	4	267	allow-list	scripts/readme_values_allow/case03.txt	line 78	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (table header w = 4)
-case03	1.01e-04	269	results-column	results/case03/oc_effect.csv	row 3965 column bias	matched	0.0001011026325
-case03	1.10e-04	269	results-column	results/case03/oc_effect.csv	row 3965 column bias_mc_se	matched	0.0001101432077
-case03	96.0%	269	results-column	results/case03/oc_effect.csv	row 3965 column coverage	matched	0.9595
-case03	0.4	269	results-column	results/case03/oc_effect.csv	row 3965 column coverage_mc_se	matched	0.004407933189
-case03	0.00996	269	results-column	results/case03/oc_effect.csv	row 3965 column mean_half_width	matched	0.009956059201
-case03	49.8%	269	results-column	results/case03/oc_effect.csv	row 3965 column rejection	matched	0.4975
-case03	1.1	269	results-column	results/case03/oc_effect.csv	row 3965 column rejection_mc_se	matched	0.01118020013
-case03	1.01e-04	270	results-column	results/case03/oc_effect.csv	row 3966 column bias	matched	0.0001011026325
-case03	1.10e-04	270	results-column	results/case03/oc_effect.csv	row 3966 column bias_mc_se	matched	0.0001101432077
-case03	95.6%	270	results-column	results/case03/oc_effect.csv	row 3966 column coverage	matched	0.956
-case03	0.5	270	results-column	results/case03/oc_effect.csv	row 3966 column coverage_mc_se	matched	0.004586065852
-case03	0.00992	270	results-column	results/case03/oc_effect.csv	row 3966 column mean_half_width	matched	0.009916049983
-case03	50.7%	270	results-column	results/case03/oc_effect.csv	row 3966 column rejection	matched	0.5065
-case03	1.1	270	results-column	results/case03/oc_effect.csv	row 3966 column rejection_mc_se	matched	0.01117939511
-case03	1.01e-04	271	results-column	results/case03/oc_effect.csv	row 3967 column bias	matched	0.0001011026325
-case03	1.10e-04	271	results-column	results/case03/oc_effect.csv	row 3967 column bias_mc_se	matched	0.0001101432077
-case03	93.7%	271	results-column	results/case03/oc_effect.csv	row 3967 column coverage	matched	0.9365
-case03	0.5	271	results-column	results/case03/oc_effect.csv	row 3967 column coverage_mc_se	matched	0.005452877681
-case03	0.00913	271	results-column	results/case03/oc_effect.csv	row 3967 column mean_half_width	matched	0.009133109434
-case03	56.8%	271	results-column	results/case03/oc_effect.csv	row 3967 column rejection	matched	0.568
-case03	1.1	271	results-column	results/case03/oc_effect.csv	row 3967 column rejection_mc_se	matched	0.01107646153
-case03	1.01e-04	272	results-column	results/case03/oc_effect.csv	row 3968 column bias	matched	0.0001011026325
-case03	1.10e-04	272	results-column	results/case03/oc_effect.csv	row 3968 column bias_mc_se	matched	0.0001101432077
-case03	94.8%	272	results-column	results/case03/oc_effect.csv	row 3968 column coverage	matched	0.948
-case03	0.5	272	results-column	results/case03/oc_effect.csv	row 3968 column coverage_mc_se	matched	0.004964675216
-case03	0.00955	272	results-column	results/case03/oc_effect.csv	row 3968 column mean_half_width	matched	0.00955123881
-case03	53.3%	272	results-column	results/case03/oc_effect.csv	row 3968 column rejection	matched	0.5325
-case03	1.1	272	results-column	results/case03/oc_effect.csv	row 3968 column rejection_mc_se	matched	0.01115669642
-case03	4	274	allow-list	scripts/readme_values_allow/case03.txt	line 42	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	199	279	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.flagged	matched	199
-case03	852	279	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.tests	matched	852
-case03	4	279	allow-list	scripts/readme_values_allow/case03.txt	line 79	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	2019	281	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	510	281	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 4	matched	[L=6 k=4 delta=0.02 rho=0.5] operating-characteristic rows read: oc_aa 510, oc_effect 7148
-case03	852	281	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.tests	matched	852
-case03	10	285	allow-list	scripts/readme_values_allow/case03.txt	line 80	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	285	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	306	285	allow-list	scripts/readme_values_allow/case03.txt	line 81	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	285	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	204	285	allow-list	scripts/readme_values_allow/case03.txt	line 82	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-A, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	285	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	0	286	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	186	286	allow-list	scripts/readme_values_allow/case03.txt	line 83	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	286	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	134	286	allow-list	scripts/readme_values_allow/case03.txt	line 84	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	1	286	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
-case03	43	286	allow-list	scripts/readme_values_allow/case03.txt	line 85	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	2	286	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
-case03	9	286	allow-list	scripts/readme_values_allow/case03.txt	line 86	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	4	286	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
-case03	0	286	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	318	286	allow-list	scripts/readme_values_allow/case03.txt	line 87	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	286	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	204	286	allow-list	scripts/readme_values_allow/case03.txt	line 88	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	1	286	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
-case03	89	286	allow-list	scripts/readme_values_allow/case03.txt	line 89	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	2	286	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
-case03	25	286	allow-list	scripts/readme_values_allow/case03.txt	line 90	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	4	286	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
-case03	0	286	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	0	287	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	189	287	allow-list	scripts/readme_values_allow/case03.txt	line 91	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	287	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	135	287	allow-list	scripts/readme_values_allow/case03.txt	line 92	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	1	287	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
-case03	45	287	allow-list	scripts/readme_values_allow/case03.txt	line 93	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	2	287	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
-case03	9	287	allow-list	scripts/readme_values_allow/case03.txt	line 94	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	4	287	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
-case03	0	287	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	318	287	allow-list	scripts/readme_values_allow/case03.txt	line 87	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	287	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	204	287	allow-list	scripts/readme_values_allow/case03.txt	line 88	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	1	287	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
-case03	89	287	allow-list	scripts/readme_values_allow/case03.txt	line 89	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	2	287	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
-case03	25	287	allow-list	scripts/readme_values_allow/case03.txt	line 90	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	4	287	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
-case03	0	287	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	41	288	allow-list	scripts/readme_values_allow/case03.txt	line 95	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	288	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	16	288	allow-list	scripts/readme_values_allow/case03.txt	line 96	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	1	288	csv-cell	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
-case03	11	288	allow-list	scripts/readme_values_allow/case03.txt	line 97	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	2	288	csv-cell	results/case03/oc_aa.csv	row 159 column k	matched	2
-case03	9	288	allow-list	scripts/readme_values_allow/case03.txt	line 98	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	4	288	csv-cell	results/case03/oc_aa.csv	row 159 column L	matched	4
-case03	5	288	allow-list	scripts/readme_values_allow/case03.txt	line 99	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=4, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	1,283	288	allow-list	scripts/readme_values_allow/case03.txt	line 100	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	288	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	552	288	allow-list	scripts/readme_values_allow/case03.txt	line 101	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	1	288	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
-case03	370	288	allow-list	scripts/readme_values_allow/case03.txt	line 102	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	2	288	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
-case03	244	288	allow-list	scripts/readme_values_allow/case03.txt	line 103	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	4	288	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
-case03	117	288	allow-list	scripts/readme_values_allow/case03.txt	line 104	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=4, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	636	288	allow-list	scripts/readme_values_allow/case03.txt	line 105	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	288	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	408	288	allow-list	scripts/readme_values_allow/case03.txt	line 106	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	1	288	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
-case03	178	288	allow-list	scripts/readme_values_allow/case03.txt	line 107	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	2	288	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
-case03	50	288	allow-list	scripts/readme_values_allow/case03.txt	line 108	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	4	288	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
-case03	0	288	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
-case03	0	289	results-column	results/case03/oc_aa.csv	row 218 column coverage_p_exact	matched	0
-case03	6	289	allow-list	scripts/readme_values_allow/case03.txt	line 109	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-E-period, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	289	results-column	results/case03/oc_aa.csv	row 218 column coverage_p_exact	matched	0
-case03	0	289	results-column	results/case03/oc_aa.csv	row 218 column coverage_p_exact	matched	0
-case03	36	290	allow-list	scripts/readme_values_allow/case03.txt	line 110	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	290	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	324	290	allow-list	scripts/readme_values_allow/case03.txt	line 111	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	290	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	0	290	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	0	291	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	0	291	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	54	291	allow-list	scripts/readme_values_allow/case03.txt	line 112	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-G, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	291	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	0	292	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	0	292	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	54	292	allow-list	scripts/readme_values_allow/case03.txt	line 113	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-H, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	292	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	25	293	allow-list	scripts/readme_values_allow/case03.txt	line 114	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=JOINT, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	293	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	233	293	allow-list	scripts/readme_values_allow/case03.txt	line 115	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=JOINT, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	293	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	0	293	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
-case03	199	294	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.flagged	matched	199
-case03	852	294	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.tests	matched	852
-case03	2.3	294	allow-list	scripts/readme_values_allow/case03.txt	line 116	allowed	value held by results/case03/oc_meta.json flags[oc_aa.csv].expected_false_flags_if_nominal = 2.300226246; the checker finds no table-level evidence for this cell
-case03	2,527	294	allow-list	scripts/readme_values_allow/case03.txt	line 117	allowed	value held by results/case03/oc_meta.json flags[oc_effect.csv].flagged; the checker finds no table-level evidence for this cell
-case03	7,038	294	allow-list	scripts/readme_values_allow/case03.txt	line 118	allowed	value held by results/case03/oc_meta.json flags[oc_effect.csv].tests; the checker finds no table-level evidence for this cell
-case03	19.0	294	json-key	results/case03/oc_meta.json	key flags.oc_effect.csv.expected_false_flags_if_nominal	matched	19.00116469
-case03	6	296	allow-list	scripts/readme_values_allow/case03.txt	line 119	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-G, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	0	296	allow-list	scripts/readme_values_allow/case03.txt	line 120	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (w = 0 in the bias-flag sentence)
-case03	659	297	json-key	results/case03/oc_meta.json	key flags.oc_robustness.csv.flagged	matched	659
-case03	2,412	297	json-key	results/case03/oc_meta.json	key flags.oc_robustness.csv.tests	matched	2412
-case03	6.5	297	json-key	results/case03/oc_meta.json	key flags.oc_robustness.csv.expected_false_flags_if_nominal	matched	6.511908105
-case03	30	297	allow-list	scripts/readme_values_allow/case03.txt	line 121	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	156	297	allow-list	scripts/readme_values_allow/case03.txt	line 122	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	2	297	allow-list	scripts/readme_values_allow/case03.txt	line 123	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-E-period, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	108	297	allow-list	scripts/readme_values_allow/case03.txt	line 124	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	67	297	allow-list	scripts/readme_values_allow/case03.txt	line 125	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=JOINT, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	30	297	allow-list	scripts/readme_values_allow/case03.txt	line 121	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	156	297	allow-list	scripts/readme_values_allow/case03.txt	line 122	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	2	297	allow-list	scripts/readme_values_allow/case03.txt	line 123	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-E-period, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	108	297	allow-list	scripts/readme_values_allow/case03.txt	line 124	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
-case03	4	305	allow-list	scripts/readme_values_allow/case03.txt	line 126	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	8,760	309	allow-list	scripts/readme_values_allow/case03.txt	line 127	allowed	config.yaml key design.hours (8760)
-case03	0	315	allow-list	scripts/readme_values_allow/case03.txt	line 128	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	4	315	allow-list	scripts/readme_values_allow/case03.txt	line 129	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	2019	317	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	4	322	json-key	results/case03/oc_meta.json	key run.units.simulated_L1.jobs	matched	4
-case03	4	322	json-key	results/case03/oc_meta.json	key run.units.simulated_L1.jobs	matched	4
-case03	0	322	allow-list	scripts/readme_values_allow/case03.txt	line 130	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
-case03	2018	324	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	0.5%	326	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
-case03	0.02	327	allow-list	scripts/readme_values_allow/case03.txt	line 131	allowed	E-D fixed-b constants of the code: the grid start b = 0.02 (_GRID_START in src/abforensics/inference/time_block.py) and the largest shift of the critical value from 1.96 (0.0163 at b = 48/8760 from FIXED_B_COEFFICIENTS in the same file), not table cells
-case03	0.02	327	allow-list	scripts/readme_values_allow/case03.txt	line 131	allowed	E-D fixed-b constants of the code: the grid start b = 0.02 (_GRID_START in src/abforensics/inference/time_block.py) and the largest shift of the critical value from 1.96 (0.0163 at b = 48/8760 from FIXED_B_COEFFICIENTS in the same file), not table cells
-case03	95%	334	allow-list	scripts/readme_values_allow/case03.txt	line 132	allowed	nominal level 95% (design level)
-case03	97.5%	334	allow-list	scripts/readme_values_allow/case03.txt	line 133	allowed	Bonferroni level 97.5% each = 1 - 0.05/2 (design)
-case03	16,001.6	349	json-key	results/case03/oc_meta.json	key run.seconds	matched	16001.6
-case03	4.4	349	allow-list	scripts/readme_values_allow/case03.txt	line 134	allowed	derived: oc_meta.json run.seconds 16001.6 / 3600 = 4.4449 hours, shown to one decimal; no cell holds hours
-case03	4	349	json-key	results/case03/oc_meta.json	key run.jobs	matched	4
-case03	0	350	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 26	matched	ABF_VALUE exit_profile_differs differs=False method=bonferroni critical_value=2.4977054744
-case03	4	350	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 26	matched	ABF_VALUE exit_profile_differs differs=False method=bonferroni critical_value=2.4977054744
-case03	2019	350	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	10.25832	365	allow-list	scripts/readme_values_allow/case03.txt	line 135	allowed	citation identifier: DOI prefix 10.25832 of the Open Power System Data package
-case03	2019	365	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	8,760	365	allow-list	scripts/readme_values_allow/case03.txt	line 136	allowed	config.yaml key design.hours (8760)
-case03	2019	365	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	03437691	365	allow-list	scripts/readme_values_allow/case03.txt	line 137	allowed	SHA-256 hex fragment of the downloaded OPSD file (digits inside the hash string), an identifier, not a value
-case03	2018	366	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	2020	367	allow-list	scripts/readme_values_allow/case03.txt	line 138	allowed	citation year (Open Power System Data 2020, version 2020-10-06)
-case03	10.25832	367	allow-list	scripts/readme_values_allow/case03.txt	line 139	allowed	citation identifier: DOI prefix of the OPSD package
-case03	2018	369	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
-case03	32	371	allow-list	scripts/readme_values_allow/case03.txt	line 140	allowed	seed width: 32-bit random numbers (the seeds in config.yaml key seeds)
-case03	2794105013	371	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 2	matched	ABF_VALUE provenance source=opsd case_seed=2794105013 draw_code=75090446a279 record_code=3
-case03	2959726433	371	json-key	results/case03/oc_meta.json	key oc_seed	matched	2959726433
-case03	779691570	371	json-key	results/case03/oc_meta.json	key series_seed.simulated	matched	779691570
-case03	1	375	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] first randomisation points, 1-based hour numbers: [1, 13, 19,
-case03	0.5	375	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] first randomisation points, 1-based hour numbers: [1, 13, 19,
-case03	2019	375	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	1	375	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	1%	377	csv-cell	results/case03/oc_effect.csv	row 225 column rho	matched	0.5
-case03	2%	377	csv-cell	results/case03/oc_effect.csv	row 5874 column delta	matched	0.02
-case03	5%	377	csv-cell	results/case03/oc_effect.csv	row 225 column delta	matched	0.05
-case03	0	377	csv-cell	results/case03/oc_aa.csv	row 436 column delta	matched	0
-case03	0.5	377	csv-cell	results/case03/oc_effect.csv	row 225 column rho	matched	0.5
-case03	1	377	csv-cell	results/case03/oc_effect.csv	row 5816 column rho	matched	1
-case03	0	377	csv-cell	results/case03/oc_aa.csv	row 436 column delta	matched	0
-case03	69	379	allow-list	scripts/readme_values_allow/case03.txt	line 141	allowed	citation: Management Science volume 69
-case03	12	379	csv-cell	results/case03/oc_aa.csv	row 385 column L	matched	12
-case03	2023	379	allow-list	scripts/readme_values_allow/case03.txt	line 142	allowed	citation year
-case03	14%	379	csv-cell	results/case03/oc_aa.csv	row 385 column rejection_p_exact	matched	0.1404769107
-case03	0.14	379	allow-list	scripts/readme_values_allow/case03.txt	line 143	allowed	figure reported by the cited paper (a 14% reduction) written as delta = 0.14 s; a scale illustration, not an experiment output
-case03	69	386	allow-list	scripts/readme_values_allow/case03.txt	line 144	allowed	citation: Management Science volume 69
-case03	7	386	allow-list	scripts/readme_values_allow/case03.txt	line 145	allowed	citation: issue 69(7)
-case03	2023	386	allow-list	scripts/readme_values_allow/case03.txt	line 146	allowed	citation year
-case03	3759	386	allow-list	scripts/readme_values_allow/case03.txt	line 147	allowed	citation page number
-case03	3777	386	allow-list	scripts/readme_values_allow/case03.txt	line 148	allowed	citation page number
-case03	10.1287	386	allow-list	scripts/readme_values_allow/case03.txt	line 149	allowed	citation identifier: DOI prefix of the journal
-case03	2009	386	allow-list	scripts/readme_values_allow/case03.txt	line 150	allowed	citation identifier: arXiv 2009.00148
-case03	2209.00197	387	allow-list	scripts/readme_values_allow/case03.txt	line 151	allowed	citation identifier: arXiv 2209.00197
-case03	100,000	387	allow-list	scripts/readme_values_allow/case03.txt	line 152	allowed	data fact of the cited paper text extraction (first 100,000 characters read); no committed table holds it
-case03	174,052	387	allow-list	scripts/readme_values_allow/case03.txt	line 153	allowed	data fact of the cited paper text extraction (174,052 characters in total); no committed table holds it
-case03	21	388	allow-list	scripts/readme_values_allow/case03.txt	line 154	allowed	citation: Econometric Theory volume 21
-case03	6	388	allow-list	scripts/readme_values_allow/case03.txt	line 155	allowed	citation: issue 21(6)
-case03	2005	388	allow-list	scripts/readme_values_allow/case03.txt	line 156	allowed	citation year
-case03	1130	388	allow-list	scripts/readme_values_allow/case03.txt	line 157	allowed	citation page number
-case03	1164	388	allow-list	scripts/readme_values_allow/case03.txt	line 158	allowed	citation page number
-case03	69	389	allow-list	scripts/readme_values_allow/case03.txt	line 159	allowed	citation: Management Science volume 69
-case03	12	389	allow-list	scripts/readme_values_allow/case03.txt	line 160	allowed	citation: issue 69(12)
-case03	2023	389	allow-list	scripts/readme_values_allow/case03.txt	line 161	allowed	citation year
-case03	7784	389	allow-list	scripts/readme_values_allow/case03.txt	line 162	allowed	citation page number
-case03	7798	389	allow-list	scripts/readme_values_allow/case03.txt	line 163	allowed	citation page number
-case03	25576	389	allow-list	scripts/readme_values_allow/case03.txt	line 164	allowed	citation identifier: NBER working paper 25576
-case03	2019	389	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
-case03	14%	389	allow-list	scripts/readme_values_allow/case03.txt	line 165	allowed	figure reported by the cited paper (a 14% reduction in peak-hour consumption)
-case03	10.25832	390	allow-list	scripts/readme_values_allow/case03.txt	line 139	allowed	citation identifier: DOI prefix of the OPSD package
-case03	300	391	allow-list	scripts/readme_values_allow/case03.txt	line 166	allowed	citation: PMLR volume 300
-case03	2422	391	allow-list	scripts/readme_values_allow/case03.txt	line 167	allowed	citation page number
-case03	2430	391	allow-list	scripts/readme_values_allow/case03.txt	line 168	allowed	citation page number
+case03	2017	175	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
+case03	2018	175	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	0.5	175	csv-cell	results/case03/oc_robustness.csv	row 145 column rejection	matched	0.475
+case03	1.1	175	csv-cell	results/case03/oc_robustness.csv	row 145 column rejection_mc_se	matched	0.01116635572
+case03	2017	177	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
+case03	2017	177	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
+case03	2018	177	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	2018	177	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	5.2%	179	results-column	results/case03/oc_effect.csv	row 5643 column rejection	matched	0.052
+case03	5.6%	179	results-column	results/case03/oc_effect.csv	row 3849 column rejection	matched	0.0555
+case03	4.5%	179	results-column	results/case03/oc_effect.csv	row 6445 column rejection	matched	0.0445
+case03	5.8%	179	results-column	results/case03/oc_effect.csv	row 4497 column rejection	matched	0.0575
+case03	4.9%	179	results-column	results/case03/oc_effect.csv	row 4335 column rejection	matched	0.049
+case03	4.3%	179	results-column	results/case03/oc_effect.csv	row 5959 column rejection	matched	0.0425
+case03	24	180	csv-cell	results/case03/oc_effect.csv	row 5823 column L	matched	24
+case03	55.2%	180	allow-list	scripts/readme_values_allow/case03.txt	line 38	allowed	value held by results/case03/oc_robustness.csv data row 418 (series opsd_2017, E-A, iid_welch, L=24, unadjusted, w=0), column rejection = 0.552; the checker finds no table-level evidence for this cell
+case03	67.2%	180	results-column	results/case03/oc_effect.csv	row 6106 column continue	matched	0.6725
+case03	53.7%	180	allow-list	scripts/readme_values_allow/case03.txt	line 39	allowed	value held by results/case03/oc_robustness.csv data row 880 (series opsd_2018, E-A, iid_welch, L=24, unadjusted, w=0), column rejection = 0.5365 (half-up); the checker finds no table-level evidence for this cell
+case03	70.0%	180	results-column	results/case03/oc_effect.csv	row 4428 column continue	matched	0.7
+case03	53.5%	180	csv-cell	results/case03/oc_effect.csv	row 5823 column rejection	matched	0.535
+case03	65.6%	180	results-column	results/case03/oc_effect.csv	row 6102 column continue	matched	0.656
+case03	0	182	csv-cell	results/case03/oc_effect.csv	row 33 column coverage_p_exact	matched	0
+case03	2,000	182	csv-cell	results/case03/oc_aa.csv	row 317 column B	matched	2000
+case03	2017	184	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
+case03	2018	184	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	94.2%	184	csv-cell	results/case03/oc_effect.csv	row 5670 column continue	matched	0.942
+case03	2017	184	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
+case03	12	184	csv-cell	results/case03/oc_effect.csv	row 5670 column L	matched	12
+case03	0.5	184	csv-cell	results/case03/oc_robustness.csv	row 354 column coverage_q_bh	matched	0.5277084706
+case03	95.6%	184	csv-cell	results/case03/oc_robustness.csv	row 354 column coverage	matched	0.9555
+case03	2017	184	json-key	results/case03/oc_meta.json	key settings.robustness_years[0]	matched	2017
+case03	6	184	csv-cell	results/case03/oc_robustness.csv	row 265 column L	matched	6
+case03	2018	184	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	1	184	csv-cell	results/case03/oc_robustness.csv	row 354 column k	matched	1
+case03	0.5	184	csv-cell	results/case03/oc_robustness.csv	row 265 column coverage_q_bh	matched	0.5277084706
+case03	94.1%	185	csv-cell	results/case03/oc_robustness.csv	row 1052 column coverage	matched	0.941
+case03	4	185	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] adjusted outcome, offsets 1 to 6 hours after the switch; epoc
+case03	0.5	185	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] adjusted outcome, offsets 1 to 6 hours after the switch; epoc
+case03	95.8%	185	csv-cell	results/case03/oc_effect.csv	row 1421 column rejection	matched	0.958
+case03	1	185	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] adjusted outcome, offsets 1 to 6 hours after the switch; epoc
+case03	0.5	185	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] adjusted outcome, offsets 1 to 6 hours after the switch; epoc
+case03	2,000	191	csv-cell	results/case03/oc_aa.csv	row 31 column B	matched	2000
+case03	0.49	191	csv-cell	results/case03/oc_aa.csv	row 80 column coverage_mc_se	matched	0.004919298731
+case03	5%	191	csv-cell	results/case03/oc_aa.csv	row 80 column rejection	matched	0.051
+case03	95%	191	csv-cell	results/case03/oc_aa.csv	row 80 column coverage_q_bh	matched	0.9486584043
+case03	2019	191	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	95%	194	csv-cell	results/case03/oc_robustness.csv	row 572 column coverage	matched	0.9455
+case03	5%	194	csv-cell	results/case03/oc_robustness.csv	row 572 column rejection	matched	0.0545
+case03	3.0	194	allow-list	scripts/readme_values_allow/case03.txt	line 40	allowed	config.yaml key operating_characteristics.flag_mc_se (3.0)
+case03	1,458	198	csv-cell	results/case03/oc_aa.csv	row 247 column epochs	matched	1458
+case03	0.0%	198	csv-cell	results/case03/oc_aa.csv	row 247 column excluded_share	matched	0
+case03	2,000	198	csv-cell	results/case03/oc_aa.csv	row 2 column B	matched	2000
+case03	0	202	results-column	results/case03/oc_effect.csv	row 3890 column w	matched	0
+case03	44.4%	202	results-column	results/case03/oc_effect.csv	row 3953 column ship	matched	0.444
+case03	1.1	202	results-column	results/case03/oc_effect.csv	row 3953 column ship_mc_se	matched	0.0111099955
+case03	0.0%	202	results-column	results/case03/oc_effect.csv	row 3890 column coverage_p_exact	matched	0
+case03	0.0	202	results-column	results/case03/oc_effect.csv	row 3953 column hold_mc_se	matched	0
+case03	55.6%	202	results-column	results/case03/oc_effect.csv	row 3953 column continue	matched	0.556
+case03	1.1	202	results-column	results/case03/oc_effect.csv	row 3953 column continue_mc_se	matched	0.0111099955
+case03	4	203	results-column	results/case03/oc_effect.csv	row 3965 column w	matched	4
+case03	15.7%	203	results-column	results/case03/oc_effect.csv	row 3965 column ship	matched	0.1565
+case03	0.8	203	results-column	results/case03/oc_effect.csv	row 3965 column ship_mc_se	matched	0.008124276891
+case03	0.1%	203	csv-cell	results/case03/oc_aa.csv	row 52 column bias_mc_se	matched	0.1085373873
+case03	0.1	203	csv-cell	results/case03/oc_effect.csv	row 1264 column continue_mc_se	matched	0.0007067531394
+case03	84.3%	203	results-column	results/case03/oc_effect.csv	row 3965 column continue	matched	0.8425
+case03	0.8	203	results-column	results/case03/oc_effect.csv	row 3965 column continue_mc_se	matched	0.008145359108
+case03	0	205	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 7 output 0 line 2	matched	ABF_VALUE E-A iid_welch adjusted w=0 estimate=-0.0138311055 lower=-0.01735826694 upper=-0.
+case03	−0.0103	205	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 7 output 0 line 2	matched	ABF_VALUE E-A iid_welch adjusted w=0 estimate=-0.0138311055 lower=-0.01735826694 upper=-0.
+case03	−0.00528	205	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 9 output 0 line 8	matched	ABF_VALUE E-B jackknife adjusted w=0 estimate=-0.0138311055 lower=-0.02238484935 upper=-0.
+case03	−0.00501	205	csv-cell	results/case03/oc_effect.csv	row 4785 column truth	matched	-0.005014821613
+case03	6	205	csv-cell	results/case03/oc_effect.csv	row 4186 column L	matched	6
+case03	4	205	csv-cell	results/case03/oc_truths.csv	row 1403 column k	matched	4
+case03	5%	205	csv-cell	results/case03/oc_truths.csv	row 1403 column delta	matched	0.05
+case03	1	205	csv-cell	results/case03/oc_truths.csv	row 1403 column rho	matched	1
+case03	−2.64e-04	205	csv-cell	results/case03/oc_truths.csv	row 1403 column truth	matched	-0.0002639644177
+case03	4	205	csv-cell	results/case03/oc_effect.csv	row 585 column k	matched	4
+case03	1.62e-04	205	csv-cell	results/case03/oc_effect.csv	row 585 column truth	matched	0.0001623188224
+case03	0	205	csv-cell	results/case03/oc_effect.csv	row 585 column w	matched	0
+case03	56.7%	205	csv-cell	results/case03/oc_effect.csv	row 4173 column ship	matched	0.5665
+case03	0	205	csv-cell	results/case03/oc_effect.csv	row 5360 column w	matched	0
+case03	1.1	205	csv-cell	results/case03/oc_effect.csv	row 4173 column ship_mc_se	matched	0.01108101417
+case03	0.15%	205	csv-cell	results/case03/oc_effect.csv	row 1296 column ship	matched	0.151
+case03	4	205	csv-cell	results/case03/oc_effect.csv	row 5360 column k	matched	4
+case03	0.09	205	csv-cell	results/case03/oc_effect.csv	row 1296 column hold_mc_se	matched	0.000865375641
+case03	2,000	205	csv-cell	results/case03/oc_effect.csv	row 5360 column B	matched	2000
+case03	4	207	csv-cell	results/case03/oc_effect.csv	row 3965 column k	matched	4
+case03	15.7%	207	csv-cell	results/case03/oc_effect.csv	row 3965 column ship	matched	0.1565
+case03	49.8%	207	csv-cell	results/case03/oc_effect.csv	row 3965 column rejection	matched	0.4975
+case03	0	207	csv-cell	results/case03/oc_effect.csv	row 3965 column excluded_share	matched	0
+case03	5%	207	csv-cell	results/case03/oc_effect.csv	row 3965 column coverage_p_exact	matched	0.05113090717
+case03	0	207	allow-list	scripts/readme_values_allow/case03.txt	line 44	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	44.4%	207	csv-cell	results/case03/oc_effect.csv	row 3953 column ship	matched	0.444
+case03	0.00855	207	csv-cell	results/case03/oc_effect.csv	row 3737 column mean_half_width	matched	0.008552020741
+case03	0.00996	207	csv-cell	results/case03/oc_effect.csv	row 2135 column mean_half_width	matched	0.009955690325
+case03	4	207	allow-list	scripts/readme_values_allow/case03.txt	line 41	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	94.5%	211	csv-cell	results/case03/oc_effect.csv	row 3434 column coverage	matched	0.945
+case03	0.5	211	csv-cell	results/case03/oc_effect.csv	row 3434 column coverage_q_bh	matched	0.4936255153
+case03	364.1	211	csv-cell	results/case03/oc_effect.csv	row 3433 column mean_qualifying_first	matched	364.129
+case03	364.4	211	csv-cell	results/case03/oc_effect.csv	row 3433 column mean_qualifying_second	matched	364.3615
+case03	95.0%	212	csv-cell	results/case03/oc_robustness.csv	row 724 column coverage	matched	0.95
+case03	0.5	212	csv-cell	results/case03/oc_robustness.csv	row 724 column coverage_mc_se	matched	0.004873397172
+case03	364.1	212	csv-cell	results/case03/oc_robustness.csv	row 724 column mean_qualifying_first	matched	364.1055
+case03	364.4	212	csv-cell	results/case03/oc_robustness.csv	row 724 column mean_qualifying_second	matched	364.3615
+case03	96.5%	213	allow-list	scripts/readme_values_allow/case03.txt	line 45	allowed	value held by results/case03/oc_effect.csv data row 3978 (JOINT, primary, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=0), column coverage; the checker finds no table-level evidence for this cell
+case03	0.4	213	csv-cell	results/case03/oc_effect.csv	row 1371 column rejection_mc_se	matched	0.004109440351
+case03	3.0	213	allow-list	scripts/readme_values_allow/case03.txt	line 46	allowed	config.yaml key operating_characteristics.flag_mc_se (3.0)
+case03	95%	213	allow-list	scripts/readme_values_allow/case03.txt	line 47	allowed	nominal coverage level 95% (design level)
+case03	18	216	allow-list	scripts/readme_values_allow/case03.txt	line 48	allowed	count of items in the document: 18 band rows = P2 1 + P3 2 + P4 3 + P5 6 + P6 3 + P7 1 + P8 2
+case03	18	216	allow-list	scripts/readme_values_allow/case03.txt	line 48	allowed	count of items in the document: 18 band rows = P2 1 + P3 2 + P4 3 + P5 6 + P6 3 + P7 1 + P8 2
+case03	18	218	allow-list	scripts/readme_values_allow/case03.txt	line 49	allowed	count of items in the document: 18 band rows and 18 hits (1 + 2 + 3 + 6 + 3 + 1 + 2 = 18)
+case03	18	218	allow-list	scripts/readme_values_allow/case03.txt	line 49	allowed	count of items in the document: 18 band rows and 18 hits (1 + 2 + 3 + 6 + 3 + 1 + 2 = 18)
+case03	0	218	allow-list	scripts/readme_values_allow/case03.txt	line 50	allowed	count in the document: 0 misses = 18 band rows - 18 hits
+case03	68286236	218	allow-list	scripts/readme_values_allow/case03.txt	line 51	allowed	commit hash fragment: the record commit c68286236ac5 (git log lists it as c682862, "Case 03: record operating-characteristic tables"), an identifier, not a data value
+case03	1	222	results-column	results/case03/oc_effect.csv	row 2174 column coverage_p_exact	matched	0.005522992809
+case03	2	222	results-column	results/case03/oc_effect.csv	row 6452 column coverage_p_exact	matched	0.01583767045
+case03	1	223	results-column	results/case03/oc_effect.csv	row 1093 column continue	matched	0.0055
+case03	3.5%	223	results-column	results/case03/oc_effect.csv	row 3042 column coverage_p_exact	matched	0.03523407703
+case03	6.5%	223	csv-cell	results/case03/oc_robustness.csv	row 420 column hold	matched	0.0645
+case03	5.4%	223	results-column	results/case03/oc_effect.csv	row 5833 column rejection	matched	0.0545
+case03	0.5	223	csv-cell	results/case03/oc_robustness.csv	row 420 column rejection_mc_se	matched	0.005053909378
+case03	24	224	results-column	results/case03/oc_effect.csv	row 6090 column L	matched	24
+case03	25%	224	results-column	results/case03/oc_effect.csv	row 2795 column rejection	matched	0.247
+case03	10%	224	results-column	results/case03/oc_effect.csv	row 2776 column coverage_p_exact	matched	0.1006752386
+case03	53.0%	224	results-column	results/case03/oc_effect.csv	row 6090 column rejection	matched	0.53
+case03	1.1	224	csv-cell	results/case03/oc_aa.csv	row 463 column rejection_mc_se	matched	0.01116086354
+case03	0	225	results-column	results/case03/oc_effect.csv	row 5759 column coverage_p_exact	matched	0.003393149183
+case03	6	225	results-column	results/case03/oc_effect.csv	row 5770 column rejection	matched	0.0645
+case03	12	225	results-column	results/case03/oc_effect.csv	row 5642 column rejection	matched	0.115
+case03	24	225	results-column	results/case03/oc_effect.csv	row 5770 column L	matched	24
+case03	93%	225	results-column	results/case03/oc_effect.csv	row 982 column rejection	matched	0.929
+case03	97%	225	results-column	results/case03/oc_effect.csv	row 2120 column rejection	matched	0.969
+case03	95.9%	225	results-column	results/case03/oc_effect.csv	row 37 column coverage_p_exact	matched	0.9591035699
+case03	95.4%	225	results-column	results/case03/oc_effect.csv	row 1706 column rejection	matched	0.9545
+case03	96.1%	225	results-column	results/case03/oc_effect.csv	row 4320 column continue	matched	0.9605
+case03	0.4	225	csv-cell	results/case03/oc_effect.csv	row 5770 column ship_mc_se	matched	0.003558370414
+case03	0.5	225	results-column	results/case03/oc_effect.csv	row 5770 column coverage_mc_se	matched	0.004850244839
+case03	0.4	225	results-column	results/case03/oc_effect.csv	row 5905 column coverage_mc_se	matched	0.004433903472
+case03	0	226	results-column	results/case03/oc_effect.csv	row 65 column coverage	matched	0
+case03	6	226	allow-list	scripts/readme_values_allow/case03.txt	line 52	allowed	config.yaml grid.L value (L = 6, 12, 24 of prediction P5)
+case03	12	226	csv-cell	results/case03/oc_effect.csv	row 5720 column rejection	matched	0.125
+case03	24	226	results-column	results/case03/oc_effect.csv	row 5720 column L	matched	24
+case03	87%	226	results-column	results/case03/oc_effect.csv	row 7099 column coverage	matched	0.865
+case03	92%	226	results-column	results/case03/oc_effect.csv	row 3855 column coverage	matched	0.918
+case03	89.9%	226	results-column	results/case03/oc_effect.csv	row 6613 column coverage	matched	0.8985
+case03	89.2%	226	results-column	results/case03/oc_effect.csv	row 3851 column coverage	matched	0.8915
+case03	89.5%	226	results-column	results/case03/oc_effect.csv	row 5799 column coverage	matched	0.895
+case03	0.7	226	csv-cell	results/case03/oc_effect.csv	row 5720 column rejection_mc_se	matched	0.007395099729
+case03	0.7	226	results-column	results/case03/oc_effect.csv	row 5720 column rejection_mc_se	matched	0.007395099729
+case03	0.7	226	results-column	results/case03/oc_effect.csv	row 5637 column coverage	matched	0.653
+case03	90.5%	227	csv-cell	results/case03/oc_effect.csv	row 6070 column rejection	matched	0.905
+case03	94.5%	227	results-column	results/case03/oc_effect.csv	row 4395 column rejection	matched	0.945
+case03	93.7%	227	results-column	results/case03/oc_effect.csv	row 5728 column continue	matched	0.9365
+case03	92.7%	227	results-column	results/case03/oc_effect.csv	row 4254 column continue	matched	0.9265
+case03	93.5%	227	results-column	results/case03/oc_effect.csv	row 6070 column coverage	matched	0.9345
+case03	0.5	227	csv-cell	results/case03/oc_effect.csv	row 6070 column rho	matched	0.5
+case03	0.6	227	results-column	results/case03/oc_effect.csv	row 6070 column coverage_mc_se	matched	0.005532167297
+case03	0.6	227	results-column	results/case03/oc_effect.csv	row 6070 column coverage_mc_se	matched	0.005532167297
+case03	6	228	results-column	results/case03/oc_effect.csv	row 3952 column L	matched	6
+case03	4	228	results-column	results/case03/oc_effect.csv	row 2613 column coverage_p_exact	matched	0.03523407703
+case03	0.5	228	csv-cell	results/case03/oc_effect.csv	row 3952 column rho	matched	0.5
+case03	2%	228	results-column	results/case03/oc_effect.csv	row 751 column continue	matched	0.023
+case03	0	228	csv-cell	results/case03/oc_effect.csv	row 3952 column bias	matched	-0.002818585616
+case03	+0.20	228	results-column	results/case03/oc_effect.csv	row 5671 column coverage_p_exact	matched	0.1993548904
+case03	+0.40	228	results-column	results/case03/oc_effect.csv	row 5609 column coverage_p_exact	matched	0.004012119549
+case03	2.58	228	allow-list	scripts/readme_values_allow/case03.txt	line 53	allowed	z-multiplier of prediction P6 (2.58 MC SE band), a design constant stated in the prediction text of README section Eight predictions (99% two-sided normal point 2.5758 rounded)
+case03	0.281	228	results-column	results/case03/oc_effect.csv	row 1589 column coverage_p_exact	matched	0.2811382192
+case03	0.00949	228	allow-list	scripts/readme_values_allow/case03.txt	line 55	allowed	derived MC SE of the ratio: bias_mc_se divided by the absolute truth, 9.510390905e-05 / 0.01001652855 = 0.0094947, results/case03/oc_effect.csv data row 3952 (E-B, committed cell, w=0); no cell holds it
+case03	−0.00282	228	allow-list	scripts/readme_values_allow/case03.txt	line 54	allowed	value held by results/case03/oc_effect.csv data row 3952 (E-B, jackknife, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=0), column bias; the checker finds no table-level evidence for this cell
+case03	9.51e-05	228	csv-cell	results/case03/oc_effect.csv	row 3952 column bias_mc_se	matched	9.510390905e-05
+case03	29.6	228	allow-list	scripts/readme_values_allow/case03.txt	line 56	allowed	derived ratio |bias| / bias_mc_se = 29.6369 from oc_effect.csv data row 3952 (E-B, w=0, committed cell); no cell holds it
+case03	4	229	results-column	results/case03/oc_effect.csv	row 5091 column continue	matched	0.0375
+case03	2.58	229	allow-list	scripts/readme_values_allow/case03.txt	line 57	allowed	z-multiplier of prediction P6 (2.58 MC SE band), a design constant stated in the prediction text of README section Eight predictions
+case03	1.01e-04	229	allow-list	scripts/readme_values_allow/case03.txt	line 58	allowed	value held by results/case03/oc_effect.csv data row 3964 (E-B, jackknife, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=4), column bias; the checker finds no table-level evidence for this cell
+case03	1.10e-04	229	allow-list	scripts/readme_values_allow/case03.txt	line 59	allowed	value held by results/case03/oc_effect.csv data row 3964 (E-B, jackknife, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=4), column bias_mc_se; the checker finds no table-level evidence for this cell
+case03	0.918	229	results-column	results/case03/oc_effect.csv	row 3390 column continue	matched	0.9175
+case03	135	230	allow-list	scripts/readme_values_allow/case03.txt	line 60	allowed	derived count of effect cells with k <= L: grid.L x grid.k pairs with k <= L (15) x grid.delta (3) x grid.rho (3) = 135; oc_effect.csv holds 135 E-E-period bound rows per outcome (extension False), recounted
+case03	94.0%	230	results-column	results/case03/oc_effect.csv	row 6472 column continue	matched	0.9395
+case03	95%	230	csv-cell	results/case03/oc_effect.csv	row 6148 column coverage	matched	0.9495
+case03	135	230	allow-list	scripts/readme_values_allow/case03.txt	line 60	allowed	derived count of effect cells with k <= L: grid.L x grid.k pairs with k <= L (15) x grid.delta (3) x grid.rho (3) = 135; oc_effect.csv holds 135 E-E-period bound rows per outcome (extension False), recounted
+case03	135	230	allow-list	scripts/readme_values_allow/case03.txt	line 60	allowed	derived count of effect cells with k <= L: grid.L x grid.k pairs with k <= L (15) x grid.delta (3) x grid.rho (3) = 135; oc_effect.csv holds 135 E-E-period bound rows per outcome (extension False), recounted
+case03	95.0%	230	results-column	results/case03/oc_effect.csv	row 6148 column coverage	matched	0.9495
+case03	135	230	allow-list	scripts/readme_values_allow/case03.txt	line 60	allowed	derived count of effect cells with k <= L: grid.L x grid.k pairs with k <= L (15) x grid.delta (3) x grid.rho (3) = 135; oc_effect.csv holds 135 E-E-period bound rows per outcome (extension False), recounted
+case03	0.4	230	results-column	results/case03/oc_effect.csv	row 604 column rejection_mc_se	matched	0.003524893615
+case03	6	231	results-column	results/case03/oc_effect.csv	row 3467 column L	matched	6
+case03	81	231	results-column	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
+case03	93%	231	csv-cell	results/case03/oc_effect.csv	row 3467 column coverage	matched	0.93
+case03	95%	231	results-column	results/case03/oc_effect.csv	row 3791 column continue	matched	0.9475
+case03	81	231	results-column	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
+case03	81	231	csv-cell	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
+case03	0.4	231	results-column	results/case03/oc_effect.csv	row 6053 column rejection_mc_se	matched	0.003994433627
+case03	81	231	csv-cell	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
+case03	81	231	results-column	results/case03/oc_effect.csv	row 3467 column rejection	matched	0.8105
+case03	0.4	231	results-column	results/case03/oc_effect.csv	row 6053 column rejection_mc_se	matched	0.003994433627
+case03	0	233	allow-list	scripts/readme_values_allow/case03.txt	line 61	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	4	233	allow-list	scripts/readme_values_allow/case03.txt	line 62	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	0	238	allow-list	scripts/readme_values_allow/case03.txt	line 63	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	4	238	allow-list	scripts/readme_values_allow/case03.txt	line 64	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	6	240	allow-list	scripts/readme_values_allow/case03.txt	line 65	allowed	config.yaml key committed_cell.L (6)
+case03	4	240	allow-list	scripts/readme_values_allow/case03.txt	line 66	allowed	config.yaml key committed_cell.k (4)
+case03	40.1%	244	results-column	results/case03/oc_aa.csv	row 218 column rejection	matched	0.401
+case03	1.1	244	results-column	results/case03/oc_aa.csv	row 218 column rejection_mc_se	matched	0.01095899174
+case03	59.9%	244	results-column	results/case03/oc_aa.csv	row 218 column coverage	matched	0.599
+case03	1.1	244	results-column	results/case03/oc_aa.csv	row 218 column coverage_mc_se	matched	0.01095899174
+case03	0	245	results-column	results/case03/oc_aa.csv	row 219 column k	matched	0
+case03	4.2%	245	results-column	results/case03/oc_aa.csv	row 219 column rejection	matched	0.0415
+case03	0.4	245	results-column	results/case03/oc_aa.csv	row 219 column rejection_mc_se	matched	0.004459694496
+case03	95.9%	245	results-column	results/case03/oc_aa.csv	row 219 column coverage	matched	0.9585
+case03	0.4	245	results-column	results/case03/oc_aa.csv	row 219 column coverage_mc_se	matched	0.004459694496
+case03	4	246	results-column	results/case03/oc_aa.csv	row 231 column w	matched	4
+case03	4.1%	246	results-column	results/case03/oc_aa.csv	row 231 column rejection	matched	0.0405
+case03	0.4	246	results-column	results/case03/oc_aa.csv	row 231 column rejection_mc_se	matched	0.004407933189
+case03	96.0%	246	results-column	results/case03/oc_aa.csv	row 231 column coverage	matched	0.9595
+case03	0.4	246	results-column	results/case03/oc_aa.csv	row 231 column coverage_mc_se	matched	0.004407933189
+case03	0	247	results-column	results/case03/oc_aa.csv	row 220 column k	matched	0
+case03	4.1%	247	results-column	results/case03/oc_aa.csv	row 220 column rejection	matched	0.0405
+case03	0.4	247	results-column	results/case03/oc_aa.csv	row 220 column rejection_mc_se	matched	0.004407933189
+case03	96.0%	247	results-column	results/case03/oc_aa.csv	row 220 column coverage	matched	0.9595
+case03	0.4	247	results-column	results/case03/oc_aa.csv	row 220 column coverage_mc_se	matched	0.004407933189
+case03	0	248	results-column	results/case03/oc_aa.csv	row 221 column k	matched	0
+case03	10.2%	248	results-column	results/case03/oc_aa.csv	row 221 column rejection	matched	0.1015
+case03	0.7	248	results-column	results/case03/oc_aa.csv	row 221 column rejection_mc_se	matched	0.006752693907
+case03	89.9%	248	results-column	results/case03/oc_aa.csv	row 221 column coverage	matched	0.8985
+case03	0.7	248	results-column	results/case03/oc_aa.csv	row 221 column coverage_mc_se	matched	0.006752693907
+case03	0	249	results-column	results/case03/oc_aa.csv	row 222 column k	matched	0
+case03	6.4%	249	results-column	results/case03/oc_aa.csv	row 222 column rejection	matched	0.0635
+case03	0.5	249	results-column	results/case03/oc_aa.csv	row 222 column rejection_mc_se	matched	0.005452877681
+case03	93.7%	249	results-column	results/case03/oc_aa.csv	row 222 column coverage	matched	0.9365
+case03	0.5	249	results-column	results/case03/oc_aa.csv	row 222 column coverage_mc_se	matched	0.005452877681
+case03	3.7%	250	results-column	results/case03/oc_aa.csv	row 235 column rejection	matched	0.037
+case03	0.4	250	results-column	results/case03/oc_aa.csv	row 235 column rejection_mc_se	matched	0.004220841148
+case03	96.3%	250	results-column	results/case03/oc_aa.csv	row 235 column coverage	matched	0.963
+case03	0.4	250	results-column	results/case03/oc_aa.csv	row 235 column coverage_mc_se	matched	0.004220841148
+case03	48.2%	251	results-column	results/case03/oc_aa.csv	row 259 column rejection	matched	0.4815
+case03	1.1	251	results-column	results/case03/oc_aa.csv	row 259 column rejection_mc_se	matched	0.01117268432
+case03	51.9%	251	results-column	results/case03/oc_aa.csv	row 259 column coverage	matched	0.5185
+case03	1.1	251	results-column	results/case03/oc_aa.csv	row 259 column coverage_mc_se	matched	0.01117268432
+case03	4.5%	252	results-column	results/case03/oc_aa.csv	row 175 column rejection	matched	0.0445
+case03	0.5	252	results-column	results/case03/oc_aa.csv	row 175 column rejection_mc_se	matched	0.004610843198
+case03	95.6%	252	results-column	results/case03/oc_aa.csv	row 175 column coverage	matched	0.9555
+case03	0.5	252	results-column	results/case03/oc_aa.csv	row 175 column coverage_mc_se	matched	0.004610843198
+case03	0	254	allow-list	scripts/readme_values_allow/case03.txt	line 67	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	5%	254	allow-list	scripts/readme_values_allow/case03.txt	line 68	allowed	nominal two-sided test level 5% (design level)
+case03	−0.0100	254	csv-cell	results/case03/oc_effect.csv	row 128 column truth	matched	-0.01003966535
+case03	0	256	allow-list	scripts/readme_values_allow/case03.txt	line 69	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (table header w = 0)
+case03	−0.0100	258	results-column	results/case03/oc_effect.csv	row 3952 column truth	matched	-0.01001652855
+case03	0	258	allow-list	scripts/readme_values_allow/case03.txt	line 70	allowed	value held by results/case03/oc_truths.csv data row 1318 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-A), column gap = 0; the checker finds no table-level evidence for this cell
+case03	−0.00282	258	results-column	results/case03/oc_effect.csv	row 3952 column bias	matched	-0.002818585616
+case03	9.51e-05	258	results-column	results/case03/oc_effect.csv	row 3952 column bias_mc_se	matched	9.510390905e-05
+case03	47.9%	258	results-column	results/case03/oc_effect.csv	row 3952 column coverage	matched	0.479
+case03	1.1	258	results-column	results/case03/oc_effect.csv	row 3952 column coverage_mc_se	matched	0.01117047448
+case03	0.00353	258	results-column	results/case03/oc_effect.csv	row 3952 column mean_half_width	matched	0.003527948519
+case03	98.3%	258	results-column	results/case03/oc_effect.csv	row 3952 column rejection	matched	0.9825
+case03	0.3	258	results-column	results/case03/oc_effect.csv	row 3952 column rejection_mc_se	matched	0.002932042803
+case03	−0.0100	259	results-column	results/case03/oc_effect.csv	row 3953 column truth	matched	-0.01001652855
+case03	0	259	allow-list	scripts/readme_values_allow/case03.txt	line 71	allowed	value held by results/case03/oc_truths.csv data row 1315 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-B), column gap = 0; the checker finds no table-level evidence for this cell
+case03	−0.00282	259	results-column	results/case03/oc_effect.csv	row 3953 column bias	matched	-0.002818585616
+case03	9.51e-05	259	results-column	results/case03/oc_effect.csv	row 3953 column bias_mc_se	matched	9.510390905e-05
+case03	90.6%	259	results-column	results/case03/oc_effect.csv	row 3953 column coverage	matched	0.9055
+case03	0.7	259	results-column	results/case03/oc_effect.csv	row 3953 column coverage_mc_se	matched	0.00654101483
+case03	0.00855	259	results-column	results/case03/oc_effect.csv	row 3953 column mean_half_width	matched	0.008553747349
+case03	84.6%	259	results-column	results/case03/oc_effect.csv	row 3953 column rejection	matched	0.8455
+case03	0.8	259	results-column	results/case03/oc_effect.csv	row 3953 column rejection_mc_se	matched	0.008081761875
+case03	−0.0100	260	results-column	results/case03/oc_effect.csv	row 3954 column truth	matched	-0.01001652855
+case03	0	260	allow-list	scripts/readme_values_allow/case03.txt	line 72	allowed	value held by results/case03/oc_truths.csv data row 1316 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-C), column gap = 0; the checker finds no table-level evidence for this cell
+case03	−0.00282	260	results-column	results/case03/oc_effect.csv	row 3954 column bias	matched	-0.002818585616
+case03	9.51e-05	260	results-column	results/case03/oc_effect.csv	row 3954 column bias_mc_se	matched	9.510390905e-05
+case03	90.9%	260	results-column	results/case03/oc_effect.csv	row 3954 column coverage	matched	0.9085
+case03	0.6	260	results-column	results/case03/oc_effect.csv	row 3954 column coverage_mc_se	matched	0.006447005119
+case03	0.00852	260	results-column	results/case03/oc_effect.csv	row 3954 column mean_half_width	matched	0.008519073652
+case03	85.1%	260	results-column	results/case03/oc_effect.csv	row 3954 column rejection	matched	0.8505
+case03	0.8	260	results-column	results/case03/oc_effect.csv	row 3954 column rejection_mc_se	matched	0.007973385416
+case03	−0.0100	261	results-column	results/case03/oc_effect.csv	row 3955 column truth	matched	-0.01001652855
+case03	0	261	allow-list	scripts/readme_values_allow/case03.txt	line 73	allowed	value held by results/case03/oc_truths.csv data row 1317 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-D), column gap = 0; the checker finds no table-level evidence for this cell
+case03	−0.00282	261	results-column	results/case03/oc_effect.csv	row 3955 column bias	matched	-0.002818585616
+case03	9.51e-05	261	results-column	results/case03/oc_effect.csv	row 3955 column bias_mc_se	matched	9.510390905e-05
+case03	82.7%	261	results-column	results/case03/oc_effect.csv	row 3955 column coverage	matched	0.8265
+case03	0.8	261	results-column	results/case03/oc_effect.csv	row 3955 column coverage_mc_se	matched	0.008467518822
+case03	0.00700	261	results-column	results/case03/oc_effect.csv	row 3955 column mean_half_width	matched	0.006996919184
+case03	91.2%	261	results-column	results/case03/oc_effect.csv	row 3955 column rejection	matched	0.9115
+case03	0.6	261	results-column	results/case03/oc_effect.csv	row 3955 column rejection_mc_se	matched	0.006350895606
+case03	−0.0100	262	results-column	results/case03/oc_effect.csv	row 3956 column truth	matched	-0.01001652855
+case03	0	262	allow-list	scripts/readme_values_allow/case03.txt	line 73	allowed	value held by results/case03/oc_truths.csv data row 1317 (L=6, k=4, w=0, delta=0.02, rho=0.5, estimator E-D), column gap = 0; the checker finds no table-level evidence for this cell
+case03	−0.00282	262	results-column	results/case03/oc_effect.csv	row 3956 column bias	matched	-0.002818585616
+case03	9.51e-05	262	results-column	results/case03/oc_effect.csv	row 3956 column bias_mc_se	matched	9.510390905e-05
+case03	87.4%	262	results-column	results/case03/oc_effect.csv	row 3956 column coverage	matched	0.8735
+case03	0.7	262	results-column	results/case03/oc_effect.csv	row 3956 column coverage_mc_se	matched	0.007432958698
+case03	0.00781	262	results-column	results/case03/oc_effect.csv	row 3956 column mean_half_width	matched	0.007806525809
+case03	87.9%	262	results-column	results/case03/oc_effect.csv	row 3956 column rejection	matched	0.8785
+case03	0.7	262	results-column	results/case03/oc_effect.csv	row 3956 column rejection_mc_se	matched	0.0073054004
+case03	−0.0100	263	results-column	results/case03/oc_effect.csv	row 3483 column truth	matched	-0.01003064584
+case03	−2.95e-08	263	allow-list	scripts/readme_values_allow/case03.txt	line 74	allowed	value held by results/case03/oc_truths.csv data row 1320 (E-E-period, L=6, k=4, w=0, delta=0.02, rho=0.5), column gap = -2.953984075e-08; the checker finds no table-level evidence for this cell
+case03	1.57e-04	263	results-column	results/case03/oc_effect.csv	row 3483 column bias	matched	0.0001570501486
+case03	1.91e-04	263	results-column	results/case03/oc_effect.csv	row 3483 column bias_mc_se	matched	0.0001907332859
+case03	96.3%	263	results-column	results/case03/oc_effect.csv	row 3483 column coverage	matched	0.963
+case03	0.4	263	results-column	results/case03/oc_effect.csv	row 3483 column coverage_mc_se	matched	0.004220841148
+case03	0.0174	263	results-column	results/case03/oc_effect.csv	row 3483 column mean_half_width	matched	0.01737160413
+case03	19.3%	263	results-column	results/case03/oc_effect.csv	row 3483 column rejection	matched	0.193
+case03	0.9	263	results-column	results/case03/oc_effect.csv	row 3483 column rejection_mc_se	matched	0.008824709627
+case03	−0.0100	264	results-column	results/case03/oc_effect.csv	row 3973 column truth	matched	-0.01003800079
+case03	−2.15e-05	264	allow-list	scripts/readme_values_allow/case03.txt	line 75	allowed	value held by results/case03/oc_truths.csv data row 1321 (E-F, L=6, k=4, w=0, delta=0.02, rho=0.5), column gap = -2.147224416e-05; the checker finds no table-level evidence for this cell
+case03	1.49e-04	264	results-column	results/case03/oc_effect.csv	row 3973 column bias	matched	0.0001486737386
+case03	1.41e-04	264	results-column	results/case03/oc_effect.csv	row 3973 column bias_mc_se	matched	0.0001405864618
+case03	52.0%	264	results-column	results/case03/oc_effect.csv	row 3973 column coverage	matched	0.52
+case03	1.1	264	results-column	results/case03/oc_effect.csv	row 3973 column coverage_mc_se	matched	0.01117139204
+case03	0.00437	264	results-column	results/case03/oc_effect.csv	row 3973 column mean_half_width	matched	0.004373125257
+case03	83.0%	264	results-column	results/case03/oc_effect.csv	row 3973 column rejection	matched	0.83
+case03	0.8	264	results-column	results/case03/oc_effect.csv	row 3973 column rejection_mc_se	matched	0.008399404741
+case03	−0.0100	265	results-column	results/case03/oc_effect.csv	row 3974 column truth	matched	-0.01003800079
+case03	−2.15e-05	265	allow-list	scripts/readme_values_allow/case03.txt	line 76	allowed	value held by results/case03/oc_truths.csv data row 1321 (E-F, L=6, k=4, w=0, delta=0.02, rho=0.5), column gap; the checker finds no table-level evidence for this cell
+case03	1.49e-04	265	results-column	results/case03/oc_effect.csv	row 3974 column bias	matched	0.0001486737386
+case03	1.41e-04	265	results-column	results/case03/oc_effect.csv	row 3974 column bias_mc_se	matched	0.0001405864618
+case03	95.6%	265	results-column	results/case03/oc_effect.csv	row 3974 column coverage	matched	0.9555
+case03	0.5	265	results-column	results/case03/oc_effect.csv	row 3974 column coverage_mc_se	matched	0.004610843198
+case03	0.0127	265	results-column	results/case03/oc_effect.csv	row 3974 column mean_half_width	matched	0.01265856921
+case03	33.9%	265	results-column	results/case03/oc_effect.csv	row 3974 column rejection	matched	0.339
+case03	1.1	265	results-column	results/case03/oc_effect.csv	row 3974 column rejection_mc_se	matched	0.01058487128
+case03	200	267	csv-cell	results/case03/oc_aa.csv	row 236 column B	matched	200
+case03	200	267	csv-cell	results/case03/oc_aa.csv	row 236 column B	matched	200
+case03	999	267	json-key	results/case03/oc_meta.json	key settings.resamples	matched	999
+case03	6	267	csv-cell	results/case03/oc_aa.csv	row 236 column L	matched	6
+case03	3.5%	267	csv-cell	results/case03/oc_aa.csv	row 236 column rejection	matched	0.035
+case03	1.3	267	csv-cell	results/case03/oc_aa.csv	row 236 column rejection_mc_se	matched	0.01299519142
+case03	2019	267	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	0.0842	267	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 3	matched	ABF_VALUE residual_sd adjusted=0.08419380507940913 unadjusted=0.18133720557453847
+case03	0.181	267	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 2	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, unadjusted ou
+case03	0	269	allow-list	scripts/readme_values_allow/case03.txt	line 77	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	4	269	allow-list	scripts/readme_values_allow/case03.txt	line 78	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	−0.0101	269	csv-cell	results/case03/oc_truths.csv	row 1331 column truth	matched	-0.01010221219
+case03	−8.57e-05	269	csv-cell	results/case03/oc_truths.csv	row 1331 column gap	matched	-8.568364096e-05
+case03	4	271	allow-list	scripts/readme_values_allow/case03.txt	line 79	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (table header w = 4)
+case03	1.01e-04	273	results-column	results/case03/oc_effect.csv	row 3965 column bias	matched	0.0001011026325
+case03	1.10e-04	273	results-column	results/case03/oc_effect.csv	row 3965 column bias_mc_se	matched	0.0001101432077
+case03	96.0%	273	results-column	results/case03/oc_effect.csv	row 3965 column coverage	matched	0.9595
+case03	0.4	273	results-column	results/case03/oc_effect.csv	row 3965 column coverage_mc_se	matched	0.004407933189
+case03	0.00996	273	results-column	results/case03/oc_effect.csv	row 3965 column mean_half_width	matched	0.009956059201
+case03	49.8%	273	results-column	results/case03/oc_effect.csv	row 3965 column rejection	matched	0.4975
+case03	1.1	273	results-column	results/case03/oc_effect.csv	row 3965 column rejection_mc_se	matched	0.01118020013
+case03	1.01e-04	274	results-column	results/case03/oc_effect.csv	row 3966 column bias	matched	0.0001011026325
+case03	1.10e-04	274	results-column	results/case03/oc_effect.csv	row 3966 column bias_mc_se	matched	0.0001101432077
+case03	95.6%	274	results-column	results/case03/oc_effect.csv	row 3966 column coverage	matched	0.956
+case03	0.5	274	results-column	results/case03/oc_effect.csv	row 3966 column coverage_mc_se	matched	0.004586065852
+case03	0.00992	274	results-column	results/case03/oc_effect.csv	row 3966 column mean_half_width	matched	0.009916049983
+case03	50.7%	274	results-column	results/case03/oc_effect.csv	row 3966 column rejection	matched	0.5065
+case03	1.1	274	results-column	results/case03/oc_effect.csv	row 3966 column rejection_mc_se	matched	0.01117939511
+case03	1.01e-04	275	results-column	results/case03/oc_effect.csv	row 3967 column bias	matched	0.0001011026325
+case03	1.10e-04	275	results-column	results/case03/oc_effect.csv	row 3967 column bias_mc_se	matched	0.0001101432077
+case03	93.7%	275	results-column	results/case03/oc_effect.csv	row 3967 column coverage	matched	0.9365
+case03	0.5	275	results-column	results/case03/oc_effect.csv	row 3967 column coverage_mc_se	matched	0.005452877681
+case03	0.00913	275	results-column	results/case03/oc_effect.csv	row 3967 column mean_half_width	matched	0.009133109434
+case03	56.8%	275	results-column	results/case03/oc_effect.csv	row 3967 column rejection	matched	0.568
+case03	1.1	275	results-column	results/case03/oc_effect.csv	row 3967 column rejection_mc_se	matched	0.01107646153
+case03	1.01e-04	276	results-column	results/case03/oc_effect.csv	row 3968 column bias	matched	0.0001011026325
+case03	1.10e-04	276	results-column	results/case03/oc_effect.csv	row 3968 column bias_mc_se	matched	0.0001101432077
+case03	94.8%	276	results-column	results/case03/oc_effect.csv	row 3968 column coverage	matched	0.948
+case03	0.5	276	results-column	results/case03/oc_effect.csv	row 3968 column coverage_mc_se	matched	0.004964675216
+case03	0.00955	276	results-column	results/case03/oc_effect.csv	row 3968 column mean_half_width	matched	0.00955123881
+case03	53.3%	276	results-column	results/case03/oc_effect.csv	row 3968 column rejection	matched	0.5325
+case03	1.1	276	results-column	results/case03/oc_effect.csv	row 3968 column rejection_mc_se	matched	0.01115669642
+case03	4	278	allow-list	scripts/readme_values_allow/case03.txt	line 42	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	199	283	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.flagged	matched	199
+case03	852	283	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.tests	matched	852
+case03	4	283	allow-list	scripts/readme_values_allow/case03.txt	line 80	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	2019	285	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	510	285	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 4	matched	[L=6 k=4 delta=0.02 rho=0.5] operating-characteristic rows read: oc_aa 510, oc_effect 7148
+case03	852	285	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.tests	matched	852
+case03	10	289	allow-list	scripts/readme_values_allow/case03.txt	line 81	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	289	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	306	289	allow-list	scripts/readme_values_allow/case03.txt	line 82	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	289	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	204	289	allow-list	scripts/readme_values_allow/case03.txt	line 83	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-A, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	289	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	0	290	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	186	290	allow-list	scripts/readme_values_allow/case03.txt	line 84	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	290	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	134	290	allow-list	scripts/readme_values_allow/case03.txt	line 85	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	1	290	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
+case03	43	290	allow-list	scripts/readme_values_allow/case03.txt	line 86	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	2	290	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
+case03	9	290	allow-list	scripts/readme_values_allow/case03.txt	line 87	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	4	290	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
+case03	0	290	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	318	290	allow-list	scripts/readme_values_allow/case03.txt	line 88	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	290	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	204	290	allow-list	scripts/readme_values_allow/case03.txt	line 89	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	1	290	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
+case03	89	290	allow-list	scripts/readme_values_allow/case03.txt	line 90	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	2	290	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
+case03	25	290	allow-list	scripts/readme_values_allow/case03.txt	line 91	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	4	290	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
+case03	0	290	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	0	291	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	189	291	allow-list	scripts/readme_values_allow/case03.txt	line 92	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	291	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	135	291	allow-list	scripts/readme_values_allow/case03.txt	line 93	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	1	291	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
+case03	45	291	allow-list	scripts/readme_values_allow/case03.txt	line 94	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	2	291	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
+case03	9	291	allow-list	scripts/readme_values_allow/case03.txt	line 95	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-C, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	4	291	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
+case03	0	291	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	318	291	allow-list	scripts/readme_values_allow/case03.txt	line 88	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	291	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	204	291	allow-list	scripts/readme_values_allow/case03.txt	line 89	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	1	291	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
+case03	89	291	allow-list	scripts/readme_values_allow/case03.txt	line 90	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	2	291	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
+case03	25	291	allow-list	scripts/readme_values_allow/case03.txt	line 91	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-B, flag_bias=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	4	291	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
+case03	0	291	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	41	292	allow-list	scripts/readme_values_allow/case03.txt	line 96	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	292	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	16	292	allow-list	scripts/readme_values_allow/case03.txt	line 97	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	1	292	csv-cell	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
+case03	11	292	allow-list	scripts/readme_values_allow/case03.txt	line 98	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	2	292	csv-cell	results/case03/oc_aa.csv	row 159 column k	matched	2
+case03	9	292	allow-list	scripts/readme_values_allow/case03.txt	line 99	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	4	292	csv-cell	results/case03/oc_aa.csv	row 159 column L	matched	4
+case03	5	292	allow-list	scripts/readme_values_allow/case03.txt	line 100	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-D, flag_coverage=True, w=4, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	1,283	292	allow-list	scripts/readme_values_allow/case03.txt	line 101	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	292	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	552	292	allow-list	scripts/readme_values_allow/case03.txt	line 102	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	1	292	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
+case03	370	292	allow-list	scripts/readme_values_allow/case03.txt	line 103	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	2	292	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
+case03	244	292	allow-list	scripts/readme_values_allow/case03.txt	line 104	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	4	292	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
+case03	117	292	allow-list	scripts/readme_values_allow/case03.txt	line 105	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_coverage=True, w=4, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	636	292	allow-list	scripts/readme_values_allow/case03.txt	line 106	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	292	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	408	292	allow-list	scripts/readme_values_allow/case03.txt	line 107	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, w=0, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	1	292	results-column	results/case03/oc_aa.csv	row 159 column coverage_q_bh	matched	1
+case03	178	292	allow-list	scripts/readme_values_allow/case03.txt	line 108	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, w=1, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	2	292	results-column	results/case03/oc_aa.csv	row 159 column k	matched	2
+case03	50	292	allow-list	scripts/readme_values_allow/case03.txt	line 109	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-D, flag_bias=True, w=2, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	4	292	results-column	results/case03/oc_aa.csv	row 159 column L	matched	4
+case03	0	292	results-column	results/case03/oc_aa.csv	row 159 column w	matched	0
+case03	0	293	results-column	results/case03/oc_aa.csv	row 218 column coverage_p_exact	matched	0
+case03	6	293	allow-list	scripts/readme_values_allow/case03.txt	line 110	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-E-period, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	293	results-column	results/case03/oc_aa.csv	row 218 column coverage_p_exact	matched	0
+case03	0	293	results-column	results/case03/oc_aa.csv	row 218 column coverage_p_exact	matched	0
+case03	36	294	allow-list	scripts/readme_values_allow/case03.txt	line 111	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	294	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	324	294	allow-list	scripts/readme_values_allow/case03.txt	line 112	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	294	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	0	294	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	0	295	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	0	295	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	54	295	allow-list	scripts/readme_values_allow/case03.txt	line 113	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-G, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	295	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	0	296	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	0	296	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	54	296	allow-list	scripts/readme_values_allow/case03.txt	line 114	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=E-H, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	296	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	25	297	allow-list	scripts/readme_values_allow/case03.txt	line 115	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=JOINT, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	297	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	233	297	allow-list	scripts/readme_values_allow/case03.txt	line 116	allowed	derived count: rows of results/case03/oc_effect.csv with estimator=JOINT, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	297	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	0	297	results-column	results/case03/oc_aa.csv	row 2 column k	matched	0
+case03	199	298	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.flagged	matched	199
+case03	852	298	json-key	results/case03/oc_meta.json	key flags.oc_aa.csv.tests	matched	852
+case03	2.3	298	allow-list	scripts/readme_values_allow/case03.txt	line 117	allowed	value held by results/case03/oc_meta.json flags[oc_aa.csv].expected_false_flags_if_nominal = 2.300226246; the checker finds no table-level evidence for this cell
+case03	2,527	298	allow-list	scripts/readme_values_allow/case03.txt	line 118	allowed	value held by results/case03/oc_meta.json flags[oc_effect.csv].flagged; the checker finds no table-level evidence for this cell
+case03	7,038	298	allow-list	scripts/readme_values_allow/case03.txt	line 119	allowed	value held by results/case03/oc_meta.json flags[oc_effect.csv].tests; the checker finds no table-level evidence for this cell
+case03	19.0	298	json-key	results/case03/oc_meta.json	key flags.oc_effect.csv.expected_false_flags_if_nominal	matched	19.00116469
+case03	6	300	allow-list	scripts/readme_values_allow/case03.txt	line 120	allowed	derived count: rows of results/case03/oc_aa.csv with estimator=E-G, flag_bias=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	0	300	allow-list	scripts/readme_values_allow/case03.txt	line 121	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w (w = 0 in the bias-flag sentence)
+case03	659	301	json-key	results/case03/oc_meta.json	key flags.oc_robustness.csv.flagged	matched	659
+case03	2,412	301	json-key	results/case03/oc_meta.json	key flags.oc_robustness.csv.tests	matched	2412
+case03	6.5	301	json-key	results/case03/oc_meta.json	key flags.oc_robustness.csv.expected_false_flags_if_nominal	matched	6.511908105
+case03	30	301	allow-list	scripts/readme_values_allow/case03.txt	line 122	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	156	301	allow-list	scripts/readme_values_allow/case03.txt	line 123	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	2	301	allow-list	scripts/readme_values_allow/case03.txt	line 124	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-E-period, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	108	301	allow-list	scripts/readme_values_allow/case03.txt	line 125	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	67	301	allow-list	scripts/readme_values_allow/case03.txt	line 126	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=JOINT, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	30	301	allow-list	scripts/readme_values_allow/case03.txt	line 122	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-A, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	156	301	allow-list	scripts/readme_values_allow/case03.txt	line 123	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-D, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	2	301	allow-list	scripts/readme_values_allow/case03.txt	line 124	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-E-period, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	108	301	allow-list	scripts/readme_values_allow/case03.txt	line 125	allowed	derived count: rows of results/case03/oc_robustness.csv with estimator=E-F, flag_coverage=True, all w, recounted from the csv (README section Flags: the counts can be checked row by row); no cell holds it
+case03	4	309	allow-list	scripts/readme_values_allow/case03.txt	line 127	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	8,760	313	allow-list	scripts/readme_values_allow/case03.txt	line 128	allowed	config.yaml key design.hours (8760)
+case03	0	319	allow-list	scripts/readme_values_allow/case03.txt	line 129	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	4	319	allow-list	scripts/readme_values_allow/case03.txt	line 130	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	2019	321	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	4	326	json-key	results/case03/oc_meta.json	key run.units.simulated_L1.jobs	matched	4
+case03	4	326	json-key	results/case03/oc_meta.json	key run.units.simulated_L1.jobs	matched	4
+case03	0	326	allow-list	scripts/readme_values_allow/case03.txt	line 131	allowed	design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+case03	2018	328	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	0.5%	330	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 17 output 0 line 19	matched	[L=6 k=4 delta=0.02 rho=0.5] rule floor F = log(1 - 0.005) = -0.005013; branch on this dra
+case03	0.02	331	allow-list	scripts/readme_values_allow/case03.txt	line 132	allowed	E-D fixed-b constants of the code: the grid start b = 0.02 (_GRID_START in src/abforensics/inference/time_block.py) and the largest shift of the critical value from 1.96 (0.0163 at b = 48/8760 from FIXED_B_COEFFICIENTS in the same file), not table cells
+case03	0.02	331	allow-list	scripts/readme_values_allow/case03.txt	line 132	allowed	E-D fixed-b constants of the code: the grid start b = 0.02 (_GRID_START in src/abforensics/inference/time_block.py) and the largest shift of the critical value from 1.96 (0.0163 at b = 48/8760 from FIXED_B_COEFFICIENTS in the same file), not table cells
+case03	95%	338	allow-list	scripts/readme_values_allow/case03.txt	line 133	allowed	nominal level 95% (design level)
+case03	97.5%	338	allow-list	scripts/readme_values_allow/case03.txt	line 134	allowed	Bonferroni level 97.5% each = 1 - 0.05/2 (design)
+case03	16,001.6	353	json-key	results/case03/oc_meta.json	key run.seconds	matched	16001.6
+case03	4.4	353	allow-list	scripts/readme_values_allow/case03.txt	line 135	allowed	derived: oc_meta.json run.seconds 16001.6 / 3600 = 4.4449 hours, shown to one decimal; no cell holds hours
+case03	4	353	json-key	results/case03/oc_meta.json	key run.jobs	matched	4
+case03	0	354	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 26	matched	ABF_VALUE exit_profile_differs differs=False method=bonferroni critical_value=2.4977054744
+case03	4	354	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 12 output 0 line 26	matched	ABF_VALUE exit_profile_differs differs=False method=bonferroni critical_value=2.4977054744
+case03	2019	354	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	10.25832	369	allow-list	scripts/readme_values_allow/case03.txt	line 136	allowed	citation identifier: DOI prefix 10.25832 of the Open Power System Data package
+case03	2019	369	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	8,760	369	allow-list	scripts/readme_values_allow/case03.txt	line 137	allowed	config.yaml key design.hours (8760)
+case03	2019	369	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	03437691	369	allow-list	scripts/readme_values_allow/case03.txt	line 138	allowed	SHA-256 hex fragment of the downloaded OPSD file (digits inside the hash string), an identifier, not a value
+case03	2018	370	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	2020	371	allow-list	scripts/readme_values_allow/case03.txt	line 139	allowed	citation year (Open Power System Data 2020, version 2020-10-06)
+case03	10.25832	371	allow-list	scripts/readme_values_allow/case03.txt	line 140	allowed	citation identifier: DOI prefix of the OPSD package
+case03	2018	373	json-key	results/case03/oc_meta.json	key settings.robustness_years[1]	matched	2018
+case03	32	375	allow-list	scripts/readme_values_allow/case03.txt	line 141	allowed	seed width: 32-bit random numbers (the seeds in config.yaml key seeds)
+case03	2794105013	375	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 1 output 0 line 2	matched	ABF_VALUE provenance source=opsd case_seed=2794105013 draw_code=75090446a279 record_code=3
+case03	2959726433	375	json-key	results/case03/oc_meta.json	key oc_seed	matched	2959726433
+case03	779691570	375	json-key	results/case03/oc_meta.json	key series_seed.simulated	matched	779691570
+case03	1	379	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] first randomisation points, 1-based hour numbers: [1, 13, 19,
+case03	0.5	379	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 3 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] first randomisation points, 1-based hour numbers: [1, 13, 19,
+case03	2019	379	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	1	379	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	1%	381	csv-cell	results/case03/oc_effect.csv	row 225 column rho	matched	0.5
+case03	2%	381	csv-cell	results/case03/oc_effect.csv	row 5874 column delta	matched	0.02
+case03	5%	381	csv-cell	results/case03/oc_effect.csv	row 225 column delta	matched	0.05
+case03	0	381	csv-cell	results/case03/oc_aa.csv	row 436 column delta	matched	0
+case03	0.5	381	csv-cell	results/case03/oc_effect.csv	row 225 column rho	matched	0.5
+case03	1	381	csv-cell	results/case03/oc_effect.csv	row 5816 column rho	matched	1
+case03	0	381	csv-cell	results/case03/oc_aa.csv	row 436 column delta	matched	0
+case03	69	383	allow-list	scripts/readme_values_allow/case03.txt	line 142	allowed	citation: Management Science volume 69
+case03	12	383	csv-cell	results/case03/oc_aa.csv	row 385 column L	matched	12
+case03	2023	383	allow-list	scripts/readme_values_allow/case03.txt	line 143	allowed	citation year
+case03	14%	383	csv-cell	results/case03/oc_aa.csv	row 385 column rejection_p_exact	matched	0.1404769107
+case03	0.14	383	allow-list	scripts/readme_values_allow/case03.txt	line 144	allowed	figure reported by the cited paper (a 14% reduction) written as delta = 0.14 s; a scale illustration, not an experiment output
+case03	69	390	allow-list	scripts/readme_values_allow/case03.txt	line 145	allowed	citation: Management Science volume 69
+case03	7	390	allow-list	scripts/readme_values_allow/case03.txt	line 146	allowed	citation: issue 69(7)
+case03	2023	390	allow-list	scripts/readme_values_allow/case03.txt	line 147	allowed	citation year
+case03	3759	390	allow-list	scripts/readme_values_allow/case03.txt	line 148	allowed	citation page number
+case03	3777	390	allow-list	scripts/readme_values_allow/case03.txt	line 149	allowed	citation page number
+case03	10.1287	390	allow-list	scripts/readme_values_allow/case03.txt	line 150	allowed	citation identifier: DOI prefix of the journal
+case03	2009	390	allow-list	scripts/readme_values_allow/case03.txt	line 151	allowed	citation identifier: arXiv 2009.00148
+case03	2209.00197	391	allow-list	scripts/readme_values_allow/case03.txt	line 152	allowed	citation identifier: arXiv 2209.00197
+case03	100,000	391	allow-list	scripts/readme_values_allow/case03.txt	line 153	allowed	data fact of the cited paper text extraction (first 100,000 characters read); no committed table holds it
+case03	174,052	391	allow-list	scripts/readme_values_allow/case03.txt	line 154	allowed	data fact of the cited paper text extraction (174,052 characters in total); no committed table holds it
+case03	21	392	allow-list	scripts/readme_values_allow/case03.txt	line 155	allowed	citation: Econometric Theory volume 21
+case03	6	392	allow-list	scripts/readme_values_allow/case03.txt	line 156	allowed	citation: issue 21(6)
+case03	2005	392	allow-list	scripts/readme_values_allow/case03.txt	line 157	allowed	citation year
+case03	1130	392	allow-list	scripts/readme_values_allow/case03.txt	line 158	allowed	citation page number
+case03	1164	392	allow-list	scripts/readme_values_allow/case03.txt	line 159	allowed	citation page number
+case03	69	393	allow-list	scripts/readme_values_allow/case03.txt	line 160	allowed	citation: Management Science volume 69
+case03	12	393	allow-list	scripts/readme_values_allow/case03.txt	line 161	allowed	citation: issue 69(12)
+case03	2023	393	allow-list	scripts/readme_values_allow/case03.txt	line 162	allowed	citation year
+case03	7784	393	allow-list	scripts/readme_values_allow/case03.txt	line 163	allowed	citation page number
+case03	7798	393	allow-list	scripts/readme_values_allow/case03.txt	line 164	allowed	citation page number
+case03	25576	393	allow-list	scripts/readme_values_allow/case03.txt	line 165	allowed	citation identifier: NBER working paper 25576
+case03	2019	393	notebook-output	case_studies/03_when_time_becomes_the_unit/analysis.ipynb	cell 5 output 0 line 1	matched	[L=6 k=4 delta=0.02 rho=0.5] residual SD of the 2019 load with no incentive, adjusted outc
+case03	14%	393	allow-list	scripts/readme_values_allow/case03.txt	line 166	allowed	figure reported by the cited paper (a 14% reduction in peak-hour consumption)
+case03	10.25832	394	allow-list	scripts/readme_values_allow/case03.txt	line 140	allowed	citation identifier: DOI prefix of the OPSD package
+case03	300	395	allow-list	scripts/readme_values_allow/case03.txt	line 167	allowed	citation: PMLR volume 300
+case03	2422	395	allow-list	scripts/readme_values_allow/case03.txt	line 168	allowed	citation page number
+case03	2430	395	allow-list	scripts/readme_values_allow/case03.txt	line 169	allowed	citation page number

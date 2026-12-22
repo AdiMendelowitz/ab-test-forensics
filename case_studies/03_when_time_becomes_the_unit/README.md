@@ -5,7 +5,7 @@
 [Decision memo](decision_memo.md) · [Data contract](data_contract.md) · [Notebook](analysis.ipynb)
 
 > [!IMPORTANT]
-> **Do not ship on this evidence and do not hold. The pre-declared rule, read on E-B at a washout of w = 4 hours, returns continue.** The estimate is −0.0116 (95% interval −0.0215 to −0.0016, log scale), and its upper limit sits above the floor F = −0.00501.
+> **Do not ship on this evidence and do not hold. The pre-declared rule, read on E-B at a washout of w = 4 hours, returns continue.** The estimate is −0.0116 (95% interval −0.0215 to −0.0016, log scale), and its upper limit sits above the floor F = −0.00501. E-B at w = 4 estimates the sustained effect over the retained hours only, the last two of each six-hour epoch, which fall on the same eight UTC clock hours every day.
 >
 > - The first reading, the dashboard comparison of treated and control hours, gave −0.0138 (95% interval −0.0174 to −0.0103), an interval that treats every hour as an independent trial.
 > - Hours in an epoch share one coin, so on real load with no intervention the hour-level test (E-A, unadjusted outcome) rejected a true null in 53.0% of 2,000 draws at L = 24 (MC SE 1.1 points). Without a washout the epoch-level estimate (E-B at w = 0) has bias −0.00282 (MC SE 9.51e-05) against its own truth of −0.0100.
@@ -13,6 +13,10 @@
 
 > [!NOTE]
 > The load is real German 2019 data. The incentive, its effect and its rebound are simulated, and no operator ran this experiment.
+>
+> The design, the estimators and the ship rule were frozen in the specification before any operating-characteristic rate was read (see `PREREGISTRATION.md`). The decision order in the fold below was written after the record run, and the fold says so.
+
+Hours are not independent, and a treated hour leaves a trace in the next ones. A test that randomised by 24-hour block and analysed by hour rejected a true null 53.0% of the time on real load data with no intervention at all. Analyse under the assignment you randomised, with the dependence it creates, and give carryover a washout.
 
 ## The decision
 
@@ -157,7 +161,7 @@ The design check compares the treated share of epochs with one half by an exact 
 
 *Figure 3. Mean residual load at offsets after each switch, against the same epoch positions with no switch. Committed draw, case seed 2794105013.*
 
-The exit profile of the committed draw did not flag. None of the four epoch-level 95% intervals at offsets 1 to 4 excludes zero (offset 1, the largest, is 0.00719 with interval −0.00537 to 0.0198). The rebound is present by construction, so on one draw this diagnostic has too little power to rule carryover out.
+The exit profile of the committed draw did not flag. None of the four epoch-level 95% intervals at offsets 1 to 4 excludes zero (offset 1, the largest, is 0.00719 with interval −0.00537 to 0.0198). The rebound is present by construction, so on one draw this diagnostic has too little power to rule carryover out. The washout w = 4 is set from the simulated carryover order k = 4, which is known here by construction, so w = k = 4 is an oracle benchmark that a real team would not have.
 
 ![Bias of E-B against washout w for rho 0, 0.5 and 1, adjusted and unadjusted](figures/fig5_eb_bias_by_washout.png)
 
@@ -313,7 +317,7 @@ A ticked item blocks only the reading it names. None blocks the rule on E-B at w
 - [ ] Metric denominator is a post-treatment quantity (no: the metric is the log of hourly load)
 - [x] The analysis unit differs from the randomisation unit for E-A, which blocks any reading of the hour-level interval. The rule reads E-B, whose analysis unit is the epoch.
 - [x] The exit profile cannot rule carryover out, and the simulated rebound biases E-B at w = 0, so the washout stays. This blocks any estimate that pools post-switch hours with settled hours, which E-B at w = 4 does not.
-- [x] The carryover order is assumed. It is known by construction here, so the washout w = k covers it, and this blocks any claim for a carryover that outlasts k. In practice the order is estimated or bounded, and Bojinov, Simchi-Levi and Zhao give a test of it.
+- [x] The carryover order is assumed. It is known by construction here, so the washout w = k is an oracle benchmark that covers it, and this blocks any claim for a carryover that outlasts k. In practice the order is estimated or bounded, and Bojinov, Simchi-Levi and Zhao give a test of it.
 - [x] Every rate is conditional on one realised year, 2019. This blocks any statement beyond that year, and the rule is read within it.
 
 ## Limits

@@ -5,8 +5,6 @@
 </picture>
 </h1>
 
-<p align="center"><strong>Experiment Forensics: measuring how A/B tests reach the wrong decision.</strong></p>
-
 <p align="center">
   <a href="https://github.com/AdiMendelowitz/ab-test-forensics/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/AdiMendelowitz/ab-test-forensics/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.12 to 3.15" src="https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-3776AB">
@@ -14,34 +12,39 @@
 </p>
 
 <p align="center">
-  <a href="case_studies/01_lost_logs_found_lift/README.md">Case 01 investigation</a> ·
-  <a href="case_studies/02_metric_that_told_two_stories/README.md">Case 02 investigation</a> ·
-  <a href="case_studies/03_when_time_becomes_the_unit/README.md">Case 03 investigation</a>
-</p>
-
-<p align="center">
-  <a href="#cases-at-a-glance">Cases at a glance</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#standards">Standards</a> ·
-  <a href="https://blog.adimendelowitz.dev/">Blog</a>
-</p>
-
-<p align="center">
-<picture>
+<a href="case_studies/01_lost_logs_found_lift/README.md"><picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/hero.svg">
+<img src=".github/readme/light/hero.svg" width="49%" alt="How A/B tests reach the wrong decision, and how to catch it first. Most experimentation material teaches how to reach p &lt; 0.05; these case files start a step earlier and ask whether the comparison in front of you still has a causal interpretation. Read Case 01.">
+</picture></a>
+<a href="case_studies/01_lost_logs_found_lift/README.md"><picture>
 <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/lead-case01.svg">
-<img src=".github/readme/light/lead-case01.svg" width="100%" alt="Reading only the logged scans gives a 10.7% false-positive rate, where intent-to-treat keeps 5.1%. Dot plot of three rates for the dashboard reading and intent-to-treat; the numbers are in the Case 01 operating characteristics table below.">
-</picture>
+<img src=".github/readme/light/lead-case01.svg" width="49%" alt="Case 01: reading only the logged scans takes false positives from 5.1% to 10.7%. Dot plot of three rates for the dashboard reading and intent-to-treat; the numbers are in the Case 01 operating characteristics table below.">
+</picture></a>
+</p>
+
+<p align="center">
+<a href="case_studies/02_metric_that_told_two_stories/README.md"><picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/lead-case02.svg">
+<img src=".github/readme/light/lead-case02.svg" width="49%" alt="Case 02: testing impressions as independent rejects a true null in 16.8% of 400 A/A splits of real users, where the user-level delta method keeps 4.5%.">
+</picture></a>
+<a href="case_studies/03_when_time_becomes_the_unit/README.md"><picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/lead-case03.svg">
+<img src=".github/readme/light/lead-case03.svg" width="49%" alt="Case 03: with 24-hour epochs, an hour-level test rejects a true null in 53.0% of 2,000 draws, where the epoch jackknife rejects 4.8%.">
+</picture></a>
 </p>
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/stats-case01.svg">
-<img src=".github/readme/light/stats-case01.svg" width="100%" alt="10.7%; false positives, nominal 5%; 85.8%; coverage, nominal 95%; 33.0%; clear the +1.0% floor; chi-square 85.6; scan SRM flags; routing chi-square 0.38">
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/stats.svg">
+<img src=".github/readme/light/stats.svg" width="100%" alt="Case 01 dashboard 10.7% false positives; Case 02 per impression 16.8%; Case 03 per hour 53.0%; all at nominal 5%. Case 01 SRM on scans chi-square 85.6; routing chi-square 0.38.">
 </picture>
 </p>
 
 > [!NOTE]
 > Every case is simulated or semi-synthetic, with a known ground truth. No real production incident is involved.
+
+<details>
+<summary><strong>What this repository measures, and how</strong></summary>
 
 Reproducible case studies in how online experiments produce the wrong decision, and how the author suggests handling it. Most A/B testing material teaches how to obtain `p < 0.05`; this repository starts one step earlier:
 
@@ -51,34 +54,34 @@ Reproducible case studies in how online experiments produce the wrong decision, 
 - Every result the package returns states its estimand (or that it has none, for a diagnostic), its assumptions and its warnings.
 - No estimator returns a ship decision. Each case's decision rule is scored separately, as the rates at which it ships, holds or continues across simulated replicates.
 
+</details>
+
 ## Cases at a glance
 
 <p align="center">
-<a href="case_studies/01_lost_logs_found_lift/README.md"><picture>
-<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-01.svg">
-<img src=".github/readme/light/case-01.svg" width="24%" alt="Case 01: Lost Logs, Found Lift. Can we trust the data?">
-</picture></a>
-<a href="case_studies/02_metric_that_told_two_stories/README.md"><picture>
-<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-02.svg">
-<img src=".github/readme/light/case-02.svg" width="24%" alt="Case 02: The case of the ranking that's gone rank. Are we estimating the right quantity?">
-</picture></a>
-<a href="case_studies/03_when_time_becomes_the_unit/README.md"><picture>
-<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-03.svg">
-<img src=".github/readme/light/case-03.svg" width="24%" alt="Case 03: When time becomes the treatment unit. Is the design valid for the system?">
-</picture></a>
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-04.svg">
-<img src=".github/readme/light/case-04.svg" width="24%" alt="Case 04: specification planned">
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/table-head.svg">
+<img src=".github/readme/light/table-head.svg" width="100%" alt="Columns: case, what breaks, naive read and valid read under a true null.">
+</picture><br>
+<a href="case_studies/01_lost_logs_found_lift/README.md#operating-characteristics"><picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/row-01.svg">
+<img src=".github/readme/light/row-01.svg" width="100%" alt="Case 01, Lost Logs, Found Lift: scans lost on one side. Dashboard rejects 10.7%; intent-to-treat 5.1%.">
+</picture></a><br>
+<a href="case_studies/02_metric_that_told_two_stories/README.md"><picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/row-02.svg">
+<img src=".github/readme/light/row-02.svg" width="100%" alt="Case 02, The case of the ranking that's gone rank: impressions tested as independent. Naive test rejects 16.8%; user-level delta method 4.5%.">
+</picture></a><br>
+<a href="case_studies/03_when_time_becomes_the_unit/README.md"><picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/row-03.svg">
+<img src=".github/readme/light/row-03.svg" width="100%" alt="Case 03, When time becomes the treatment unit: hours in one epoch share a coin. Hour-level test rejects 53.0%; epoch jackknife rejects 4.8%.">
+</picture></a><br>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/row-04.svg">
+<img src=".github/readme/light/row-04.svg" width="100%" alt="Case 04: specification planned.">
 </picture>
 </p>
 
-| Case | What breaks | Naive read, true null | Valid read |
-| :--- | :--- | :--- | :--- |
-| [01](case_studies/01_lost_logs_found_lift/README.md#operating-characteristics) · simulated | Scans lost on one side | Dashboard rejects 10.7% | Intent-to-treat 5.1% |
-| [02](case_studies/02_metric_that_told_two_stories/README.md) · real readers | Impressions tested as independent | Naive test rejects 16.8% | User-level delta method 4.5% |
-| [03](case_studies/03_when_time_becomes_the_unit/README.md) · real load | Hours in one epoch share a coin | Hour-level test rejects 53.0% | Epoch jackknife covers zero 95.2% |
-
-<sub>Rejection rates at nominal 5%; Case 03's valid read is coverage at nominal 95%. Treatments are simulated in every case, and Case 03 rates are conditional on one year of load data. Monte Carlo errors and full tables are in each case README.</sub>
+<sub>Rejection rates at nominal 5%. Case 01 data are simulated, Case 02 uses real readers and Case 03 real load. Treatments are simulated in every case, and Case 03 rates are conditional on one year of load data. Monte Carlo errors and full tables are in each case README.</sub>
 
 <details>
 <summary><strong>Build status of each case</strong></summary>

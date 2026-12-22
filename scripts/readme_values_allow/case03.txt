@@ -40,6 +40,7 @@
 3.0 | ult more than 3.0 mc se from it  # config.yaml key operating_characteristics.flag_mc_se (3.0)
 4 | the w = 4 ship rate of  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
 4 | e-b at w = 4 retains the last  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
+4 | e-b at w = 4 estimates the  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
 0 | eject tau_p = 0 at the 5% two  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
 96.5% | gle covers in 96.5% (mc se 0.4 po  # value held by results/case03/oc_effect.csv data row 3978 (JOINT, primary, L=6, k=4, delta=0.02, rho=0.5, adjusted, w=0), column coverage; the checker finds no table-level evidence for this cell
 3.0 | its more than 3.0 mc se above 9  # config.yaml key operating_characteristics.flag_mc_se (3.0)

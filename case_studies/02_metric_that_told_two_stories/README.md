@@ -12,7 +12,7 @@
 > - On the valid estimate the rule lands in row 5, because the gain is not shown to exceed the +0.5% floor. The simulated negative-feedback guardrail passes at its +5% margin (−9.82%, 95% interval −11.79% to −7.81%).
 
 > [!NOTE]
-> This is a simulated experiment on real reading behaviour. Baselines are drawn with replacement from the observed aggregates of 15,143 active EB-NeRD readers. The treatment, its effect, the dashboard reading and the guardrail are simulated.
+> This is a simulated experiment on real reading behaviour. Baselines are drawn with replacement from the observed aggregates of 15,143 active EB-NeRD readers. The treatment, its effect, the dashboard reading and the guardrail are simulated. In this harness an eligible user is a resampled active reader, so clicks per eligible user (E1) is measured as clicks per resampled active reader.
 
 ## The decision
 
@@ -121,7 +121,7 @@ flowchart TD
 
 - EB-NeRD retained only active users, those with 5 to 1,000 clicks over 18 May to 8 June 2023 and at least 5 in-view articles (Kruse et al. 2024, section 2.3.1).
 - Every coverage and Type I error claim is therefore conditional on active readers selected on activity in and after the split week.
-- Every logged user has at least one click in the 7 days (zero-click share 0.000), so E1 is clicks per reading user.
+- Every logged user has at least one click in the 7 days (zero-click share 0.000), so in this harness E1 is clicks per resampled active reader, each of whom clicked at least once.
 
 #### Old-article tier
 

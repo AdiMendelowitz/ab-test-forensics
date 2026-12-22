@@ -5,6 +5,42 @@
     "source": "results/case01/oc_scenarios.csv",
     "readme_token": ""
   },
+  "c02_delta": {
+    "value": "4.5",
+    "raw": "0.045",
+    "source": "results/case02/aa_splits_small.json",
+    "readme_token": "4.5%"
+  },
+  "c02_naive": {
+    "value": "16.8",
+    "raw": "0.1675",
+    "source": "results/case02/aa_splits_small.json",
+    "readme_token": "16.8%"
+  },
+  "c02_splits": {
+    "value": "400",
+    "raw": "400",
+    "source": "results/case02/aa_splits_small.json",
+    "readme_token": "400 A/A splits"
+  },
+  "c03_B": {
+    "value": "2,000",
+    "raw": "2000",
+    "source": "results/case03/oc_aa.csv",
+    "readme_token": "2,000 draws"
+  },
+  "c03_hour": {
+    "value": "53.0",
+    "raw": "0.5295",
+    "source": "results/case03/oc_aa.csv",
+    "readme_token": "53.0%"
+  },
+  "c03_jack": {
+    "value": "4.8",
+    "raw": "0.048",
+    "source": "results/case03/oc_aa.csv",
+    "readme_token": "4.8%"
+  },
   "chi_route": {
     "value": "0.38",
     "raw": "0.38",
