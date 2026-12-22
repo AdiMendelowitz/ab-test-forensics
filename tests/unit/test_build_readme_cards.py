@@ -1,5 +1,6 @@
 """Tests for scripts/build_readme_cards.py on a synthetic root and a font that ships with the
-plotting library, so no Windows font is needed. The values below appear in no artefact."""
+plotting library, so no Windows font is needed. The values below are synthetic, except the Case 03
+hour-level rate of test (h)."""
 
 from __future__ import annotations
 
@@ -34,60 +35,105 @@ RAW = {
 PRINTED = ("23.5", "4.3", "81.2", "93.5", "31.2", "12.3")
 CARDS = {
     "banner": {"left": "left text", "right": "right text"},
+    "hero": {
+        "chip": "CHIP",
+        "headline": ["First part ", "accent words", ", last part"],
+        "accent": 1,
+        "dek": "A short dek.",
+        "button": "Read it →",
+    },
     "lead-case01": {
+        "accent": "coral",
         "kicker": "KICKER",
         "headline": "Reads {fpr_dash}% where the other keeps {fpr_itt}%",
         "rows": [
-            {
-                "label": "False positives under a true null",
-                "nominal": 5,
-                "dash": "fpr_dash",
-                "itt": "fpr_itt",
-            },
-            {
-                "label": "Coverage of the 95% interval",
-                "nominal": 95,
-                "dash": "cov_dash",
-                "itt": "cov_itt",
-            },
-            {
-                "label": "Lift bound clears the +1.0% floor",
-                "nominal": None,
-                "dash": "ship_dash",
-                "itt": "ship_itt",
-            },
+            {"label": "First measure", "nominal": 5, "a": "fpr_dash", "b": "fpr_itt"},
+            {"label": "Second measure", "nominal": 95, "a": "cov_dash", "b": "cov_itt"},
+            {"label": "Third measure", "nominal": None, "a": "ship_dash", "b": "ship_itt"},
         ],
-        "legend_dash": "first",
-        "legend_itt": "second",
+        "legend_a": "first",
+        "legend_b": "second",
         "legend_tick": "tick",
         "source": "{B} runs",
     },
-    "stats-case01": {
+    **{
+        f"lead-case0{n}": {
+            "accent": accent,
+            "kicker": "KICKER",
+            "headline": f"Reads {{{a}}}% and {{{b}}}%",
+            "rows": [{"label": "A measure", "nominal": 5, "a": a, "b": b}],
+            "legend_a": "first",
+            "legend_b": "second",
+            "legend_tick": "tick",
+            "source": source,
+        }
+        for n, accent, a, b, source in (
+            (2, "teal", "c02_naive", "c02_delta", "{c02_splits} splits"),
+            (3, "blue", "c03_hour", "c03_jack", "{c03_B} draws"),
+        )
+    },
+    "stats": {
         "tiles": [
-            {"fill": "butter", "big": "{fpr_dash}%", "small": "first"},
-            {"fill": "teal", "big": "{cov_dash}%", "small": "second"},
-            {"fill": "coral", "big": "{ship_dash}%", "small": "third"},
-            {"fill": "blue", "big": "{fpr_itt}%", "small": "fourth"},
+            {"fill": "butter", "kicker": "K1", "big": "{fpr_dash}%", "small": "first"},
+            {"fill": "teal", "kicker": "K2", "big": "{c02_naive}%", "small": "second"},
+            {"fill": "coral", "kicker": "K3", "big": "{c03_hour}%", "small": "third"},
+            {"fill": "blue", "kicker": "K4", "big": "{fpr_itt}%", "small": "fourth"},
         ]
     },
-    "case-01": {
-        "num": "01",
-        "accent": "coral",
-        "title": "A title",
-        "question": "A question?",
-        "status": "built",
+    "table-head": {"cols": ["ONE", "TWO", "THREE → FOUR"]},
+    **{
+        f"row-0{n}": {
+            "num": f"0{n}",
+            "accent": accent,
+            "title": "A title",
+            "breaks": "Something",
+            "naive": a,
+            "valid": b,
+            "note": "note",
+            "status": "built",
+        }
+        for n, accent, a, b in (
+            (1, "coral", "fpr_dash", "fpr_itt"),
+            (2, "teal", "c02_naive", "c02_delta"),
+            (3, "blue", "c03_hour", "c03_jack"),
+        )
     },
-    "case-04": {
+    "row-04": {
         "num": "04",
         "accent": "butter",
         "title": "Planned",
-        "question": "",
+        "breaks": "",
+        "naive": None,
+        "valid": None,
+        "note": "PLANNED",
         "status": "planned",
     },
 }
+ALTS = dict.fromkeys(CARDS, "a card") | {
+    "lead-case02": "22.2% and 3.3% of 1,234 A/A splits",
+    "row-02": "22.2% and 3.3%",
+    "lead-case03": "53.0% and 6.7% of 999 draws",
+    "row-03": "53.0% and 6.7%",
+}
+OC_HEADER = "series,cell,L,k,w,outcome,estimator,method,B,rejection"
+OC_ROWS = (
+    "opsd_2019,aa,24,0,0,unadjusted,E-A,iid_welch,999,0.5295",
+    "opsd_2019,aa,12,0,0,unadjusted,E-A,iid_welch,999,0.1111",
+    "opsd_2019,aa,24,0,0,unadjusted,E-B,jackknife,999,0.0666",
+)
 
 
-def write_root(root: Path, drop: str | None = None) -> None:
+def write_root(root: Path, drop: str | None = None, alts: dict[str, str] = ALTS) -> None:
+    (root / "results" / "case02").mkdir(parents=True)
+    (root / "results" / "case03").mkdir(parents=True)
+    (root / "results" / "case02" / "aa_splits_small.json").write_text(
+        '{"aa_splits": {"naive_reject_rate": 0.2222, "delta_method_reject_rate": 0.0333,'
+        ' "splits": 1234}}',
+        encoding="utf-8",
+    )
+    (root / "results" / "case03" / "oc_aa.csv").write_text(
+        "\n".join((OC_HEADER, *OC_ROWS)) + "\n", encoding="utf-8"
+    )
     (root / "results" / "case01").mkdir(parents=True)
     header = "scenario,estimator,B,rejection_rate,coverage_vs_itt,rule_ship_rate"
     rows = {}
@@ -107,6 +153,8 @@ def write_root(root: Path, drop: str | None = None) -> None:
         "<summary>Case 01 operating characteristics</summary>\n\n"
         "| Measure | A | B |\n| :--- | ---: | ---: |\n" + table + "\n\nAfter the table.\n"
     )
+    for name, alt in alts.items():
+        text += f'<img src=".github/readme/light/{name}.svg" width="100%" alt="{alt}">\n'
     (root / "README.md").write_text(text, encoding="utf-8")
 
 
@@ -124,6 +172,15 @@ def build(
     )
 
 
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    """One build of the whole synthetic card set, shared by the tests that only read it."""
+    base = tmp_path_factory.mktemp("cards")
+    write_root(base / "root")
+    assert build(base / "root", base / "out") == []
+    return base / "out"
+
+
 def test_contrast_function():
     assert round(mod.contrast_ratio("#000000", "#ffffff"), 1) == 21.0
     assert mod.contrast_ratio("#123456", "#123456") == 1.0
@@ -138,10 +195,8 @@ def test_low_contrast_pair_is_refused(tmp_path):
     assert mod.main(["--root", str(tmp_path / "nowhere")]) != 0
 
 
-def test_built_cards_hold_no_text_or_url(tmp_path):
-    write_root(tmp_path / "root")
-    assert build(tmp_path / "root", tmp_path / "out") == []
-    files = sorted((tmp_path / "out").rglob("*.svg"))
+def test_built_cards_hold_no_text_or_url(built):
+    files = sorted(built.rglob("*.svg"))
     assert len(files) == 2 * len(CARDS)
     for path in files:
         svg = path.read_text(encoding="utf-8")
@@ -153,8 +208,9 @@ def test_built_cards_hold_no_text_or_url(tmp_path):
 
 def test_two_builds_are_identical(tmp_path):
     write_root(tmp_path / "root")
-    build(tmp_path / "root", tmp_path / "a", skip=("lead-case01", "case-01"))
-    build(tmp_path / "root", tmp_path / "b", skip=("lead-case01", "case-01"))
+    skip = ("lead-case01", "lead-case03", "row-02", "row-03", "row-04")
+    build(tmp_path / "root", tmp_path / "a", skip=skip)
+    build(tmp_path / "root", tmp_path / "b", skip=skip)
     names = sorted(
         p.relative_to(tmp_path / "a") for p in (tmp_path / "a").rglob("*") if p.is_file()
     )
@@ -185,11 +241,9 @@ def _filled_boxes(svg: str) -> list[tuple[float, float, float, float]]:
     return boxes
 
 
-def test_no_card_draws_a_ground_rectangle(tmp_path):
-    write_root(tmp_path / "root")
-    build(tmp_path / "root", tmp_path / "out")
+def test_no_card_draws_a_ground_rectangle(built):
     for theme in mod.THEMES:
-        for path in sorted((tmp_path / "out" / theme).glob("*.svg")):
+        for path in sorted((built / theme).glob("*.svg")):
             svg = path.read_text(encoding="utf-8")
             size = re.search(r'width="(\d+)" height="(\d+)"', svg)
             assert size is not None
@@ -210,3 +264,29 @@ def test_rounding_is_half_up_from_the_stored_string():
     assert mod.round_percent("0.10650") == "10.7"
     assert mod.round_percent("0.10649") == "10.6"
     assert mod.round_half_up("85.62", 1) == "85.6"
+
+
+def test_case03_rate_is_read_by_key_and_a_second_row_is_refused(tmp_path):
+    write_root(tmp_path / "root")
+    printed, raw, _ = mod._new_value(tmp_path / "root", "c03_hour")
+    assert (printed, raw) == ("53.0", "0.5295")
+    with open(tmp_path / "root" / mod.CASE03_PATH, "a", encoding="utf-8") as handle:
+        handle.write(OC_ROWS[0] + "\n")
+    with pytest.raises(mod.SourceError):
+        mod._new_value(tmp_path / "root", "c03_hour")
+
+
+def test_alt_twin_check_fails_when_a_row_alt_lacks_the_value(tmp_path):
+    write_root(tmp_path / "root", alts=ALTS | {"row-02": "3.3% only"})
+    with pytest.raises(mod.TwinError, match="c02_naive"):
+        build(tmp_path / "root", tmp_path / "out")
+
+
+def test_each_pair_of_narrow_cards_shares_a_height_and_the_second_is_shorter():
+    cards = mod.load_json(SCRIPT.parents[1] / ".github" / "readme" / "cards.json")
+    values = {k: {"value": "10.0"} for k in mod.needed_keys(cards)}
+    metrics = mod.Metrics(FONTS)
+    names = ("hero", "lead-case01", "lead-case02", "lead-case03")
+    heights = [mod.LAYOUTS[n](cards[n], values, metrics, TOKENS).height for n in names]
+    hero, first, second, third = heights
+    assert hero == first and second == third and second < first

@@ -2,10 +2,11 @@
 
 Inputs, all read under ``--root``: ``.github/readme/tokens.json`` (colours, font files, sizes),
 ``.github/readme/cards.json`` (every word drawn), ``README.md`` (the printed numbers the cards must
-repeat), ``results/case01/oc_scenarios.csv`` (the six rates and the replicate count) and the Case 01
-notebook outputs (the two chi-square values). Result numbers are never typed here: each is read from
-its source, rounded to the precision the README prints, checked against the README text, and written
-to ``.github/readme/values.json`` before it is drawn.
+repeat, and the alt text of every card), ``results/case01/oc_scenarios.csv`` (the six rates and the
+replicate count), the Case 01 notebook outputs (the two chi-square values),
+``results/case02/aa_splits_small.json`` and ``results/case03/oc_aa.csv``. Result numbers are never
+typed here: each is read from its source, rounded to the precision the README prints, checked
+against the README text, and written to ``.github/readme/values.json`` before it is drawn.
 
 Every text run is one path made from a font file at build time, so an output holds no font and no
 text element. The build is deterministic: two runs give identical bytes.
@@ -15,13 +16,14 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import io
 import json
-import math
 import re
 import sys
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
+from itertools import groupby
 from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import quoteattr
@@ -42,13 +44,20 @@ ASSETS = Path(".github/readme")
 THEMES = ("dark", "light")
 CARD_ORDER = (
     "banner",
+    "hero",
     "lead-case01",
-    "stats-case01",
-    "case-01",
-    "case-02",
-    "case-03",
-    "case-04",
+    "lead-case02",
+    "lead-case03",
+    "stats",
+    "table-head",
+    "row-01",
+    "row-02",
+    "row-03",
+    "row-04",
 )
+CARD_580_H = 360  # hero and the Case 01 lead share one height
+PAIR2_H = 280  # the second pair shares a shorter height
+AXIS_X0, AXIS_X1 = 24.0, 380.0
 FIT_TOLERANCE = 0.01  # px, float noise only
 MAX_CARD_BYTES = 200_000
 MAX_TOTAL_BYTES = 2_000_000
@@ -72,6 +81,31 @@ CHI_SOURCES: dict[str, tuple[str, str, str]] = {
 CHI_README = {
     "chi_route": r"routing[^()]*\(chi-square (\d+(?:\.\d+)?)\)",
     "chi_scan": r"scan-level[^()]*\(chi-square (\d+(?:\.\d+)?)\)",
+}
+CASE02_PATH = "results/case02/aa_splits_small.json"
+CASE02_SOURCES = {
+    "c02_naive": "naive_reject_rate",
+    "c02_delta": "delta_method_reject_rate",
+    "c02_splits": "splits",
+}
+CASE03_PATH = "results/case03/oc_aa.csv"
+CASE03_ROW = {
+    "series": "opsd_2019",
+    "cell": "aa",
+    "L": "24",
+    "k": "0",
+    "w": "0",
+    "outcome": "unadjusted",
+}
+CASE03_SOURCES = {"c03_hour": ("E-A", "iid_welch"), "c03_jack": ("E-B", "jackknife")}
+# The printed token each new key must show in the alt text of these cards.
+ALT_TWINS = {
+    "c02_naive": (("lead-case02", "row-02"), "{}%"),
+    "c02_delta": (("lead-case02", "row-02"), "{}%"),
+    "c02_splits": (("lead-case02",), "{} A/A splits"),
+    "c03_hour": (("lead-case03", "row-03"), "{}%"),
+    "c03_jack": (("lead-case03", "row-03"), "{}%"),
+    "c03_B": (("lead-case03",), "{} draws"),
 }
 TABLE_HEADING = "Case 01 operating characteristics"
 DESIGN_STRINGS = ("nominal 5%", "95% interval", "+1.0% floor")
@@ -183,17 +217,65 @@ def _readme_chi_line(readme: str) -> tuple[int, str]:
 
 
 def needed_keys(cards: dict[str, Any]) -> set[str]:
-    """Value keys that the cards draw: ``{key}`` placeholders and the dot-plot row keys."""
+    """Value keys that the cards draw: ``{key}`` placeholders, lead-row and table-row keys."""
     keys = set(re.findall(r"\{(\w+)\}", json.dumps(cards, ensure_ascii=False)))
-    for row in cards.get("lead-case01", {}).get("rows", []):
-        keys.update({row["dash"], row["itt"]})
+    for card in cards.values():
+        for row in card.get("rows", []):
+            keys.update({row["a"], row["b"]})
+        keys.update(card[f] for f in ("naive", "valid") if card.get(f))
     return keys
+
+
+def readme_alts(readme: str) -> dict[str, str]:
+    """Card name to the alt text of its light-theme img line."""
+    pattern = r'<img src="\.github/readme/light/([\w-]+)\.svg"[^>]*? alt="([^"]*)"'
+    return {name: html.unescape(alt) for name, alt in re.findall(pattern, readme)}
+
+
+def _case02_source(root: Path, key: str) -> str:
+    try:
+        data = json.loads((root / CASE02_PATH).read_text(encoding="utf-8"), parse_float=str)
+        return str(data["aa_splits"][CASE02_SOURCES[key]])
+    except (OSError, ValueError, KeyError) as exc:
+        raise SourceError(f"{key}: {CASE02_PATH} cannot be read ({exc!r})") from exc
+
+
+def _case03_row(root: Path, key: str) -> dict[str, str]:
+    estimator, method = CASE03_SOURCES[key]
+    wanted = {**CASE03_ROW, "estimator": estimator, "method": method}
+    try:
+        rows = _read_csv_rows(root / CASE03_PATH)
+    except OSError as exc:
+        raise SourceError(f"{key}: {CASE03_PATH} cannot be read ({exc})") from exc
+    hits = [r for r in rows if all(r.get(k) == val for k, val in wanted.items())]
+    if len(hits) != 1:
+        raise SourceError(f"{key}: {CASE03_PATH} has {len(hits)} rows for {estimator}/{method}")
+    return hits[0]
+
+
+def _new_value(root: Path, key: str) -> tuple[str, str, str]:
+    """Printed value, raw string and source path of a Case 02 or Case 03 key."""
+    if key in CASE02_SOURCES:
+        raw = _case02_source(root, key)
+        text = f"{int(raw):,}" if key == "c02_splits" else round_percent(raw)
+        return text, raw, CASE02_PATH
+    if key == "c03_B":
+        counts = {_case03_row(root, k).get("B", "") for k in CASE03_SOURCES}
+        if len(counts) != 1 or not next(iter(counts)).isdigit():
+            raise SourceError(f"{key}: the B column of the two rows holds {sorted(counts)}")
+        raw = next(iter(counts))
+        return f"{int(raw):,}", raw, CASE03_PATH
+    raw = _case03_row(root, key).get("rejection", "")
+    if not raw:
+        raise SourceError(f"{key}: {CASE03_PATH} has no rejection value")
+    return round_percent(raw), raw, CASE03_PATH
 
 
 def compute_values(root: Path, cards: dict[str, Any]) -> tuple[dict[str, dict], dict[str, str]]:
     """The printed values the cards need, and the reason for each key that is deferred."""
     readme = (root / "README.md").read_text(encoding="utf-8")
     table = _readme_table(readme) if any(k in RATE_SOURCES for k in needed_keys(cards)) else ""
+    alts = readme_alts(readme)
     values: dict[str, dict] = {}
     deferred: dict[str, str] = {}
     for key in sorted(needed_keys(cards)):
@@ -220,6 +302,19 @@ def compute_values(root: Path, cards: dict[str, Any]) -> tuple[dict[str, dict], 
                 if not re.search(rf"(?<![\d.]){re.escape(text)}(?!\d)", line):
                     raise TwinError(f"{key}: {text} is not in README line {number}")
                 values[key] = {"value": text, "raw": raw, "source": path, "readme_token": text}
+            elif key in ALT_TWINS:
+                printed, raw, path = _new_value(root, key)
+                names, shape = ALT_TWINS[key]
+                token = shape.format(printed)
+                for name in names:
+                    if not re.search(rf"(?<![\d.,]){re.escape(token)}", alts.get(name, "")):
+                        raise TwinError(f"{key}: {token!r} is not in the {name} alt text")
+                values[key] = {
+                    "value": printed,
+                    "raw": raw,
+                    "source": path,
+                    "readme_token": token,
+                }
             elif key == "B":
                 values[key] = {
                     "value": _replicate_count(root),
@@ -346,127 +441,213 @@ def _fill(text: str, values: dict[str, dict]) -> str:
 
 
 def _tile(
-    card: Card, tk: dict, x: float, y: float, w: float, h: float, fill: str, dash=None
+    card: Card, tk: dict, x: float, y: float, w: float, h: float, *, edge: str = "line", dash=None
 ) -> None:
-    card.shapes.append(("rect", x, y, w, h, fill, "line", tk["border_px"], dash))
+    card.shapes.append(("rect", x, y, w, h, "tile", edge, tk["border_px"], dash))
 
 
-def _rule(card: Card, tk: dict, x: float, y: float, w: float, colour: str) -> None:
-    card.shapes.append(("rect", x, y, w, tk["rule_px"], colour, None, 0, None))
+def _block(card: Card, x: float, y: float, w: float, h: float, colour: str) -> None:
+    card.shapes.append(("rect", x, y, w, h, colour, None, 0, None))
+
+
+def _line_of(card: Card, m: Metrics, x: float, y: float, background: str, pieces: list) -> None:
+    """Draw ``(text, role, size, colour)`` pieces one after another on one baseline."""
+    for text, role, size, colour in pieces:
+        card.runs.append(Run(text, role, size, x, y, colour, background))
+        x += m.advance(role, size, text)
+
+
+def _inset(m: Metrics, run: Run, left: float) -> None:
+    """Move a run right by any negative side bearing, so its ink starts inside ``left``."""
+    box = run_box(m, run)
+    if box and box[0] < left:
+        run.x += left - box[0]
+
+
+def _within(card: Card, m: Metrics, run: Run, left: float, right: float) -> None:
+    box = run_box(m, run)
+    if box and (box[0] < left - FIT_TOLERANCE or box[2] > right + FIT_TOLERANCE):
+        card.problems.append(f"{card.name}: {run.text!r} leaves x {left:g} to {right:g}")
 
 
 def layout_banner(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
-    card = Card("banner", 1200, 64, (0, 0, 1200, 60), f"{c['left']}. {c['right']}")
-    cap_l, cap_r = m.cap_height("mono", 30), m.cap_height("sans", 20)
-    card.runs.append(Run(c["left"], "mono", 30, 4, 30 + cap_l / 2, "ink", "ground"))
-    width = m.advance("sans", 20, c["right"])
-    card.runs.append(Run(c["right"], "sans", 20, 1196 - width, 30 + cap_r / 2, "muted", "ground"))
-    _rule(card, tk, 0, 60, 1200, "butter")
+    card = Card("banner", 1200, 64, (0, 0, 1200, 64), "")
+    _block(card, 0, 10, m.advance("mono", 28, c["left"]) + 28, 44, "butter")
+    left_y = 32 + m.cap_height("mono", 28) / 2
+    card.runs.append(Run(c["left"], "mono", 28, 14, left_y, "on_accent", "butter"))
+    x = 1196 - m.advance("sans", 20, c["right"])
+    right_y = 32 + m.cap_height("sans", 20) / 2
+    card.runs.append(Run(c["right"], "sans", 20, x, right_y, "muted", "ground"))
+    _block(card, 0, 64 - tk["border_px"], 1200, tk["border_px"], "ink")
     return card
 
 
-AXIS_X0, AXIS_X1 = 520.0, 1000.0
+def layout_hero(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
+    bw = tk["border_px"]
+    card = Card("hero", 580, CARD_580_H, (24, bw, 556, CARD_580_H - bw), "")
+    _tile(card, tk, 0, 0, 580, CARD_580_H, edge="ink")
+    cap = m.cap_height("mono", 17)
+    _block(card, 24, 24, m.advance("mono", 17, c["chip"]) + 20, cap + 14, "butter")
+    card.runs.append(Run(c["chip"], "mono", 17, 34, 31 + cap, "on_accent", "butter"))
+
+    headline = "".join(c["headline"])
+    colours = [
+        "butter_text" if i == c["accent"] else "ink"
+        for i, segment in enumerate(c["headline"])
+        for _ in segment
+    ]
+    offset, y = 0, 112.0
+    for i, line in enumerate(m.wrap("serif_bold", 30, headline, 532)):
+        y = 112 + i * 30 * tk["leading"]
+        pieces = [
+            ("".join(ch for ch, _ in group), "serif_bold", 30, colour)
+            for colour, group in groupby(
+                zip(line, colours[offset : offset + len(line)], strict=True), key=lambda p: p[1]
+            )
+        ]
+        _line_of(card, m, 24, y, "tile", pieces)
+        offset += len(line) + 1
+
+    first = y + 34
+    for i, line in enumerate(m.wrap("sans", 18, c["dek"], 532)):
+        card.runs.append(Run(line, "sans", 18, 24, first + i * 18 * 1.4, "body", "tile"))
+    dek_box = run_box(m, card.runs[-1])
+
+    cap = m.cap_height("sans_semibold", 18)
+    top = 336 - (cap + 18)
+    width = m.advance("sans_semibold", 18, c["button"]) + 28
+    _block(card, 24, top, width, cap + 18, "butter")
+    card.runs.append(Run(c["button"], "sans_semibold", 18, 38, 327, "on_accent", "butter"))
+    if dek_box and dek_box[3] > top - 16 + FIT_TOLERANCE:
+        card.problems.append(f"hero: the dek ends {top - dek_box[3]:.1f} px above the button")
+    return card
 
 
 def _axis_x(value: float) -> float:
     return AXIS_X0 + (AXIS_X1 - AXIS_X0) * value / 100.0
 
 
-def layout_lead(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
-    lead, bw = tk["leading"], tk["border_px"]
-    headline = _fill(c["headline"], v)
-    label = (
-        f"{headline} Dot plot of three rates for the dashboard reading and intent-to-treat; "
-        "the numbers are in the Case 01 operating characteristics table below."
-    )
-    lines = _lines(m, "serif_bold", 26, headline, 1144)
-    last_head = 76 + (len(lines) - 1) * 26 * lead
-    centres = [last_head + 44 + 40 * i for i in range(3)]
-    legend = centres[-1] + 60
-    source_y = legend + 26
-    height = math.ceil(source_y + 0.25 * 17 + tk["pad_px"] + bw)
-    card = Card("lead-case01", 1200, height, (28, bw, 1172, height - bw), label)
-    _tile(card, tk, 0, 0, 1200, height, "tile")
-    _rule(card, tk, bw, bw, 1200 - 2 * bw, "coral")
-    card.runs.append(Run(c["kicker"], "mono", 17, 28, 40, "coral_text", "tile"))
-    for i, line in enumerate(lines):
-        card.runs.append(Run(line, "serif_bold", 26, 28, 76 + i * 26 * lead, "ink", "tile"))
-    for row, cy in zip(c["rows"], centres, strict=True):
-        if len(m.wrap("sans", 18, row["label"], 480)) > 1:
-            card.problems.append(f"lead-case01: row label {row['label']!r} wraps at 480 px")
-        card.runs.append(Run(row["label"], "sans", 18, 28, cy + 6, "ink", "tile"))
-        card.shapes.append(("line", AXIS_X0, cy, AXIS_X1, cy, "muted", bw))
-        dash, itt = v[row["dash"]]["value"], v[row["itt"]]["value"]
-        for value, fill in ((dash, "coral"), (itt, "teal")):
-            card.shapes.append(("circle", _axis_x(float(value)), cy, 7, fill, "tile", bw))
-        if row["nominal"] is not None:
-            nx = _axis_x(row["nominal"])
-            card.shapes.append(("line", nx, cy - 12, nx, cy + 12, "muted", bw))
-        card.runs.append(Run(f"{dash}% vs {itt}%", "mono", 17, 1020, cy + 6, "ink", "tile"))
-    last = centres[-1]
-    for value in (0, 50, 100):
-        x = _axis_x(value)
-        card.shapes.append(("line", x, last + 10, x, last + 16, "muted", bw))
-        width = m.advance("mono", 17, str(value))
-        card.runs.append(Run(str(value), "mono", 17, x - width / 2, last + 30, "muted", "tile"))
-    x = 28.0
-    for fill, key in (("coral", "legend_dash"), ("teal", "legend_itt"), (None, "legend_tick")):
-        if fill is None:
-            card.shapes.append(
-                ("line", x + bw / 2, legend - 11, x + bw / 2, legend - 1, "muted", bw)
-            )
-            x += bw
-        else:
-            card.shapes.append(("circle", x + 6, legend - 6, 6, fill, "tile", bw))
-            x += 12
-        card.runs.append(Run(c[key], "sans", 17, x + 8, legend, "body", "tile"))
-        x += 8 + m.advance("sans", 17, c[key]) + 28
-    card.runs.append(Run(_fill(c["source"], v), "mono", 17, 28, source_y, "muted", "tile"))
-    return card
+def layout_lead(name: str):
+    def build(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
+        bw, accent = tk["border_px"], c["accent"]
+        height = CARD_580_H if name == "lead-case01" else PAIR2_H
+        card = Card(name, 580, height, (24, bw, 556, height - bw), "")
+        _tile(card, tk, 0, 0, 580, height)
+        _block(card, bw, bw, 580 - 2 * bw, tk["rule_px"], accent)
+        card.runs.append(Run(c["kicker"], "mono", 17, 24, 40, f"{accent}_text", "tile"))
+        head_y = 74.0
+        for i, line in enumerate(m.wrap("serif_bold", 22, _fill(c["headline"], v), 532)):
+            head_y = 74 + i * 22 * tk["leading"]
+            card.runs.append(Run(line, "serif_bold", 22, 24, head_y, "ink", "tile"))
+            _inset(m, card.runs[-1], 24)
+
+        label_y, ends = head_y + 38, 0.0
+        for row in c["rows"]:
+            label = _fill(row["label"], v)
+            if len(m.wrap("sans", 17, label, 532)) > 1:
+                card.problems.append(f"{name}: row label {label!r} wraps at 532 px")
+            card.runs.append(Run(label, "sans", 17, 24, label_y, "body", "tile"))
+            cy = label_y + 22
+            card.shapes.append(("line", AXIS_X0, cy, AXIS_X1, cy, "muted", bw))
+            a, b = v[row["a"]]["value"], v[row["b"]]["value"]
+            for value, fill in ((a, "coral"), (b, "teal")):
+                card.shapes.append(("circle", _axis_x(float(value)), cy, 6, fill, "tile", bw))
+            if row["nominal"] is not None:
+                nx = _axis_x(row["nominal"])
+                card.shapes.append(("line", nx, cy - 9, nx, cy + 9, "muted", bw))
+            value_run = Run(f"{a}% vs {b}%", "mono", 17, 396, cy + 6, "ink", "tile")
+            card.runs.append(value_run)
+            box = run_box(m, value_run)
+            ends = max(cy + 6 + bw / 2, box[3] if box else 0.0)
+            label_y = cy + 34
+
+        items = [
+            ("coral", c["legend_a"]),
+            ("teal", c["legend_b"]),
+            (None, c["legend_tick"]),
+        ]
+        widths = [(10 if fill else bw) + 7 + m.advance("sans", 17, t) for fill, t in items]
+        wraps = 24 + sum(widths) + 22 * (len(items) - 1) > 556
+        x, y = 24.0, height - (76 if wraps else 52)
+        legend_top = height
+        for i, ((fill, text), width) in enumerate(zip(items, widths, strict=True)):
+            if wraps and i == len(items) - 1:
+                x, y = 24.0, height - 52
+            if fill:
+                card.shapes.append(("circle", x + 5, y - 5, 5, fill, "tile", bw))
+            else:
+                card.shapes.append(("line", x + bw / 2, y - 10, x + bw / 2, y, "muted", bw))
+            run = Run(text, "sans", 17, x + (10 if fill else bw) + 7, y, "body", "tile")
+            card.runs.append(run)
+            box = run_box(m, run)
+            legend_top = min(legend_top, box[1] if box else height)
+            x += width + 22
+        if ends > legend_top - 14 + FIT_TOLERANCE:
+            card.problems.append(f"{name}: last row ends {legend_top - ends:.1f} px above legend")
+        source = _fill(c["source"], v)
+        card.runs.append(Run(source, "mono", 17, 24, height - 26, "muted", "tile"))
+        return card
+
+    return build
 
 
 def layout_stats(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
     bw = tk["border_px"]
-    tiles = [{**t, "big": _fill(t["big"], v), "small": _fill(t["small"], v)} for t in c["tiles"]]
-    label = "; ".join(f"{t['big']} {t['small']}".replace("χ²", "chi-square") for t in tiles)
-    card = Card("stats-case01", 1200, 92, (0, 0, 1200, 92), label)
+    card = Card("stats", 1200, 110, (18, bw, 1182, 110 - bw), "")
     width = (1200 - 3 * 12) / 4
-    for i, t in enumerate(tiles):
+    for i, t in enumerate(c["tiles"]):
         x = i * (width + 12)
-        _tile(card, tk, x, 0, width, 92, "tile")
-        card.shapes.append(
-            ("rect", x + bw, bw, tk["rule_px"], 92 - 2 * bw, t["fill"], None, 0, None)
-        )
-        big = Run(t["big"], "serif_bold", 30, x + 20.5, 42, f"{t['fill']}_text", "tile")
-        small = Run(t["small"], "sans", 17, x + 20.5, 72, "body", "tile")
-        card.runs += [big, small]
-        if len(m.wrap("sans", 17, t["small"], width - 40)) > 1:
-            card.problems.append(f"stats-case01: {t['small']!r} wraps at {width - 40:g} px")
-        for run in (big, small):
-            box = run_box(m, run)
-            if box and (box[0] < x + 20 - FIT_TOLERANCE or box[2] > x + width - 20 + FIT_TOLERANCE):
-                card.problems.append(f"stats-case01: {run.text!r} leaves its tile minus 20 px")
+        _block(card, x, 0, width, 110, t["fill"])
+        for text, role, size, y in (
+            (t["kicker"], "mono", 17, 30),
+            (t["big"], "serif_bold", 34, 72),
+            (t["small"], "sans", 17, 98),
+        ):
+            run = Run(_fill(text, v), role, size, x + 18, y, "on_accent", t["fill"])
+            card.runs.append(run)
+            _inset(m, run, x + 18)
+            _within(card, m, run, x + 18, x + width - 18)
     return card
 
 
-def layout_case(name: str):
+def layout_table_head(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
+    bw = tk["border_px"]
+    card = Card("table-head", 1200, 44, (0, 0, 1200, 44), "")
+    _block(card, 0, 0, 1200, tk["rule_px"], "butter")
+    for text, x in zip(c["cols"], (28, 520, 900), strict=True):
+        card.runs.append(Run(text, "mono", 17, x, 30, "muted", "ground"))
+    _block(card, 0, 44 - bw, 1200, bw, "line")
+    return card
+
+
+def layout_row(name: str):
     def build(c: dict, v: dict, m: Metrics, tk: dict) -> Card:
-        lead, bw = tk["leading"], tk["border_px"]
-        question, planned = c["question"], c["status"] == "planned"
-        label = f"Case {c['num']}: {c['title']}. {question}".strip()
-        card = Card(name, 300, 132, (18, bw, 282, 132 - bw), label)
-        _tile(card, tk, 0, 0, 300, 132, "tile", (6, 5) if planned else None)
-        _rule(card, tk, bw, bw, 300 - 2 * bw, c["accent"])
-        card.runs.append(Run(c["num"], "mono", 17, 18, 30, f"{c['accent']}_text", "tile"))
-        lines = _lines(m, "serif_bold", 20, c["title"], 264)
-        if len(lines) > 2:
-            card.problems.append(f"{name}: the title wraps to {len(lines)} lines")
-        colour = "muted" if planned else "ink"
-        for i, line in enumerate(lines):
-            card.runs.append(Run(line, "serif_bold", 20, 18.5, 56 + i * 20 * lead, colour, "tile"))
-        last = 56 + (len(lines) - 1) * 20 * lead
-        for i, line in enumerate(_lines(m, "sans", 17, question, 264) if question else []):
-            card.runs.append(Run(line, "sans", 17, 18.5, last + 22 + i * 17 * lead, "body", "tile"))
+        bw, accent, planned = tk["border_px"], c["accent"], c["status"] == "planned"
+        card = Card(name, 1200, 64, (24, bw, 1176, 64 - bw), "")
+        _tile(card, tk, 0, 0, 1200, 64, dash=(6, 5) if planned else None)
+        _block(card, bw, bw, tk["rule_px"], 64 - 2 * bw, accent)
+        card.runs.append(Run(c["num"], "mono", 17, 24, 39, f"{accent}_text", "tile"))
+        title = Run(c["title"], "serif_bold", 19, 62, 39, "muted" if planned else "ink", "tile")
+        card.runs.append(title)
+        _inset(m, title, 62)
+        _within(card, m, title, 62, 500)
+        if c["breaks"]:
+            breaks = Run(c["breaks"], "sans", 17, 520, 39, "body", "tile")
+            card.runs.append(breaks)
+            _within(card, m, breaks, 520, 880)
+        if planned:
+            pieces = [(c["note"], "mono", 17, f"{accent}_text")]
+        else:
+            pieces = [
+                (f"{v[c['naive']]['value']}%", "mono", 17, "coral_text"),
+                (" → ", "mono", 17, "muted"),
+                (f"{v[c['valid']]['value']}%", "mono", 17, "teal_text"),
+                (f" {c['note']}", "sans", 17, "muted"),
+            ]
+        start = len(card.runs)
+        _line_of(card, m, 900, 39, "tile", pieces)
+        for run in card.runs[start:]:
+            _within(card, m, run, 899, 1176)
         return card
 
     return build
@@ -474,12 +655,11 @@ def layout_case(name: str):
 
 LAYOUTS = {
     "banner": layout_banner,
-    "lead-case01": layout_lead,
-    "stats-case01": layout_stats,
-    "case-01": layout_case("case-01"),
-    "case-02": layout_case("case-02"),
-    "case-03": layout_case("case-03"),
-    "case-04": layout_case("case-04"),
+    "hero": layout_hero,
+    **{f"lead-case0{n}": layout_lead(f"lead-case0{n}") for n in (1, 2, 3)},
+    "stats": layout_stats,
+    "table-head": layout_table_head,
+    **{f"row-0{n}": layout_row(f"row-0{n}") for n in (1, 2, 3, 4)},
 }
 
 
@@ -511,6 +691,8 @@ def fit_problems(m: Metrics, card: Card) -> list[str]:
             )
     for i, (a, ba) in enumerate(boxes):
         for b, bb in boxes[i + 1 :]:
+            if a.y == b.y and abs(a.x + m.advance(a.role, a.size, a.text) - b.x) <= tol:
+                continue  # two pieces of one line whose advances abut
             if ba[0] < bb[2] and bb[0] < ba[2] and ba[1] < bb[3] and bb[1] < ba[3]:
                 problems.append(f"{card.name}: {a.text!r} overlaps {b.text!r}")
     return problems
@@ -692,23 +874,23 @@ def build(
     for needle in DESIGN_STRINGS:
         if needle in blob and needle not in readme:
             raise TwinError(f"README.md does not contain {needle!r}")
+    alts = readme_alts(readme)
     values, deferred_keys = compute_values(root, cards)
     deferred: list[str] = []
     built: dict[str, Card] = {}
     for name in CARD_ORDER:
         if name not in cards:
             continue
-        keys = (
-            needed_keys({name: cards[name]})
-            if name != "lead-case01"
-            else needed_keys({"lead-case01": cards[name]})
-        )
+        keys = needed_keys({name: cards[name]})
         blocked = sorted(k for k in keys if k in deferred_keys)
         if blocked:
             say(f"DEFER {name}: {[deferred_keys[k] for k in blocked]}")
             deferred.append(name)
             continue
         card = LAYOUTS[name](cards[name], values, metrics, tokens)
+        if name not in alts:
+            raise TwinError(f"README.md has no img line with alt text for {name}")
+        card.label = alts[name]
         small = [r.text for r in card.runs if r.size < tokens["min_text_px"]]
         if small:
             raise ValueError(f"{name}: font size below {tokens['min_text_px']} px in {small}")

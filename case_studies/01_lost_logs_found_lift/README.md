@@ -5,7 +5,7 @@
 [Decision memo](decision_memo.md) · [Data contract](data_contract.md) · Notebook [`analysis.ipynb`](analysis.ipynb) · Staged-rollout analysis [`rollout/README.md`](rollout/README.md)
 
 > [!IMPORTANT]
-> **Do not ship.** Stop the experiment, repair the redesigned station's scanner, check the repaired scan logging against the routing records, and rerun under the same pre-declared design with the fix in place.
+> **Do not ship.** Stop the experiment, repair the redesigned station's scanner, check the repaired scan logging against the routing records, and rerun with the fix in place under a pre-declared design sized for an effect the production lead approves.
 >
 > - The team's dashboard comparison on day 14 showed a +6.4% relative lift in 7-day yield (95% interval +1.6% to +11.5%, p = 0.009), whose lower bound clears the +1.0% floor of the ship rule.
 > - The redesigned station's scanner loses the scan for 35% of the new-station products from the older component batch (supply line A, batches 1 to 3), the lowest-yielding batch. The routing-level sample-ratio check does not flag (chi-square 0.38), and the scan-level check does (chi-square 85.6).
@@ -175,7 +175,7 @@ Blockers come before any reading of the estimate (rule 2), so the rule returns n
 1. Stop the experiment. This simulation generates days 1 to 14 of intake only, so it makes no claim about later intake.
 2. Fix the scanner on the older component batch.
 3. Check the repaired scan logging against the routing records by arm and batch. The production lead sets the acceptable loss in advance as a margin on the new-station-minus-old-station scan rate in every supply line and batch cell, because the scan-level SRM check misses a 10% loss 80.6% of the time. An A/A test of the pipeline is a further check and does not replace this one.
-4. Rerun with the fix in place under the same pre-declared design.
+4. Rerun with the fix in place under a pre-declared design sized for an effect the production lead approves.
 
 This run's ITT estimate is valid and inconclusive. It is not pooled with the rerun, because a restart after the fix does not form the contiguous final look the boundary assumes and the cycle-time guardrail for these cohorts cannot be recovered. The batch-excluded estimate is valid outside the older batch and does not answer the decision about all products. Before rerunning, the production lead should accept that a lift of the simulated size would clear the bar only about one time in seven.
 

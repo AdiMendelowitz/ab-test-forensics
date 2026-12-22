@@ -1,22 +1,38 @@
 {
-  "banner":       {"left": "ab-test-forensics", "right": "Experiment forensics · Cases 01 to 03 built · Case 04 planned"},
-  "lead-case01":  {"kicker": "CASE 01 · LEAD FINDING",
-                   "headline": "Reading only the logged scans gives a {fpr_dash}% false-positive rate, where intent-to-treat keeps {fpr_itt}%",
-                   "rows": [
-                     {"label": "False positives under a true null", "nominal": 5, "dash": "fpr_dash", "itt": "fpr_itt"},
-                     {"label": "Coverage of the 95% interval", "nominal": 95, "dash": "cov_dash", "itt": "cov_itt"},
-                     {"label": "Lift bound clears the +1.0% floor", "nominal": null, "dash": "ship_dash", "itt": "ship_itt"}],
-                   "legend_dash": "Dashboard reading (logged scans, day 14)",
-                   "legend_itt": "Intent-to-treat (routed products)",
-                   "legend_tick": "tick = nominal",
-                   "source": "{B} runs per scenario · results/case01/oc_scenarios.csv"},
-  "stats-case01": {"tiles": [
-                     {"fill": "butter", "big": "{fpr_dash}%", "small": "false positives, nominal 5%"},
-                     {"fill": "teal",   "big": "{cov_dash}%", "small": "coverage, nominal 95%"},
-                     {"fill": "coral",  "big": "{ship_dash}%", "small": "clear the +1.0% floor"},
-                     {"fill": "blue",   "big": "χ² {chi_scan}", "small": "scan SRM flags; routing {chi_route}"}]},
-  "case-01":      {"num": "01", "accent": "coral", "title": "Lost Logs, Found Lift", "question": "Can we trust the data?", "status": "built"},
-  "case-02":      {"num": "02", "accent": "teal", "title": "The case of the ranking that's gone rank", "question": "The right quantity?", "status": "built"},
-  "case-03":      {"num": "03", "accent": "blue", "title": "When time becomes the treatment unit", "question": "Valid for the system?", "status": "built"},
-  "case-04":      {"num": "04", "accent": "butter", "title": "Specification planned", "question": "", "status": "planned"}
+  "banner":      {"left": "ab-test-forensics/", "right": "Case files on experiments that reached the wrong decision"},
+  "hero":        {"chip": "EXPERIMENT FORENSICS",
+                  "headline": ["How A/B tests reach ", "the wrong decision", ", and how to catch it first"],
+                  "accent": 1,
+                  "dek": "Most experimentation material teaches how to reach p < 0.05. These case files start a step earlier: does the comparison in front of you still have a causal interpretation?",
+                  "button": "Read Case 01 →"},
+  "lead-case01": {"accent": "coral", "kicker": "CASE 01 · LEAD FINDING",
+                  "headline": "Reading only the logged scans takes false positives from {fpr_itt}% to {fpr_dash}%",
+                  "rows": [
+                    {"label": "False positives under a true null", "nominal": 5, "a": "fpr_dash", "b": "fpr_itt"},
+                    {"label": "Coverage of the 95% interval", "nominal": 95, "a": "cov_dash", "b": "cov_itt"},
+                    {"label": "Lift bound clears the +1.0% floor", "nominal": null, "a": "ship_dash", "b": "ship_itt"}],
+                  "legend_a": "dashboard reading", "legend_b": "intent-to-treat", "legend_tick": "nominal",
+                  "source": "{B} runs per scenario · oc_scenarios.csv"},
+  "lead-case02": {"accent": "teal", "kicker": "CASE 02 · LEAD FINDING",
+                  "headline": "Testing impressions as independent rejects a true null in {c02_naive}% of A/A splits, where the user-level read keeps {c02_delta}%",
+                  "rows": [
+                    {"label": "False positives across {c02_splits} A/A splits of real users", "nominal": 5, "a": "c02_naive", "b": "c02_delta"}],
+                  "legend_a": "impression-level test", "legend_b": "user-level delta method", "legend_tick": "nominal",
+                  "source": "{c02_splits} A/A splits · EB-NeRD readers, simulated treatment"},
+  "lead-case03": {"accent": "blue", "kicker": "CASE 03 · LEAD FINDING",
+                  "headline": "With 24-hour epochs, an hour-level test rejects a true null in {c03_hour}% of draws, where the epoch jackknife rejects {c03_jack}%",
+                  "rows": [
+                    {"label": "False positives under a true null", "nominal": 5, "a": "c03_hour", "b": "c03_jack"}],
+                  "legend_a": "hour-level test", "legend_b": "epoch-level jackknife", "legend_tick": "nominal",
+                  "source": "{c03_B} draws · OPSD 2019 load, simulated incentive"},
+  "stats":       {"tiles": [
+                    {"fill": "coral",  "kicker": "CASE 01 · DASHBOARD",     "big": "{fpr_dash}%",   "small": "false positives, nominal 5%"},
+                    {"fill": "teal",   "kicker": "CASE 02 · PER IMPRESSION", "big": "{c02_naive}%",  "small": "false positives, nominal 5%"},
+                    {"fill": "blue",   "kicker": "CASE 03 · PER HOUR",       "big": "{c03_hour}%",   "small": "false positives, nominal 5%"},
+                    {"fill": "butter", "kicker": "CASE 01 · SRM ON SCANS",   "big": "χ² {chi_scan}", "small": "routing χ² {chi_route}"}]},
+  "table-head":  {"cols": ["CASE", "WHAT BREAKS", "NAIVE → VALID"]},
+  "row-01":      {"num": "01", "accent": "coral",  "title": "Lost Logs, Found Lift", "breaks": "Scans lost on one side", "naive": "fpr_dash", "valid": "fpr_itt", "note": "ITT", "status": "built"},
+  "row-02":      {"num": "02", "accent": "teal",   "title": "The case of the ranking that's gone rank", "breaks": "Impressions tested as independent", "naive": "c02_naive", "valid": "c02_delta", "note": "user level", "status": "built"},
+  "row-03":      {"num": "03", "accent": "blue",   "title": "When time becomes the treatment unit", "breaks": "Hours in one epoch share a coin", "naive": "c03_hour", "valid": "c03_jack", "note": "jackknife", "status": "built"},
+  "row-04":      {"num": "04", "accent": "butter", "title": "Specification planned", "breaks": "", "naive": null, "valid": null, "note": "PLANNED", "status": "planned"}
 }
