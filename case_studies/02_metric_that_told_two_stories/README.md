@@ -1,8 +1,8 @@
-# Case 02: The metric that told two stories
+# Case 02: The case of the ranking that's gone rank
 
 *What does a ratio metric actually estimate?*
 
-[Decision memo](decision_memo.md) · [Data contract](data_contract.md) · [Notebook `analysis.ipynb`](analysis.ipynb) · [Large-variant check `large_variant_check.md`](large_variant_check.md)
+[Decision memo](decision_memo.md) · [Data contract](data_contract.md) · [Notebook `analysis.ipynb`](analysis.ipynb) · [Large-variant check `large_variant_check.md`](large_variant_check.md) · [Blog post, part I](https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-1.html)
 
 > [!IMPORTANT]
 > **Do not ship the ranking change as an engagement gain.**

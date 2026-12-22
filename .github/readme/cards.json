@@ -16,7 +16,7 @@
                      {"fill": "coral",  "big": "{ship_dash}%", "small": "clear the +1.0% floor"},
                      {"fill": "blue",   "big": "χ² {chi_scan}", "small": "scan SRM flags; routing {chi_route}"}]},
   "case-01":      {"num": "01", "accent": "coral", "title": "Lost Logs, Found Lift", "question": "Can we trust the data?", "status": "built"},
-  "case-02":      {"num": "02", "accent": "teal", "title": "The metric that told two stories", "question": "The right quantity?", "status": "built"},
+  "case-02":      {"num": "02", "accent": "teal", "title": "The case of the ranking that's gone rank", "question": "The right quantity?", "status": "built"},
   "case-03":      {"num": "03", "accent": "blue", "title": "When time becomes the treatment unit", "question": "Valid for the system?", "status": "built"},
   "case-04":      {"num": "04", "accent": "butter", "title": "Specification planned", "question": "", "status": "planned"}
 }

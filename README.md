@@ -60,7 +60,7 @@ Reproducible case studies in how online experiments produce the wrong decision, 
 </picture></a>
 <a href="case_studies/02_metric_that_told_two_stories/README.md"><picture>
 <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-02.svg">
-<img src=".github/readme/light/case-02.svg" width="24%" alt="Case 02: The metric that told two stories. Are we estimating the right quantity?">
+<img src=".github/readme/light/case-02.svg" width="24%" alt="Case 02: The case of the ranking that's gone rank. Are we estimating the right quantity?">
 </picture></a>
 <a href="case_studies/03_when_time_becomes_the_unit/README.md"><picture>
 <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-03.svg">
@@ -150,7 +150,7 @@ Measured across 5,000 simulated experiments per scenario; rates in per cent, Mon
 
 Read the Case 01 blog posts, [part I](https://blog.adimendelowitz.dev/ab-test-forensics/lost-logs-found-lift-part-1.html) · [part II](https://blog.adimendelowitz.dev/ab-test-forensics/lost-logs-found-lift-part-2.html) · [part III](https://blog.adimendelowitz.dev/ab-test-forensics/lost-logs-found-lift-part-3.html)
 
-### 02 · The metric that told two stories
+### 02 · The case of the ranking that's gone rank
 
 - A user-randomised, event-analysed ratio metric with heavy-tailed exposure and a treatment-induced denominator shift.
 - The notebook states three estimands side by side, compares the delta-method, jackknife and bootstrap intervals, and measures the naive interval's Type I error (B = 2,000 per scenario).
