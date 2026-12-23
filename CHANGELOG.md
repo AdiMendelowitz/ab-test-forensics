@@ -2,6 +2,10 @@
 
 All entries precede the first release (0.1.0). Dates are commit dates.
 
+## 23 December 2026
+
+- Inference and diagnostics fail closed: a failed bootstrap gives no p-value, missing numerators, denominators and stratum keys raise, missing segment values are reported as their own row, merges check key uniqueness, the time-block estimators reject non-finite input and layouts the variance formulas do not cover; the test that pinned an infinite observed statistic to the smallest exact p-value in tests/unit/test_time_block.py now expects a ValueError; the ratio estimator's docstring states the p-value for a zero or non-finite standard error; the docstrings of the operating-characteristic summary (when Monte Carlo standard errors are undefined), the invariant result (the added missing-value row), the difference in means (the default analysis unit is a label the caller sets) and the time-block module (which functions take an array namespace) now match the code; the dev tools' lock moves filelock to 4.3 or later (no matching commit).
+
 ## 21 December 2026
 
 - Tests and CI: a golden test compares one small unit of each of Cases 01 to 03 with fixtures in tests/golden/ (new script scripts/make_golden_fixtures.py), CI gains a Windows job, the public-reader check also catches JSON-escaped Windows paths, the pre-commit ruff revision matches uv.lock, an internal action id is removed from a docstring and a help text, the README values guard's docstrings and comments now describe its anchoring, code-span and standard-error rules as the code applies them (an unused noqa is removed if the linter flags it), the OPSD fetch script's docstring states that a missing column refuses before any count, the NumPy floor is 2.0 and array-api-strict joins the dev group (no matching commit).

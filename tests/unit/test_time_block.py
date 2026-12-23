@@ -549,7 +549,9 @@ def test_exact_test_matches_a_loop(resolution):
     p_value, n_reps = tb.ht_exact_test(y, eid, observed_abs=observed, **kw)
     assert n_reps == reps and close(p_value, expected, atol=1e-15)
     assert tb.ht_exact_test(y, eid, observed_abs=0.0, **kw)[0] == 1.0
-    assert tb.ht_exact_test(y, eid, observed_abs=float("inf"), **kw)[0] == 1 / (1 + reps)
+    for bad in (float("inf"), float("nan")):
+        with pytest.raises(ValueError, match="observed_abs"):
+            tb.ht_exact_test(y, eid, observed_abs=bad, **kw)
 
 
 @pytest.fixture(params=["numpy", "array_api_strict"])

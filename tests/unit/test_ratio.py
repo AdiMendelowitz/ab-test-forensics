@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import dataclasses
 import math
+import re
+import warnings
 from fractions import Fraction
 
 import numpy as np
@@ -245,3 +247,40 @@ def test_arrays_kernel_validates_inputs():
         ratio_of_sums_arrays(c_t[:1], m_t[:1], c_c, m_c, estimand="E2")
     with pytest.raises(ValueError):
         ratio_of_sums_arrays(c_t, np.zeros_like(m_t), c_c, m_c, estimand="E2")
+
+
+def test_failed_bootstrap_gives_no_p_value() -> None:
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        result = ratio_of_sums_arrays(
+            [3.0, 2.0, 4.0, 1.0],
+            [10.0, 10.0, 10.0, 10.0],
+            [1.0, 0.0, 0.0],
+            [5.0, 0.0, 0.0],
+            estimand="E2",
+            method="bootstrap",
+            resamples=50,
+            seed=1,
+        )
+    assert math.isnan(result.p_value)
+    assert math.isnan(result.standard_error)
+    assert any(re.match(r"the bootstrap failed: [1-9]\d* of 50 ", w) for w in result.warnings)
+
+
+@pytest.mark.parametrize(("control_clicks", "expected"), [(1.0, 0.0), (2.0, 1.0)])
+def test_zero_standard_error_p_value(control_clicks: float, expected: float) -> None:
+    ten = np.full(3, 10.0)
+    result = ratio_of_sums_arrays(
+        np.full(3, 2.0), ten, np.full(3, control_clicks), ten, estimand=EST
+    )
+    assert result.standard_error == 0.0
+    assert result.p_value == expected
+
+
+@pytest.mark.parametrize("bad", [np.nan, np.inf])
+@pytest.mark.parametrize("column", ["clicks", "inviews"])
+def test_missing_numerator_or_denominator_raises(column: str, bad: float) -> None:
+    f = _arms(10, seed=1).astype({"clicks": float, "inviews": float})
+    f.loc[0, column] = bad
+    with pytest.raises(ValueError, match=f"column '{column}' has 1 missing or non-finite"):
+        _ros(f)

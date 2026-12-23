@@ -172,8 +172,8 @@ def exposure_rate_by_segment(
     """Share of assigned units with at least one exposure event, per arm and segment.
 
     Joins ``assignments`` to ``users`` on ``user_col`` (left join: assigned users with no
-    row in ``users`` are kept with NA segments and counted in a warning, never dropped
-    silently), flags each user as exposed if they
+    row in ``users`` are kept and counted in a warning, never dropped silently; a missing
+    segment value is reported in a row labelled ``(missing)``), flags each user as exposed if they
     appear in ``exposures`` at least once, and compares the exposure rate between the two
     named arms within every segment with a two-proportion z-test. The overall row is
     included so that the reader sees where the aggregate gap comes from.
@@ -196,8 +196,9 @@ def exposure_rate_by_segment(
         )
 
     warnings: list[str] = []
+    # one row per user in ``users``: a duplicate would multiply assigned rows
     joined = assignments[[user_col, arm_col]].merge(
-        users[[user_col, *segment_cols]], on=user_col, how="left"
+        users[[user_col, *segment_cols]], on=user_col, how="left", validate="many_to_one"
     )
     unmatched = int(joined[list(segment_cols)].isna().all(axis=1).sum())
     if unmatched:
@@ -212,7 +213,21 @@ def exposure_rate_by_segment(
             f"{stray} exposed users are not in assignments; ignored, but this is itself a finding."
         )
 
-    two_arms = joined[joined[arm_col].isin([treatment_arm, control_arm])]
+    two_arms = joined[joined[arm_col].isin([treatment_arm, control_arm])].copy()
+    n_na = int(two_arms[list(segment_cols)].isna().any(axis=1).sum())
+    if n_na:
+        warnings.append(
+            f"{n_na} assigned users have a missing segment value; reported as (missing)"
+        )
+    for col in segment_cols:
+        # the pivot below drops NA keys, so NA needs a label of its own
+        if not two_arms[col].isna().any():
+            continue
+        if not isinstance(two_arms[col].dtype, pd.CategoricalDtype):
+            two_arms[col] = two_arms[col].astype(object)
+        elif "(missing)" not in two_arms[col].cat.categories:
+            two_arms[col] = two_arms[col].cat.add_categories("(missing)")
+        two_arms[col] = two_arms[col].fillna("(missing)")
     grouped = (
         two_arms.groupby([*segment_cols, arm_col], dropna=False, observed=True)["exposed"]
         .agg(n_assigned="size", n_exposed="sum")

@@ -3,8 +3,8 @@ variance that respects that unit or is labelled naive.
 
 Every function reads arrays from one hourly frame (outcome, assignment, epoch id, epoch position)
 and returns a result that carries a status, so a draw that cannot be analysed is counted instead of
-raising. The array functions accept an array namespace `xp` and use only operations of the array
-API standard, with numpy at the pandas and Welch boundary.
+raising; invalid input raises. The exposure contrasts and the window helpers run on numpy; the
+other array functions take an array namespace `xp`, with numpy at the pandas and Welch boundary.
 
 References: Bojinov, Simchi-Levi and Zhao (2023), Design and Analysis of Switchback Experiments,
 Management Science 69(7), 3759 to 3777. Kiefer and Vogelsang (2005), A New Asymptotic Theory for
@@ -148,6 +148,18 @@ def one_dependent_variance(u, xp=np) -> tuple:
     return (float(v) if u.ndim == 1 else v), n_bad
 
 
+def _require_clean(**arrays) -> None:
+    """Raise unless every array is one-dimensional, finite and as long as the others."""
+    values = {name: np.asarray(v) for name, v in arrays.items()}
+    shapes = {name: v.shape for name, v in values.items()}
+    if any(v.ndim != 1 for v in values.values()) or len(set(shapes.values())) > 1:
+        raise ValueError(f"arguments must be one-dimensional and of equal length, got {shapes}")
+    for name, v in values.items():
+        n_bad = int((~np.isfinite(v)).sum())
+        if n_bad:
+            raise ValueError(f"argument '{name}' has {n_bad} non-finite values")
+
+
 def _retained(epoch_position, washout) -> np.ndarray:
     return np.asarray(epoch_position) > washout
 
@@ -169,6 +181,7 @@ def epoch_difference(
     y, a, epoch_id, epoch_position, *, washout=0, variance="jackknife", xp=np
 ) -> TimeBlockResult:
     """E-B (variance="jackknife") and E-C (variance="one_dependent") on the retained hours."""
+    _require_clean(y=y, a=a, epoch_id=epoch_id, epoch_position=epoch_position)
     if variance not in ("jackknife", "one_dependent"):
         raise ValueError(f"variance must be 'jackknife' or 'one_dependent', got {variance!r}")
     y, a, epoch_id = np.asarray(y, float), np.asarray(a, float), np.asarray(epoch_id)
@@ -240,6 +253,7 @@ def fixed_b_critical_value(b, level=0.975) -> tuple[float, str]:
 
 def hac_difference(y, a, epoch_position, *, bandwidth, washout=0, xp=np) -> TimeBlockResult:
     """E-D: regression of y on a over the retained hours, Bartlett HAC variance, fixed-b value."""
+    _require_clean(y=y, a=a, epoch_position=epoch_position)
     y, a = np.asarray(y, float), np.asarray(a, float)
     keep = _retained(epoch_position, washout)
     b = bandwidth / len(y)
@@ -286,6 +300,8 @@ def hac_difference(y, a, epoch_position, *, bandwidth, washout=0, xp=np) -> Time
 def _window_probabilities(epoch_id, k, p) -> np.ndarray:
     """p ** n_t with n_t the distinct epochs among hours t - k to t; NaN for hours 1 to k."""
     epoch_id = np.asarray(epoch_id)
+    if not np.isin(np.diff(epoch_id), (0, 1)).all():
+        raise ValueError("epoch_id must be non-decreasing in steps of 0 or 1")
     out = np.full(len(epoch_id), np.nan)
     out[k:] = p ** (epoch_id[k:] - epoch_id[:-k] + 1)
     return out
@@ -322,6 +338,11 @@ def _ht_estimates(y, a_rows, epoch_id, *, k, resolution, L, p, xp=np):  # noqa: 
     return xp.sum(y[k:] * (w1 / p1 - w0 / p0), axis=1) / (n - k)
 
 
+def _design_epoch_ids(T, L) -> np.ndarray:  # noqa: N803
+    """``epoch_id`` of ``switchback_load.epoch_layout``: first and last epochs 2L hours."""
+    return np.minimum(np.maximum(np.arange(T) // L - 1, 0), T // L - 3)
+
+
 def _variance_bound(u, w, m) -> float:
     """sigma_U^2 of the Case 03 design specification (the bound's unbiased estimator)."""
     n = len(u) // m
@@ -344,6 +365,7 @@ def lag_p_effect(
     xp=np,
 ) -> TimeBlockResult:
     """E-E-hour and E-E-period: Horvitz-Thompson estimate and, where the design has one, a bound."""
+    _require_clean(y=y, a=a, epoch_id=epoch_id)
     _check_design(resolution, k, L, p)
     y, a, epoch_id = np.asarray(y, float), np.asarray(a, float), np.asarray(epoch_id)
     period = resolution == "period"
@@ -372,6 +394,11 @@ def lag_p_effect(
         note = "the variance bound is stated at hour resolution only when L = k"
     elif len(unit) % m or len(unit) // m < 4:
         note = "the variance bound needs T / m to be an integer of at least 4"
+    elif not np.array_equal(epoch_id, _design_epoch_ids(len(y), L)):
+        note = (
+            "the variance bound is stated for the design epoch schedule; "
+            "epoch_id does not follow it"
+        )
     if note is not None:
         return TimeBlockResult(**base, notes=(note,))
     sigma2 = _variance_bound(unit, w, m)
@@ -396,7 +423,10 @@ def ht_exact_test(
     xp=np,
 ) -> tuple[float, int]:
     """Randomisation p-value of |estimate| under R fresh epoch assignments (sharp null)."""
+    _require_clean(y=y, epoch_id=epoch_id)
     _check_design(resolution, k, L, p)
+    if not math.isfinite(float(observed_abs)):
+        raise ValueError(f"observed_abs must be finite, got {observed_abs}")
     epoch_id = np.asarray(epoch_id)
     n_epochs = int(epoch_id.max()) + 1
     coins = np.random.default_rng(seed_sequence).random((R, n_epochs)) < p
@@ -457,11 +487,14 @@ def exposure_contrast(
     y, a, epoch_id, epoch_position, *, k, contrast, variance, xp=np
 ) -> TimeBlockResult:
     """E-F ("hajek"), E-G ("switch_on") and E-H ("exit") with their allowed variance forms."""
+    _require_clean(y=y, a=a, epoch_id=epoch_id, epoch_position=epoch_position)
     if contrast not in _ALLOWED or variance not in _ALLOWED[contrast][2]:
         raise ValueError(f"contrast {contrast!r} does not allow variance {variance!r}")
     name, estimand, _ = _ALLOWED[contrast]
     y, a, epoch_id = np.asarray(y, float), np.asarray(a, float), np.asarray(epoch_id)
     v1, e1, v0, e0 = _GROUPS[contrast](y, a, epoch_id, epoch_position, k)
+    if variance == "one_dependent" and k > np.bincount(epoch_id).min():
+        raise ValueError(f"k={k} exceeds the shortest epoch; this variance needs k <= L")
     n_epochs = int(epoch_id.max()) + 1
     method = {
         "welch": "Welch",

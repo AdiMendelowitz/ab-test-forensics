@@ -88,3 +88,15 @@ def test_missing_column_raises() -> None:
             received_time_col="received_at",
             analysis_time=t0,
         )
+
+
+def test_duplicated_user_in_assignments_raises() -> None:
+    events, assignments, t0 = _events(n=1_000)
+    with pytest.raises(pd.errors.MergeError):
+        event_arrival_lag(
+            events,
+            pd.concat([assignments, assignments.head(1)]),
+            event_time_col="ordered_at",
+            received_time_col="received_at",
+            analysis_time=t0 + pd.Timedelta(days=14),
+        )

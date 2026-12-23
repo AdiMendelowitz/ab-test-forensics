@@ -107,8 +107,9 @@ class InvariantResult:
     """Per-metric balance checks between arms on a stated population.
 
     ``table`` has one row per metric: kind (numeric or categorical), the per-arm summary,
-    the test statistic, p-value and flag. ``flagged`` lists the metrics whose p-value fell
-    below ``alpha``. This is a diagnostic; it has no estimand.
+    the test statistic, p-value and flag. A metric with missing values gets a second row,
+    ``<metric>[missing]``, comparing the share missing. ``flagged`` lists the rows whose
+    p-value fell below ``alpha``. This is a diagnostic; it has no estimand.
     """
 
     level: str
@@ -218,6 +219,7 @@ class BootstrapResult:
         "resampling units with replacement mimics the sampling of units from the population",
     )
     warnings: tuple[str, ...] = field(default_factory=tuple)
+    n_nonfinite: int = 0
 
     def summary(self) -> str:
         return (
