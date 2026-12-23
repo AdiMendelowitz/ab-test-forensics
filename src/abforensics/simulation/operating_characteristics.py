@@ -335,7 +335,8 @@ def summarise(reps: pd.DataFrame) -> pd.DataFrame:
     Replicates whose estimate is undefined (a zero rate in an arm) are counted in
     ``n_undefined`` and excluded from every statistic, so all statistics share one
     denominator, ``B``; with fewer than two defined estimates the Monte Carlo standard
-    errors are NaN.
+    errors of the means (mean estimate and the two biases) are NaN. The standard error of a
+    rate is NaN only when no estimate is defined, and 0.0 when exactly one is.
     """
     flags = _replicate_flags(reps)
     rows = []

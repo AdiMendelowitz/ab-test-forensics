@@ -40,8 +40,9 @@ def event_arrival_lag(
     for col in (event_time_col, received_time_col, user_col):
         if col not in events.columns:
             raise ValueError(f"column {col!r} not in events")
+    # one row per user in ``assignments``: a duplicate would multiply events
     joined = events[[user_col, event_time_col, received_time_col]].merge(
-        assignments[[user_col, arm_col]], on=user_col, how="inner"
+        assignments[[user_col, arm_col]], on=user_col, how="inner", validate="many_to_one"
     )
     dropped = len(events) - len(joined)
     warnings: list[str] = []

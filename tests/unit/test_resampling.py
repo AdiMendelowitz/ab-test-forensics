@@ -131,3 +131,27 @@ def test_input_errors() -> None:
         cluster_bootstrap(frame, "draw_id", CTR, resamples=10, seed=0, estimand=EST, alpha=1.5)
     with pytest.raises(ValueError, match="interval"):
         cluster_bootstrap(frame, "draw_id", CTR, resamples=10, seed=0, estimand=EST, interval="bca")
+
+
+def test_non_finite_resamples_are_counted() -> None:
+    frame = pd.DataFrame({"draw_id": [0, 1, 2], "inviews": [5, 0, 0], "clicks": [1, 0, 0]})
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = cluster_bootstrap(
+            frame,
+            "draw_id",
+            lambda t: (t["clicks"] / t["inviews"]).to_numpy(),
+            resamples=50,
+            seed=1,
+            estimand=EST,
+        )
+    assert r.n_nonfinite > 0
+
+
+def test_percentile_levels_are_alpha_over_two() -> None:
+    frame = _events(40, seed=3)
+    r = cluster_bootstrap(frame, "draw_id", CTR, resamples=1000, seed=7, estimand=EST)
+    assert r.lower == np.quantile(r.distribution, 0.025)
+    assert r.upper == np.quantile(r.distribution, 0.975)
+    r = cluster_bootstrap(frame, "draw_id", CTR, resamples=1000, seed=7, estimand=EST, alpha=0.10)
+    assert r.lower == np.quantile(r.distribution, 0.05)
+    assert r.upper == np.quantile(r.distribution, 0.95)

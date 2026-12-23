@@ -218,3 +218,43 @@ def test_exposure_invalid_inputs() -> None:
             treatment_arm="treatment",
             control_arm="control",
         )
+
+
+def _segment_rates(users, assignments, exposures):
+    return exposure_rate_by_segment(
+        assignments,
+        exposures,
+        users,
+        segment_cols=["platform", "old"],
+        treatment_arm="treatment",
+        control_arm="control",
+    )
+
+
+@pytest.mark.parametrize("dtype", ["object", "category"])
+def test_na_segment_rows_are_reported(dtype: str) -> None:
+    users, assignments, exposures = _experiment()
+    users["platform"] = users["platform"].astype(dtype)
+    users.loc[users.index[:50], "platform"] = np.nan
+    before = users.copy()
+    r = _segment_rates(users, assignments, exposures)
+    segments = r.table[r.table["platform"] != "<all>"]
+    assert "(missing)" in set(segments["platform"])
+    overall = r.table[r.table["platform"] == "<all>"].iloc[0]
+    for arm in ("treatment", "control"):
+        assert segments[f"n_assigned_{arm}"].sum() == overall[f"n_assigned_{arm}"]
+    assert any(w.startswith("50 assigned users have a missing segment value") for w in r.warnings)
+    pd.testing.assert_frame_equal(users, before)
+
+
+def test_duplicated_user_in_users_raises() -> None:
+    users, assignments, exposures = _experiment(n=1_000)
+    with pytest.raises(pd.errors.MergeError):
+        _segment_rates(pd.concat([users, users.head(1)]), assignments, exposures)
+
+
+def test_one_missing_value_adds_a_missing_row() -> None:
+    pop = balanced_population(n=1_000).astype({"pre_orders": float})
+    pop.loc[0, "pre_orders"] = np.nan
+    r = invariant_check(pop, arm_col="arm", metric_cols=["pre_orders"], **ARMS)
+    assert "pre_orders[missing]" in set(r.table["metric"])

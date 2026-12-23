@@ -220,7 +220,19 @@ def ratio_of_sums_arrays(
         warnings.extend(dict.fromkeys((*b_rel.warnings, *b_abs.warnings)))
         boot_resamples, boot_seed = resamples, seed
 
-    p_value = float(2 * stats.norm.sf(abs(diff) / se)) if se > 0 else (1.0 if diff == 0 else 0.0)
+    n_bad = max(b_rel.n_nonfinite, b_abs.n_nonfinite) if method == "bootstrap" else 0
+    if n_bad or not math.isfinite(se):
+        p_value = math.nan
+        reason = (
+            f"the bootstrap failed: {n_bad} of {resamples} resamples are not finite"
+            if method == "bootstrap"
+            else f"the standard error is not finite: {se} from {len(c_t)} + {len(c_c)} units"
+        )
+        warnings.append(f"{reason}; the p-value is undefined")
+    elif se > 0:
+        p_value = float(2 * stats.norm.sf(abs(diff) / se))
+    else:
+        p_value = 1.0 if diff == 0 else 0.0
     return RatioOfSumsResult(
         estimand=estimand,
         numerator=numerator,
@@ -292,7 +304,9 @@ def ratio_of_sums(
     Delta-method intervals: the absolute difference is normal with Var = Var(R_t) + Var(R_c);
     the relative lift uses the log ratio, Var(log R) ~ Var(R) / R^2. The jackknife uses the
     same two forms with jackknife variances of R and of log R. The p-value tests a zero
-    difference with a normal reference in all three methods.
+    difference with a normal reference in all three methods. p is 1.0 when the standard error
+    and the difference are both zero, 0.0 when only the standard error is zero, and NaN when the
+    standard error is not finite (or any bootstrap resample is not).
     """
     if method not in METHODS:
         raise ValueError(f"method must be one of {METHODS}; got {method!r}")
@@ -303,6 +317,11 @@ def ratio_of_sums(
             raise ValueError(f"column {col!r} not in frame")
     if frame[unit_col].isna().any() or frame[arm_col].isna().any():
         raise ValueError("unit and arm columns must have no missing values")
+    for col in (numerator, denominator):
+        values = frame[col].to_numpy(dtype=float, na_value=np.nan)
+        n_bad = int((~np.isfinite(values)).sum())
+        if n_bad:
+            raise ValueError(f"column {col!r} has {n_bad} missing or non-finite values")
 
     units = frame.groupby([unit_col, arm_col], sort=False)[[numerator, denominator]].sum()
     unit_ids = units.index.get_level_values(unit_col)

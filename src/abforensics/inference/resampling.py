@@ -81,6 +81,10 @@ def _unit_sums(
     if not value_cols:
         raise ValueError("frame has no numeric columns to total")
     _require_finite(frame, value_cols)
+    for col in extra_keys:
+        n_missing = int(frame[col].isna().sum())
+        if n_missing:
+            raise ValueError(f"key column {col!r} has {n_missing} missing values")
     sums = frame.groupby(keys, sort=False)[value_cols].sum()
     if len(sums) < 2:
         raise ValueError("at least two units are required")
@@ -211,8 +215,9 @@ def cluster_bootstrap(
     warnings: list[str] = []
     if interval == "percentile" and resamples < 1000:
         warnings.append(f"percentile interval from {resamples} resamples; about 1,000 are advised")
-    if not np.all(np.isfinite(dist)):
-        warnings.append("some bootstrap statistics are not finite")
+    n_nonfinite = int((~np.isfinite(dist)).sum())
+    if n_nonfinite:
+        warnings.append(f"some bootstrap statistics are not finite ({n_nonfinite} of {resamples})")
     return BootstrapResult(
         statistic_name=_statistic_name(statistic),
         estimand=estimand,
@@ -228,5 +233,6 @@ def cluster_bootstrap(
         resamples=resamples,
         seed=seed,
         distribution=dist,
+        n_nonfinite=n_nonfinite,
         warnings=tuple(warnings),
     )

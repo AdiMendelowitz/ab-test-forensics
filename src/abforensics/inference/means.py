@@ -38,7 +38,8 @@ def difference_in_means(
     estimand
         The quantity targeted, recorded on the result.
     analysis_unit
-        The unit each value belongs to; recorded, not inferred.
+        A label carried into the result, never inferred from the data. It defaults to
+        ``"user"``; callers analysing another unit must pass it.
     lift
         When False, the log-ratio lift and its interval are not computed: both are NaN and no
         warning is added. The Welch fields are unchanged. For callers that need only the
