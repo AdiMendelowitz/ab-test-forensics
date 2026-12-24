@@ -7,7 +7,7 @@
 </picture>
 </p>
 
-Read the [decision memo](decision_memo.md), the [data contract](data_contract.md), the notebook [`analysis.ipynb`](analysis.ipynb), the [large-variant check](large_variant_check.md) or the blog post [part I](https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-1.html).
+Read the [decision memo](decision_memo.md), the [data contract](data_contract.md), the notebook [`analysis.ipynb`](analysis.ipynb), the [large-variant check](large_variant_check.md) or the blog posts [part I](https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-1.html) and [part II](https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-2.html).
 
 > [!IMPORTANT]
 > **Do not ship the ranking change as an engagement gain.**
