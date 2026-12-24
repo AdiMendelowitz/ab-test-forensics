@@ -189,7 +189,7 @@ Measured across 5,000 simulated experiments per scenario; rates in per cent, Mon
 </picture></a>
 </p>
 
-Read the [investigation](case_studies/02_metric_that_told_two_stories/README.md), the [decision memo](case_studies/02_metric_that_told_two_stories/decision_memo.md) or the blog post [part I](https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-1.html).
+Read the [investigation](case_studies/02_metric_that_told_two_stories/README.md), the [decision memo](case_studies/02_metric_that_told_two_stories/decision_memo.md) or the blog posts [part I](https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-1.html) and [part II](https://blog.adimendelowitz.dev/ab-test-forensics/two-faced-metric-part-2.html).
 
 <details>
 <summary><strong>More on Case 02</strong></summary>
