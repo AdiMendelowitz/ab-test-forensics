@@ -616,6 +616,22 @@ def run_grid(
     if not chosen:
         print(f"case03: no unit matches --only {only}", file=sys.stderr)
         return 2
+    if only not in (None, "all"):
+        # only a missing record lets a partial run through; one that cannot be read may be complete
+        try:
+            meta = json.loads((folder / "oc_meta.json").read_text(encoding="utf-8"))
+            held = "a complete record" if meta.get("complete") is True else None
+        except FileNotFoundError:
+            held = None
+        except (OSError, ValueError, AttributeError):
+            held = "a record that could not be read"
+        if held:
+            print(
+                f"case03: {folder} holds {held}; a partial run (--only {only}) would "
+                "overwrite it. Use another folder or remove the record.",
+                file=sys.stderr,
+            )
+            return 2
     (folder / "parts").mkdir(parents=True, exist_ok=True)
     lengths = sorted({n for s, n in chosen if s.role == "main"})
     main = [s for s in series if s.role == "main"]

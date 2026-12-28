@@ -247,8 +247,10 @@ def cmd_oc(
 
     Work is split into units, one per simulated population group: the null scenarios (A,
     B), the effect scenarios together with the loss sweep (C, D, F and every loss value, all
-    on one population per replicate), and one unit per yield-deficit value other than
-    the configured offset, which reuses scenario D's first replicates. Each unit's
+    on one population per replicate), and one unit per yield-deficit value. The configured
+    offset gets no unit of its own, and reuses scenario D's first replicates, only when the
+    sweep value equals it, the sweep has no more replicates than the scenarios, and the
+    incident affects the same arm as in scenario D. Each unit's
     replicate-level rows are cached under ``results/<case>/parts/`` in a file named by a
     hash of everything that determines them: the validated generator parameters (less the
     incident's loss settings, which the variants carry), the ship margin, the variants, B,

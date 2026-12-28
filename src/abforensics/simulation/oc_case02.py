@@ -295,6 +295,17 @@ def summarise(
     return pd.DataFrame(scenarios), pd.DataFrame(rules)
 
 
+def undefined_counts(rows: pd.DataFrame) -> pd.DataFrame:
+    """Replicates per scenario and estimator whose estimate or interval bound is NaN.
+
+    ``p_value`` is not counted: it is NaN by design for the bootstrap estimator.
+    """
+    undefined = rows[["estimate", "ci_low", "ci_high"]].isna().any(axis=1)
+    return (
+        undefined.groupby([rows.scenario, rows.estimator]).sum().rename("n_undefined").reset_index()
+    )
+
+
 def story_holds(replicate_rows: pd.DataFrame) -> bool:
     naive = replicate_rows[replicate_rows.estimator == "naive_e2"].iloc[0]
     delta = replicate_rows[replicate_rows.estimator == "delta_e2"].iloc[0]
@@ -359,6 +370,16 @@ def run_oc_case02(
         ["scenario", "replicate", "estimator"], ignore_index=True
     )
     rows.to_parquet(out_dir / "oc_replicates.parquet", index=False)
+    counts = undefined_counts(rows)
+    print(
+        f"case02: n_undefined={counts.n_undefined.sum()} across {len(counts)} "
+        "scenario-estimator rows"
+    )
+    for row in counts[counts.n_undefined > 0].itertuples():
+        print(
+            f"case02: n_undefined={row.n_undefined} scenario={row.scenario} "
+            f"estimator={row.estimator}"
+        )
     scenarios, rules = summarise(rows, truths)
     scenarios.to_csv(out_dir / "oc_scenarios.csv", index=False, lineterminator="\n")
     rules.to_csv(out_dir / "oc_rule.csv", index=False, lineterminator="\n")

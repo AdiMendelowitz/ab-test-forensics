@@ -594,3 +594,60 @@ def test_slow_harness_null_rates():
         print(f"{note}: {label} {value:.4f}, B={row.B}, MC SE {se:.4f}")
     assert 0.9064 <= cover.coverage <= 0.9936
     assert 0.0064 <= reject.rejection <= 0.0936
+
+
+def test_partial_run_leaves_a_complete_record_untouched(tmp_path):
+    record = tmp_path / "rec"
+    record.mkdir()
+    committed = ROOT / "results" / "case03"
+    for path in (*committed.glob("*.csv"), committed / "oc_meta.json"):
+        shutil.copy(path, record / path.name)
+
+    def hashes():
+        return {
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in record.rglob("*")
+            if p.is_file()
+        }
+
+    before = hashes()
+    code = oc.run_grid(record, [tiny_series(41)], TINY, SETTINGS, only="L6", label="rec")
+    assert hashes() == before
+    assert code == 2
+
+
+def test_partial_run_into_an_empty_folder_writes_an_incomplete_record(tmp_path):
+    assert oc.run_grid(tmp_path, [tiny_series(41)], TINY, SETTINGS, only="L6") == 0
+    assert json.loads((tmp_path / "oc_meta.json").read_text())["complete"] is False
+
+
+@pytest.mark.parametrize("damage", ["truncated", "invalid", "unreadable"])
+def test_partial_run_refuses_a_record_it_cannot_read(tmp_path, capsys, damage):
+    record = tmp_path / "rec"
+    record.mkdir()
+    committed = ROOT / "results" / "case03"
+    for path in (*committed.glob("*.csv"), committed / "oc_meta.json"):
+        shutil.copy(path, record / path.name)
+    meta = record / "oc_meta.json"
+    if damage == "truncated":
+        meta.write_bytes(meta.read_bytes()[: meta.stat().st_size // 2])
+    elif damage == "invalid":
+        meta.write_text("{not json", encoding="utf-8")
+    else:
+        meta.unlink()
+        meta.mkdir()
+
+    def hashes():
+        return {
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in record.rglob("*")
+            if p.is_file()
+        }
+
+    before = hashes()
+    try:
+        code = oc.run_grid(record, [tiny_series(41)], TINY, SETTINGS, only="L6", label="rec")
+    finally:
+        assert hashes() == before
+    assert code == 2
+    assert "could not be read" in capsys.readouterr().err
