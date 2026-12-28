@@ -3,10 +3,13 @@
 The spec-derived tests written by an independent executor are in test_assembly_rollout_spec.py.
 """
 
+import copy
+import hashlib
 import warnings
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 import yaml
 
@@ -141,15 +144,22 @@ def test_two_layers_agree_in_distribution(prm):
             assert 0.75 < a.var(ddof=1) / g.var(ddof=1) < 1.33, (name, s)
 
 
-def test_adding_a_sweep_point_leaves_the_others_unchanged(prm):
+def test_appending_a_sweep_point_keeps_the_earlier_points(prm):
+    """Appending a kappa to the sweep keeps the S1 rows and the rows of the earlier sweep points
+    exactly equal; the seeding is untouched."""
     kw = dict(replicates=200, canary_replicates=200, seed=3, s2_stage_lifts=[0, 0.015, 0.03])
     a, _, _ = ar.run_operating_characteristics(prm, kappa_sweep=[0.0, 0.003125], **kw)
-    b, _, _ = ar.run_operating_characteristics(prm, kappa_sweep=[0.0, 0.003125], **kw)
-    assert a == b
-    s1a = [r for r in a if r["scenario"] == "S1"]
     c, _, _ = ar.run_operating_characteristics(prm, kappa_sweep=[0.0], **kw)
-    s1c = [r for r in c if r["scenario"] == "S1"]
-    assert s1a != [] and len(s1a) == len(s1c)
+    a, c = pd.DataFrame(a), pd.DataFrame(c)
+    for scenario in ("S1", "S0"):
+        longer = a[a.scenario == scenario]
+        shorter = c[c.scenario == scenario]
+        if scenario == "S0":
+            longer = longer[longer.kappa == 0.0]
+        assert not shorter.empty
+        pd.testing.assert_frame_equal(
+            longer.reset_index(drop=True), shorter.reset_index(drop=True), check_exact=True
+        )
 
 
 def test_canary_flag_uses_reference_mcse():
@@ -262,3 +272,31 @@ def test_s1_replicates_are_returned(prm):
     reps = extra["S1_replicates"]
     assert set(reps) == set(ar.ESTIMATORS)
     assert all(len(v) == 50 for v in reps.values())
+
+
+def test_committed_config_older_batch_population_is_pinned(prm):
+    older = ar.simulate_rollout_population(small(prm), 7)["older_batch"]
+    assert int(older.sum()) == 5620
+    digest = hashlib.sha256(older.tobytes()).hexdigest()
+    assert digest == "497a72f387cbeecfb576403e0299edd977cb40f2ee9e2086ee3865874b58ff7f"
+
+
+def test_batch_threshold_comes_from_the_config(prm):
+    config = copy.deepcopy(CFG)
+    config["incident"]["batch_below"] = "3"
+    lower = ar.validate_rollout_config(config)
+    assert lower.affected_share < prm.affected_share
+    older = ar.simulate_rollout_population(small(lower), 7)["older_batch"]
+    se = np.sqrt(lower.affected_share * (1 - lower.affected_share) / older.size)
+    assert abs(older.mean() - lower.affected_share) < 5 * se
+
+
+def test_supply_line_comes_from_the_config(prm):
+    config = copy.deepcopy(CFG)
+    config["incident"]["supply_line"] = "B"
+    other = ar.validate_rollout_config(config)
+    older = ar.simulate_rollout_population(small(other), 7)["older_batch"]
+    committed = ar.simulate_rollout_population(small(prm), 7)["older_batch"]
+    se = np.sqrt(other.affected_share * (1 - other.affected_share) / older.size)
+    assert abs(older.mean() - other.affected_share) < 5 * se
+    assert not np.array_equal(older, committed)

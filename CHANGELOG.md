@@ -2,6 +2,10 @@
 
 All entries precede the first release (0.1.0). Dates are commit dates.
 
+## 28 December 2026
+
+- Harness safety: a partial Case 03 run no longer overwrites a complete record, the Case 02 run prints the count of undefined replicates, a slow test checks Case 02 truths and rows across worker counts, the assembly rollout sweep test compares rows, the rollout reads its batch threshold and supply line from the configuration, and the command-line docstring states when the configured offset reuses scenario D's replicates (no matching commit).
+
 ## 23 December 2026
 
 - Inference and diagnostics fail closed: a failed bootstrap gives no p-value, missing numerators, denominators and stratum keys raise, missing segment values are reported as their own row, merges check key uniqueness, the time-block estimators reject non-finite input and layouts the variance formulas do not cover; the test that pinned an infinite observed statistic to the smallest exact p-value in tests/unit/test_time_block.py now expects a ValueError; the ratio estimator's docstring states the p-value for a zero or non-finite standard error; the docstrings of the operating-characteristic summary (when Monte Carlo standard errors are undefined), the invariant result (the added missing-value row), the difference in means (the default analysis unit is a label the caller sets) and the time-block module (which functions take an array namespace) now match the code; the dev tools' lock moves filelock to 4.3 or later (no matching commit).

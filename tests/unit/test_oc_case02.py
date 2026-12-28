@@ -146,3 +146,38 @@ def test_outputs_carry_no_id_columns(config, base, tmp_path):
         if path.suffix in (".csv", ".parquet"):
             frame = pd.read_csv(path) if path.suffix == ".csv" else pd.read_parquet(path)
             assert not {"user_id", "article_id", "draw_id"}.intersection(frame.columns)
+
+
+def test_undefined_counts_and_printed_line(config, base, tmp_path, monkeypatch, capsys):
+    small = pd.DataFrame(
+        dict(
+            scenario=["A"] * 4,
+            estimator=["delta_e2", "delta_e2", "naive_e2", "naive_e2"],
+            estimate=[0.0] * 4,
+            ci_low=[np.nan, -1.0, -1.0, -1.0],
+            ci_high=[1.0] * 4,
+            p_value=[0.5, 0.5, np.nan, np.nan],
+        )
+    )
+    got = oc.undefined_counts(small).set_index(["scenario", "estimator"])["n_undefined"]
+    assert got.to_dict() == {("A", "delta_e2"): 1, ("A", "naive_e2"): 0}
+    other = small.assign(estimate=[0.0, 0.0, np.nan, 0.0], ci_high=[1.0, 1.0, 1.0, np.nan])
+    assert oc.undefined_counts(other)["n_undefined"].sum() == 3
+
+    original = oc.evaluate_replicate
+
+    def injecting(base_, g, spec, r, *args, **kwargs):
+        rows = original(base_, g, spec, r, *args, **kwargs)
+        if spec.name == "A" and r == 0:
+            next(row for row in rows if row["estimator"] == "delta_e2")["ci_low"] = np.nan
+        return rows
+
+    monkeypatch.setattr(oc, "evaluate_replicate", injecting)
+    oc.run_oc_case02(config, base, replicates=4, oc_seed=20261003, workers=1, out_dir=tmp_path)
+    out = capsys.readouterr().out.splitlines()
+    assert any(line.startswith("case02: n_undefined=1 across ") for line in out)
+    assert "case02: n_undefined=1 scenario=A estimator=delta_e2" in out
+    root = Path(__file__).resolve().parents[2]
+    committed = pd.read_csv(root / "results/case02/oc_scenarios.csv")
+    written = pd.read_csv(tmp_path / "oc_scenarios.csv")
+    assert list(written.columns) == list(committed.columns)

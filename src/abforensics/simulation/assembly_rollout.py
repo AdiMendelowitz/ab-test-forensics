@@ -51,6 +51,8 @@ class RolloutParameters:
     legacy_route_probability: float
     kappa: float
     affected_share: float
+    affected_supply_line: str
+    version_threshold: str
     loss_probability: float
     defect_on: bool
     final_stage: int  # index of the stage whose window defines E_final
@@ -96,6 +98,8 @@ def validate_rollout_config(config: Mapping[str, Any]) -> RolloutParameters:
         legacy_route_probability=float(config["legacy_route_probability"]),
         kappa=float(config["trend_kappa"]),
         affected_share=affected_share(incident["supply_line"], str(incident["batch_below"])),
+        affected_supply_line=incident["supply_line"],
+        version_threshold=str(incident["batch_below"]),
         loss_probability=float(incident["scan_loss_probability"]),
         defect_on=bool(incident["enabled"]),
         final_stage=len(stage_p) - 1,
@@ -616,8 +620,8 @@ def simulate_rollout_population(
     line = ai._categorical(cov[0], ai.SUPPLY_LINE_SHARES)
     batch = ai._categorical(cov[1], ai.BATCH_SHARES)
     batch = np.where(line == ai.SUPPLY_LINES.index("C"), len(ai.BATCHES), batch)
-    below = np.append(ai.batch_below_check(np.asarray(ai.BATCHES), "4"), False)
-    older = (line == ai.SUPPLY_LINES.index("A")) & below[batch]
+    below = np.append(ai.batch_below_check(np.asarray(ai.BATCHES), prm.version_threshold), False)
+    older = (line == ai.SUPPLY_LINES.index(prm.affected_supply_line)) & below[batch]
     pre = np.where(
         older,
         np.searchsorted(ai._PRE_FINISHED_CDF[True], cov[2], side="right"),
