@@ -1,5 +1,5 @@
 {
-  "provenance": "transcribed on 2026-10-25 from the Codex K5 run report of 2026-10-14 (kept outside the repository); machine memory unit not printed by the run, read as kilobytes",
+  "provenance": "transcribed on 2026-10-25 from the run report of 2026-10-14 (kept outside the repository); machine memory unit not printed by the run, read as kilobytes",
   "load_base_seconds": {
     "value": 707.4290107000015,
     "unit": "seconds",
@@ -57,7 +57,7 @@
   },
   "date": {
     "value": "2026-10-14",
-    "unit": "ISO date (the K5 line also carries the start time 13:37:21)",
+    "unit": "ISO date (the source line also carries the start time 13:37:21)",
     "source_text": "Wednesday, 14 October 2026 13:37:21",
     "k5_line": 33
   },
@@ -84,7 +84,7 @@
     "unit": "draws",
     "source_text": "Line       :   total_draws: 115200                 # arm sizes Binomial(115200, 0.5); 57,600 per arm expected;",
     "k5_line": 183,
-    "note": "trailing whitespace of the K5 line removed; the line continues in the K5 report with a comment"
+    "note": "trailing whitespace of the source line removed; the line continues in the run report with a comment"
   },
   "run_conditions": {
     "chrome_running": {

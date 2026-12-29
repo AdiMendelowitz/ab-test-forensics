@@ -6,11 +6,11 @@ No real experiment ran. The load is real 2019 German demand, and the incentive a
 
 ## Recommendation
 
-Do not ship on this evidence and do not hold. The pre-declared rule, read on E-B at w = 4 for this cell, returns continue: −0.0116 (95% interval −0.0215 to −0.0016, log scale), with the upper limit above the floor F = −0.00501. The next step is the owner's choice: a longer run, shorter epochs or a different floor. The simulated sustained effect (−0.0101) lies below the floor, yet the ship branch fires in only 15.7% of draws (MC SE 0.8 points). Hold fires in 0.1% (MC SE 0.1 points) and continue in 84.3% (MC SE 0.8 points), B = 2,000.
+Do not ship on this evidence and do not hold. The pre-declared rule, read on E-B at w = 4 for this cell, returns continue: −0.0116 (95% interval −0.0215 to −0.0016, log scale), with the upper limit above the floor F = −0.00501. The washout is set from the simulated carryover, which a real team would not know. The next step is the owner's choice: a longer run, shorter epochs or a different floor. The simulated sustained effect (−0.0101) lies below the floor, yet the ship branch fires in only 15.7% of draws (MC SE 0.8 points). Hold fires in 0.1% (MC SE 0.1 points) and continue in 84.3% (MC SE 0.8 points), B = 2,000.
 
 ## What the dashboard showed
 
-The dashboard comparison treats every hour as an independent trial (estimator E-A) and gave −0.0138 (95% interval −0.0174 to −0.0103, log scale). On real 2019 load with no incentive, E-A rejected a true null in 53.0% of 2,000 draws at L = 24 on the unadjusted outcome (MC SE 1.1 points), against a nominal 5%.
+The dashboard comparison treats every hour as an independent trial (estimator E-A) and gave −0.0138 (95% interval −0.0174 to −0.0103, log scale). On real 2019 load with no incentive, E-A rejected a true null on the unadjusted outcome in 53.0% of 2,000 draws at L = 24 and in 40.2% at L = 6, the epoch length of this run (MC SE 1.1 points each), against a nominal 5%.
 
 ## What the analysis found
 

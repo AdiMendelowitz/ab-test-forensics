@@ -88,7 +88,7 @@
    },
    {
     "fill": "blue",
-    "kicker": "Case 03, per hour",
+    "kicker": "Case 03, 24-hour epochs",
     "big": "{c03_hour}%",
     "mark": "3",
     "small": "false positives, nominal 5%"
@@ -133,7 +133,7 @@
   "num": "03",
   "accent": "blue",
   "title": "When time becomes the treatment unit",
-  "breaks": "Hours in one epoch share a coin",
+  "breaks": "Hours in a 24-hour epoch share a coin",
   "naive": "c03_hour",
   "valid": "c03_jack",
   "note": "jackknife",
@@ -222,7 +222,7 @@
  "case-03": {
   "accent": "blue",
   "kicker": "Case 03, When time becomes the treatment unit",
-  "finding": "Hour-level reads rejected a true null in {c03_hour}% of draws",
+  "finding": "Hourly reads of 24-hour epochs gave {c03_hour}% false positives",
   "stamp": "Continue",
   "stamp_lines": [
    "Do not ship on this evidence",

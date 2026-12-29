@@ -28,6 +28,7 @@
 0.800 | and predicted 0.800, assuming the  # sizing: tolerance and standard-error overstatement, results/case02/oc_sizing_confirm.csv
 0.815 | e 0.822 gives 0.815 against the m  # derived counts: rates x 2,000 replicates (0.992 x 0.822 = 0.815)
 0.822 | s the e1 rate 0.822 gives 0.815 a  # derived counts: rates x 2,000 replicates (0.992 x 0.822 = 0.815)
+0.825 | upper limit of 0.825.  # derived: tolerance 0.80 + 0.025
 0.8535 | ) and 64,100 (0.8535) pointed to a  # interpolation: 52,500 + (0.80 - 0.7575) / (0.8535 - 0.7575) x 11,600 = 57,635
 0.8535 | ness measured 0.8535 there, outsid  # sizing: tolerance and standard-error overstatement, results/case02/oc_sizing_confirm.csv
 0.975 | the story in 0.975 of 200 seeds  # MC SE = sqrt(p(1-p)/n): 1.1 points for 200 seeds; 0.0043 for 2,000 replicates
@@ -56,6 +57,7 @@
 1.8 | splits, mc se 1.8 points), so t  # results/case02/large_variant_feasibility/k5_feasibility.log
 1.86 | rage, 1.21 to 1.86 points for bo  # results/case02/oc_sweep_size.csv, MC SE columns
 1.96 | band of 5% ± 1.96 mc se.  # acceptance band: nominal 5% +- 1.96 MC SE
+119 | the band (119 rejections in 2,00  # derived: results/case02/oc_scenarios.csv scenario A welch_e1 rejection 0.0595 x 2,000 replicates
 1218 | man −0.126 on 1,218 articles, one  # EB-NeRD small base data, computed outside the committed tables
 13 | 3 users about 13 times per arm  # derived: 200,000 / 15,143 = 13.2 draws per user
 1483 | case02` took 1,483 s (24.7 minut  # results/case02/oc_meta.json key wall_clock_seconds = 1482.88 s (24.71 minutes)
@@ -97,6 +99,7 @@
 5 | s, those with 5 to 1,000 clic  # EB-NeRD activity filter, from the dataset documentation (Kruse et al. 2024)
 5% | e its nominal 5% and the delta  # nominal level (5%)
 5% | tance band of 5% ± 1.96 mc se.  # acceptance band: nominal 5% +- 1.96 MC SE
+5.955% | the upper edge is 5.955%), and  # derived: 5% + 1.96 x sqrt(0.05 x 0.95 / 2,000)
 57635 | nted to about 57,635. 57,600 was r  # interpolation: 52,500 + (0.80 - 0.7575) / (0.8535 - 0.7575) x 11,600 = 57,635
 60 | ror of 15.0% (60 of 400 splits  # results/case02/large_variant_feasibility/k5_feasibility.log
 7 | click in the 7 days (zero-cl  # EB-NeRD small base data, computed outside the committed tables

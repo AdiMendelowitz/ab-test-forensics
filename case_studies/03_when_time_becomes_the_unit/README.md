@@ -10,16 +10,16 @@
 Read the [decision memo](decision_memo.md), the [data contract](data_contract.md) or the [notebook](analysis.ipynb).
 
 > [!IMPORTANT]
-> **Do not ship on this evidence and do not hold. The pre-declared rule, read on E-B at a washout of w = 4 hours, returns continue.** The estimate is −0.0116 (95% interval −0.0215 to −0.0016, log scale), and its upper limit sits above the floor F = −0.00501. E-B at w = 4 estimates the sustained effect over the retained hours only, the last two of each six-hour epoch, which fall on the same eight UTC clock hours every day.
+> **Do not ship on this evidence and do not hold. The pre-declared rule, read on E-B at a washout of w = 4 hours, returns continue.** The estimate is −0.0116 (95% interval −0.0215 to −0.0016, log scale), and its upper limit sits above the floor F = −0.00501. E-B at w = 4 estimates the sustained effect over the retained hours only, the last two of each six-hour epoch, which fall on the same eight UTC clock hours every day. The washout is set from the simulated carryover, which a real team would not know.
 >
 > - The first reading, the dashboard comparison of treated and control hours, gave −0.0138 (95% interval −0.0174 to −0.0103), an interval that treats every hour as an independent trial.
-> - Hours in an epoch share one coin, so on real load with no intervention the hour-level test (E-A, unadjusted outcome) rejected a true null in 53.0% of 2,000 draws at L = 24 (MC SE 1.1 points). Without a washout the epoch-level estimate (E-B at w = 0) has bias −0.00282 (MC SE 9.51e-05) against its own truth of −0.0100.
+> - Hours in an epoch share one coin, so on real load with no intervention the hour-level test (E-A, unadjusted outcome) rejected a true null in 53.0% of 2,000 draws at L = 24 and in 40.2% at L = 6, the epoch length of the committed run (MC SE 1.1 points each). Without a washout the epoch-level estimate (E-B at w = 0) has bias −0.00282 (MC SE 9.51e-05) against its own truth of −0.0100.
 > - On the valid estimate the rule continues on the committed draw, and over 2,000 draws it ships in 15.7% (MC SE 0.8 points), holds in 0.1% (MC SE 0.1 points) and continues in 84.3% (MC SE 0.8 points).
 
 > [!NOTE]
 > The load is real German 2019 data. The incentive, its effect and its rebound are simulated, and no operator ran this experiment.
 >
-> The design, the estimators and the ship rule were frozen in the specification before any operating-characteristic rate was read (see `PREREGISTRATION.md`). The decision order in the fold below was written after the record run, and the fold says so.
+> The design, the estimators, the predictions and the ship rule were frozen in the specification before any operating-characteristic rate was read (see `PREREGISTRATION.md`). The decision order in the fold below was written after the record run, and the fold says so.
 
 Hours are not independent, and a treated hour leaves a trace in the next ones. A test that randomised by 24-hour block and analysed by hour rejected a true null 53.0% of the time on real load data with no intervention at all. Analyse under the assignment you randomised, with the dependence it creates, and give carryover a washout.
 
@@ -85,7 +85,7 @@ flowchart TD
     H -->|no| CO["Continue"]
 ```
 
-The specification was frozen before any operating-characteristic rate was read. Its SHA-256 is recorded in `PREREGISTRATION.md`, and the specification itself is published byte-identical at the Case 03 release.
+The [published specification](design_specification_v2.md) is v2, reworded after the results with the method, thresholds and predictions of v1. `PREREGISTRATION.md` holds the hashes of both versions.
 
 <details>
 <summary>Units, estimands and the estimator table</summary>
@@ -166,7 +166,7 @@ The design check compares the treated share of epochs with one half by an exact 
 
 *Figure 3. Mean residual load at offsets after each switch, against the same epoch positions with no switch. Committed draw, case seed 2794105013.*
 
-The exit profile of the committed draw did not flag. None of the four epoch-level 95% intervals at offsets 1 to 4 excludes zero (offset 1, the largest, is 0.00719 with interval −0.00537 to 0.0198). The rebound is present by construction, so on one draw this diagnostic has too little power to rule carryover out. The washout w = 4 is set from the simulated carryover order k = 4, which is known here by construction, so w = k = 4 is an oracle benchmark that a real team would not have.
+The exit profile of the committed draw did not flag. None of the four epoch-level 95% intervals at offsets 1 to 4 excludes zero (offset 1, the largest, is 0.00719 with interval −0.00537 to 0.0198). The rebound is present by construction, so on one draw this diagnostic has too little power to rule carryover out.
 
 ![Bias of E-B against washout w for rho 0, 0.5 and 1, adjusted and unadjusted](figures/fig5_eb_bias_by_washout.png)
 
@@ -193,7 +193,7 @@ E-B's coverage of zero (jackknife, w = 0, B = 2,000, every L and both outcomes) 
 
 ## Operating characteristics
 
-The harness runs B = 2,000 assignment draws per cell, so the Monte Carlo standard error (MC SE) of a rate is 0.49 points at 5% and at 95%. All rates are over assignment draws on the real 2019 series and are conditional on that year.
+The harness runs B = 2,000 assignment draws per cell (the first 200 for the exact tests of E-E). At 2,000 draws the Monte Carlo standard error (MC SE) of a rate is 0.49 points at 5% and at 95%. All rates are over assignment draws on the real 2019 series and are conditional on that year.
 
 - MC SEs are in brackets in points, and biases, truths and half-widths are on the log scale to three significant figures.
 - A test is one coverage rate or one rejection rate with a nominal value (95% for coverage, 5% for the rejection of a true null), so a results row carries up to two tests. A result more than 3.0 MC SE from its nominal or analytic value is flagged (the [data contract](data_contract.md) gives the flag columns).
@@ -220,13 +220,13 @@ The other estimands in the same cell:
 <details>
 <summary>Eight predictions, 18 band rows, 18 hits: the verdicts</summary>
 
-Eight predictions were frozen before any rate was read. Every one that carries a band scored a hit (18 band rows, 18 hits, 0 misses, scored on 2026-12-10), split as P2 one, P3 two (the floor and the logged P3b), P4 three, P5 six, P6 three, P7 one and P8 two. P1 is an identity test with no band and passes as `tests/unit/test_time_block.py::test_p1_identity`, green in CI at the record commit c68286236ac5.
+Every prediction that carries a band scored a hit (18 band rows, 18 hits, 0 misses, scored on 2026-12-10), split as P2 one, P3 two (the floor and the logged P3b), P4 three, P5 six, P6 three, P7 one and P8 two. P1 is an identity test with no band and passes as `tests/unit/test_time_block.py::test_p1_identity`, green in CI at the record commit c68286236ac5.
 
 | Id | Cell | Prediction | Value (MC SE) | Verdict |
 |---|---|---|---|---|
 | P1 | Hour units, complete randomisation, a test fixture outside the grid | The delete-one-hour jackknife variance equals the Welch variance times (n - 1)/(n - 2) | pass | pass (identity test) |
 | P2 | E-A, A/A, L = 1, adjusted | Rejection inside 3.5% to 6.5% | 5.4% (0.5 points) | HIT |
-| P3 | E-A, A/A, L = 24, unadjusted | Rejection at or above 25% (the plan's threshold of above 10% is logged as P3b) | 53.0% (1.1 points) | HIT |
+| P3 | E-A, A/A, L = 24, unadjusted | Rejection at or above 25% (the looser threshold of above 10% is logged as P3b) | 53.0% (1.1 points) | HIT |
 | P4 | E-B, A/A, w = 0, adjusted, L = 6, 12, 24 | Coverage of zero inside 93% to 97% | 95.9%, 95.4%, 96.1% (0.4, 0.5, 0.4 points) | HIT |
 | P5 | E-D, M = L, A/A, w = 0, adjusted, L = 6, 12, 24 | Coverage of zero inside 87% to 92% | 89.9%, 89.2%, 89.5% (0.7, 0.7, 0.7 points) | HIT |
 | P5 | E-D, M = 2L, same cells | Coverage of zero inside 90.5% to 94.5% | 93.7%, 92.7%, 93.5% (0.5, 0.6, 0.6 points) | HIT |
@@ -369,13 +369,11 @@ uv run abf oc case03 --synthetic
 <details>
 <summary>Data provenance and the simulated incentive: real series, simulated treatment</summary>
 
-The series is real and the intervention is simulated.
-
 - The real series is Open Power System Data, Data Package Time series, version 2020-10-06 (DOI 10.25832/time_series/2020-10-06), file `time_series_60min_singleindex.csv`, column `DE_load_actual_entsoe_transparency` ("Total load in Germany in MW as published on ENTSO-E Transparency Platform"), the 2019 slice of 8,760 hourly rows. The sha256 of the downloaded file is `6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8` and the sha256 of the 2019 slice is `c6b8bc83fa083dcebb670c4cb12af2276e867072b3e5e262950aba943a873509`.
 - The manifests, one per year, are listed in the [data contract](data_contract.md). The build keeps `case03.json` for the 2018 slice, which departs from the specification's wording that names it as the manifest of the analysed year.
 - Attribution, as the package page asks: Open Power System Data. 2020. Data Package Time series. Version 2020-10-06. https://doi.org/10.25832/time_series/2020-10-06. Primary data come from various sources. The package page, read on 2026-11-10, states no licence.
 
-No raw slice is committed, and `scripts/fetch_opsd.py` stops if its row-count, unique-hour or missing-value assertions fail (see the data contract). The surrogate behind `uv run abf simulate case03 --synthetic` is an hour-of-week profile plus an AR residual fitted on the 2018 slice. It is a smoke fixture so that a fresh clone runs with no download, and its validation row is in the robustness table above.
+No raw slice is committed, and `scripts/fetch_opsd.py` stops if its row-count, unique-hour or missing-value assertions fail (see the data contract). The surrogate behind `uv run abf simulate case03 --synthetic` is an hour-of-week profile plus an AR residual fitted on the 2018 slice.
 
 The seeds were drawn as random 32-bit numbers on 2026-11-10 before any output existed: case seed 2794105013, operating-characteristic seed 2959726433 and surrogate seed 779691570. Replicate r of the operating-characteristic run draws its assignment from a sequence keyed on the seed and on (L, r), so every estimator and cell at one L sees the same assignment paths.
 

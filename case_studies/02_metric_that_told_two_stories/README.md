@@ -21,7 +21,6 @@ Read the [decision memo](decision_memo.md), the [data contract](data_contract.md
 
 ## The decision
 
-- The pre-declared rule reads clicks per eligible user (E1), and it lands in row 5.
 - The dashboard's E2 lift is a valid statement about impression-weighted click-through, but the product lead's question concerns clicks per user.
 - A team that wants the change for efficiency, such as serving cost per impression, needs its own rule and floor, which this case does not supply.
 
@@ -46,10 +45,7 @@ flowchart LR
 
 Click-through rate is clicks per user divided by in-views per user, an accounting identity. The ranking change suppresses old-tier in-views, which carry few clicks, so the denominator falls while clicks per user stay flat and the ratio rises. Causes are attributed only through the component scenarios under "What the data shows".
 
-The dashboard comparison divides all clicks by all impressions and treats every impression as an independent trial, although sampled user draws were randomised.
-
-- The user-level interval is 1.49 times as wide as the dashboard interval.
-- Across 400 A/A splits of the real users (about 7,570 users per arm), the naive test rejects a true null at nominal 5% in 16.8% of splits (MC SE 1.9 points), against 4.5% for the delta method (MC SE 1.0 point).
+The dashboard comparison divides all clicks by all impressions and treats every impression as an independent trial, although sampled user draws were randomised. Across 400 A/A splits of the real users (about 7,570 users per arm), the naive test rejects a true null at nominal 5% in 16.8% of splits (MC SE 1.9 points), against 4.5% for the delta method (MC SE 1.0 point). The no-effect simulation resamples the same users at 57,600 draws per arm, and there the naive test rejects in 16.5% (MC SE 0.8 points).
 
 <details>
 <summary><b>Calibration, run selection and ground truth: the ratio of 1.5 rests on 1.48 and 1.49, and the committed draw is a selected one</b></summary>
@@ -80,8 +76,6 @@ Three estimands are stated side by side. Each answers a different question and t
 - E2, the dashboard's estimand, is platform-level click-through rate, an impression-weighted rate that answers questions about ad load or impression efficiency. The control level is 0.0904 in the committed draw, against 0.0952 in the treatment arm.
 - The valid E2 estimator is the ratio of arm sums with a user-level delta-method variance (Deng, Knoblich and Lu 2018), cross-checked by a draw-level bootstrap (Efron and Tibshirani 1993) and a delete-one-user jackknife. The pooled two-proportion z-test over impressions is kept in the package as `naive_event_rate` so that the case can show it.
 - E3 is the mean user-level click rate among users with at least one impression, with a control level of 0.1012 in the committed draw against 0.1056 in the treatment arm. Each user weighs the same, so light users count for more than in E2. The treatment never removes a user's last impression, so the conditioning set is the same in both arms, a simplification.
-
-The decision reads clicks per eligible user, estimated as a difference in user means with a Welch interval and a delta-method interval on the log ratio for the relative lift.
 
 The rule was fixed before the illustrative draw was selected, and its rows are checked in order:
 
@@ -211,7 +205,7 @@ The harness runs B = 2,000 replicates per scenario at 57,600 draws per arm (scen
 | C at 52,500 | 0 | 0.025 | Sizing on E1 alone | Full ship rule fires in 0.7575 (MC SE 0.0096) |
 | D, leaked tier | 0.15 | 0.025 | Tier built on split-contaminated totals | E1 truth −1.29%; row 5 in 0.5175 and row 3 in 0.4825 (MC SE 0.0112 for both) |
 
-Scenario A, rejection of a true null by estimator, with an acceptance band of 5% ± 1.96 MC SE.
+Scenario A, rejection of a true null by estimator, with an acceptance band of 5% ± 1.96 MC SE. The band uses the MC SE of a true 5% rate (0.49 points at B = 2,000, so the upper edge is 5.955%), and the table prints the MC SE at the observed rate.
 
 | Estimator | Rejection, % (MC SE) | Inside the band |
 |---|---:|:---:|
@@ -225,7 +219,7 @@ Scenario A, rejection of a true null by estimator, with an acceptance band of 5%
 
 *Rates are percentages with the Monte Carlo SE in percentage points in parentheses. Proportions of replicates are printed as in `oc_scenarios.csv`, with the MC SE as a proportion.*
 
-Every valid estimator rejects a true null within its acceptance band in scenario A, and the naive test rejects far outside it.
+Every valid estimator rejects a true null within its acceptance band in scenario A, and the naive test rejects far outside it. Welch E1 sits at the edge of the band (119 rejections in 2,000).
 
 <img src="figures/fig5_aa_intervals.gif" width="720" alt="Animation: A/A splits of the real readers drawn one at a time; the impression-level interval misses zero far more often than the user-level delta-method interval.">
 
@@ -237,7 +231,7 @@ Every valid estimator rejects a true null within its acceptance band in scenario
 - 57,600 resampled draws per arm was set so that the full ship rule (E1's lower bound above the +0.5% floor and the guardrail passing) fires with probability 0.80 under the simulated +2.5% gain.
 - The analytic joint-rule sizing gave 64,100 per arm and predicted 0.800, assuming the E1 bound and the guardrail verdict are independent. The harness measured 0.8535 there, outside the pre-declared tolerance of 0.80 ± 0.025, because the guardrail's standard error was overstated by 1.41 in the sizing input.
 - Interpolating between 52,500 (0.7575) and 64,100 (0.8535) pointed to about 57,635. 57,600 was run as the single candidate and measured 0.814 (MC SE 0.0087; 95% interval 0.796 to 0.831), inside the tolerance.
-- That check and the full run's scenario C row share a seed. A second run at oc seed 20261011, not used before, measured 0.8215 (MC SE 0.0086), also inside the tolerance.
+- That check and the full run's scenario C row share a seed. A second run at oc seed 20261011, not used before, measured 0.8215 (MC SE 0.0086), 0.4 MC SE inside the tolerance's upper limit of 0.825.
 - The guardrail pass rate 0.992 times the E1 rate 0.822 gives 0.815 against the measured joint rate 0.814. The guardrail passes in 1,984 of 2,000 replicates, so the joint count lies between 1,644 + 1,984 − 2,000 = 1,628 and 1,644 whatever the dependence, and the agreement says little about independence. The measured count is 1,628, the lowest the range allows, since in all 16 replicates where the guardrail did not pass, E1 was above the floor.
 - At a true lift of +1.0%, analytic power against the +0.5% floor is 0.110 at 57,600 per arm, so an inconclusive E1 is no evidence of no effect.
 - The size table (B = 1,000) prints 0.754 at 52,500 and 0.858 at 64,100. The B = 2,000 confirmation run is tracked in `results/case02/oc_sizing_confirm.csv`, and the other B = 2,000 sizing runs are not in a tracked table.
@@ -365,6 +359,7 @@ uv run abf oc case02
 uv run abf oc case02 --sweeps
 ```
 
+- `uv run python scripts/aa_splits_case02.py` rebuilds the 16.8% from the same dataset and writes `results/case02/aa_splits_small.json`. The clean-clone test below did not cover it.
 - The builder `scripts/build_case02_notebook.py` writes `analysis.ipynb`, and `tests/unit/test_build_case02_notebook.py` fails if the committed notebook differs from what it writes. Case 01's notebook is the artefact itself and has no builder.
 - `abf oc case02` and `abf oc case02 --sweeps` run in one uninterrupted pass and write to `results/case02/`. Unlike Case 01 they keep no unit cache, do not resume, and reject `--max-seconds`.
 

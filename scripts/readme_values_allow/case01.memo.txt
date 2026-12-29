@@ -6,6 +6,7 @@
 10% | heck misses a 10% loss 80.6% of  # scan-level SRM power at a 10% loss, results/case01 power tables
 14% | ime in seven (14%, analytic) ev  # analytic power at +2.55% against the +1.0% floor, README Sizing section
 15% | runs against 15% elsewhere, so  # config.yaml key legacy_route_probability 0.15; 45% = 0.35 + 0.15 - 0.35 x 0.15
+22.4% | is pattern, as 22.4% of random s  # results/case01/oc_story.csv column story_rate 0.2238
 35% | scanner loses 35% of scans.  # 4,200 = excess missing new-station products from the older batch; scan loss config.yaml key scan_loss_probability 0.35
 36 | elay is up to 36 hours and is  # records delay of up to 36 hours, simulation specification
 4200 | - about 4,200 new-station p  # 4,200 = excess missing new-station products from the older batch; scan loss config.yaml key scan_loss_probability 0.35

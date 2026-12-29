@@ -5,7 +5,6 @@
 0 | ntrast at w = 0 is −0.0138 (9  # design label of a washout in hours (w), config.yaml keys committed_cell.washouts and grid.w
 8,760 | load series (8,760 hours). in th  # config.yaml key design.hours (8760), the length of the 2019 slice
 95% | d a two-sided 95% normal interv  # interval level 95% (two-sided) of the estimator definition, README section The experiment (design level 5%)
-256 | read. its sha-256 is recorded i  # SHA-256: the number in the hash-function name, not a data value
 8,760 | e 2019 slice (8,760 hours); the f  # config.yaml key design.hours (8760)
 1 | he values l = 1, 2, 4, 6, 12  # config.yaml grid.L / grid.k value (epoch length L = 1 or carryover order k = 1)
 2 | values l = 1, 2, 4, 6, 12 and  # config.yaml grid.L / grid.k value (L = 2 or k = 2)
