@@ -19,18 +19,21 @@ import pandas as pd
 from abforensics.inference.daily_trend import DAYS, S, c, estimands
 from abforensics.simulation.assembly_incident import content_sha256
 
-# size of each shape's truth in the manifest; the sensitivity sizes are not yet settled
-_SIZES = {
-    "null": 0.0,
-    "linear": 1.0,
-    "concave2": 1.0,
-    "concave3": 1.0,
-    "changepoint": 1.0,
-    "decay": 1.0,
-    "weekday": 1.0,
-    "constant": 0.2,
-    "ushape": 0.2,
-}
+# the shapes of the effect cells, in the order of the manifest and of the harness units
+EFFECT_SHAPES = (
+    "linear",
+    "concave2",
+    "concave3",
+    "changepoint",
+    "decay",
+    "constant",
+    "weekday",
+    "ushape",
+)
+
+
+def effect_name(shape: str, size: float) -> str:
+    return f"effect_{shape}_s{size}"
 
 
 @dataclass(frozen=True)
@@ -43,6 +46,7 @@ class DailyPanelConfig:
     buckets: int
     sigma_h2: float = 0.0
     tau2: float = 0.0
+    log_sd: float | None = None  # lognormal user effect and innovations when set
 
     def __post_init__(self):
         if self.users < 4 or self.users % 2:
@@ -54,6 +58,8 @@ class DailyPanelConfig:
             raise ValueError("phi must lie in (-1, 1)")
         if self.buckets < 1:
             raise ValueError("buckets must be at least 1")
+        if self.log_sd is not None and not self.log_sd > 0:
+            raise ValueError("log_sd must be positive")
 
 
 def true_effect(shape: str, size: float) -> np.ndarray:
@@ -74,6 +80,11 @@ def true_effect(shape: str, size: float) -> np.ndarray:
     if shape not in shapes:
         raise ValueError(f"unknown shape {shape!r}")
     return np.asarray(shapes[shape](), dtype=float)
+
+
+def lognormal_z(z, s: float):
+    """A standard normal draw mapped to a lognormal with log-scale sd ``s``, mean 0, variance 1."""
+    return (np.exp(s * z) - np.exp(s**2 / 2)) / np.sqrt((np.exp(s**2) - 1) * np.exp(s**2))
 
 
 def bucket_of(user_id: int, buckets: int) -> int:
@@ -101,8 +112,11 @@ def simulate_daily_panel(config: DailyPanelConfig, seed, *, delta=None) -> pd.Da
         np.random.default_rng(child) for child in sequence.spawn(5)
     )
     a = assignment.permutation(np.repeat([1, 0], n // 2))
-    alpha = np.sqrt(config.sigma_u2) * users.standard_normal(n)
+    alpha = users.standard_normal(n)
     z = noise.standard_normal((n, DAYS))
+    if config.log_sd is not None:
+        alpha, z = lognormal_z(alpha, config.log_sd), lognormal_z(z, config.log_sd)
+    alpha = np.sqrt(config.sigma_u2) * alpha
     e = np.empty((n, DAYS))
     e[:, 0] = np.sqrt(config.sigma_e2) * z[:, 0]
     innovation = np.sqrt(config.sigma_e2 * (1 - config.phi**2))
@@ -142,15 +156,21 @@ def write_daily_panel(
     manifest_path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def _truths() -> dict:
-    """b0, b1 and L8 of every shape, to 10 significant digits."""
-    out = {}
-    for shape, size in _SIZES.items():
-        values = estimands(true_effect(shape, size))
-        # a truth that is zero by construction is stored as 0, not as rounding noise
-        rounded = {k: 0.0 if abs(v) < 1e-12 else float(f"{v:.10g}") for k, v in values.items()}
-        out[shape] = {"size": size, **rounded}
-    return out
+def truth_of(shape: str, size: float) -> dict:
+    """b0, b1 and L8 of one effect curve, to 10 significant digits."""
+    values = estimands(true_effect(shape, size))
+    # a truth that is zero by construction is stored as 0, not as rounding noise
+    return {k: 0.0 if abs(v) < 1e-12 else float(f"{v:.10g}") for k, v in values.items()}
+
+
+def _truths(sizes) -> dict:
+    """The truths of the null and of every effect cell."""
+    cells = {"null": ("null", 0.0)}
+    cells |= {effect_name(sh, s): (sh, s) for sh in EFFECT_SHAPES for s in sizes}
+    return {
+        name: {"shape": shape, "size": size, **truth_of(shape, size)}
+        for name, (shape, size) in cells.items()
+    }
 
 
 def cmd_simulate(root: Path, seed: int | None) -> int:
@@ -174,7 +194,7 @@ def cmd_simulate(root: Path, seed: int | None) -> int:
         "columns": list(frame.columns),
         "files": {"panel": panel},
         "content_sha256": {"panel": content_sha256(frame)},
-        "truths": _truths(),
+        "truths": _truths(config["operating_characteristics"]["effect_sizes"]),
     }
     manifest_path = root / "data" / "manifests" / "case04.json"
     write_daily_panel(frame, manifest, root / "data" / "generated" / "case04", manifest_path)

@@ -355,3 +355,30 @@ def test_t21_undefined_leave_one_out_is_nan_not_dropped():
     assert [s.estimate for s in three(res)] == [s.estimate for s in three(ols)]
     by_user = dt.daily_trend_jackknife(frame, "user_id")
     assert np.isfinite([s.variance for s in three(by_user)]).all()
+
+
+def test_t16_statistic_goes_through_the_given_namespace():
+    calls = []
+
+    class Counting:
+        def __getattr__(self, name):
+            return getattr(np, name)
+
+        def matmul(self, *args, **kwargs):
+            calls.append("matmul")
+            return np.matmul(*args, **kwargs)
+
+        def asarray(self, *args, **kwargs):
+            calls.append("asarray")
+            return np.asarray(*args, **kwargs)
+
+        def sum(self, *args, **kwargs):
+            calls.append("sum")
+            return np.sum(*args, **kwargs)
+
+    y, a = random_arrays(seed=16)
+    frame = panel(y, a)
+    got = dt.monotone_trend_test(frame, 99, 16, xp=Counting())
+    want = dt.monotone_trend_test(frame, 99, 16)
+    assert (got.count, got.statistic) == (want.count, want.statistic)
+    assert set(calls) == {"matmul", "asarray", "sum"}

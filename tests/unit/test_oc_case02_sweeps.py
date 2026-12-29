@@ -276,3 +276,19 @@ def test_missing_replicates_names_key(small_config, base, tmp_path):
     del small_config["operating_characteristics"]["sweeps"]["replicates"]
     with pytest.raises(ValueError, match="replicates"):
         sw.run_sweeps_case02(small_config, base, oc_seed=7, workers=1, out_dir=tmp_path)
+
+
+def test_same_task_and_seed_give_equal_rows(small_config, base):
+    task = next(
+        t for t in sw.sweep_tasks(small_config) if t["kind"] == "size" and t["scenario"] == "A"
+    )
+    rule = small_config["decision_rule"]
+    settings = dict(
+        ship_margin=rule["ship_if_lower_bound_above_relative"],
+        guardrail_margin=rule["guardrails"]["negative_feedback_max_increase_relative"],
+        reread_margin=rule["sensitivity_reread_margin_relative"],
+    )
+    args = (task, small_config, base, 20261003, settings)
+    first, second = (pd.DataFrame(sw._run_task(args)[1]) for _ in range(2))
+    assert len(first) > 0
+    pd.testing.assert_frame_equal(first, second)

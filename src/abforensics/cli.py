@@ -84,8 +84,11 @@ def cmd_simulate(root: Path, case: str, seed: int | None, *, synthetic: bool = F
 def cmd_run(root: Path, case: str, *, synthetic: bool = False) -> int:
     """Execute the case notebook headless, in place, so the committed copy carries outputs."""
     if case == "case04":
-        print("abf run case04 is not built yet", file=sys.stderr)
-        return 2
+        from abforensics.simulation import oc_case04
+
+        code = oc_case04.cmd_run(root)
+        if code != 0 or not (root / "case_studies" / CASES[case] / "analysis.ipynb").exists():
+            return code
     if case == "case03":
         from abforensics.simulation import oc_case03
 
@@ -102,6 +105,14 @@ def cmd_run(root: Path, case: str, *, synthetic: bool = False) -> int:
                 file=sys.stderr,
             )
             return 1
+    if case == "case02" and (missing := _missing_case02_data(root)) is not None:
+        print(
+            f"abf run case02: {missing} is missing; run abf simulate case02 first "
+            "(a --synthetic run writes data/generated/case02_synthetic, which the notebook "
+            "does not read)",
+            file=sys.stderr,
+        )
+        return 2
     import subprocess
 
     if case == "case01-rollout":
@@ -127,6 +138,16 @@ def cmd_run(root: Path, case: str, *, synthetic: bool = False) -> int:
         normalise_line_endings(nb)
         print(f"{case}: executed {nb.relative_to(root)}")
     return completed.returncode
+
+
+def _missing_case02_data(root: Path) -> str | None:
+    """The first file of the committed manifest that the notebook's data folder lacks."""
+    manifest = json.loads((root / "data" / "manifests" / "case02.json").read_text("utf-8"))
+    for name in manifest["files"].values():
+        path = Path("data") / "generated" / "case02" / name
+        if not (root / path).is_file():
+            return path.as_posix()
+    return None
 
 
 def _rewritten_from_opsd(stamp: Path, before: int | None) -> bool:
@@ -250,6 +271,7 @@ def cmd_oc(
     sweeps: bool = False,
     synthetic: bool = False,
     only: str | None = None,
+    pilot: bool = False,
 ) -> int:
     """Operating characteristics: scenarios A to D and F, loss sweep, yield-deficit sweep.
 
@@ -269,8 +291,20 @@ def cmd_oc(
     every invocation makes progress and a run can overshoot the budget by one unit.
     """
     if case == "case04":
-        print("abf oc case04 is not built yet", file=sys.stderr)
-        return 2
+        from abforensics.simulation import oc_case04
+
+        if sweep_replicates is not None:
+            print("abf oc case04: --sweep-replicates is not supported", file=sys.stderr)
+            return 2
+        return oc_case04.cmd_oc(
+            root,
+            replicates=replicates,
+            seed=seed,
+            jobs=jobs,
+            max_seconds=max_seconds,
+            only=only,
+            pilot_only=pilot,
+        )
     if case == "case03":
         from abforensics.simulation import oc_case03
 
@@ -331,12 +365,15 @@ def cmd_oc(
     oc = config["operating_characteristics"]
     b = int(replicates if replicates is not None else oc["replicates"])
     b_sweep = int(sweep_replicates if sweep_replicates is not None else oc["sweep_replicates"])
+    seed_flag = seed
     seed = int(seed if seed is not None else oc["seed"])
     lift = float(oc.get("scenario_lift", config["true_relative_lift"]))
     n_jobs = int(jobs if jobs is not None else default_jobs())
     if min(b, b_sweep) < 2 or n_jobs < 1:
         raise SystemExit("replicates must be at least 2 and jobs at least 1")
-    out = root / "results" / case
+    # A trial run (B, sweep B or seed given on the command line) never writes the record.
+    trial = any(v is not None for v in (replicates, sweep_replicates, seed_flag))
+    out = root / ("data/generated/case01_trial" if trial else f"results/{case}")
     parts = out / "parts"
     parts.mkdir(parents=True, exist_ok=True)
     fingerprint = _code_fingerprint()
@@ -453,10 +490,9 @@ def cmd_oc(
         ("oc_deficit_sweep", deficit_table),
     ):
         frame.to_csv(out / f"{fname}.csv", index=False, float_format="%.10g", lineterminator="\n")
-        print(f"{case}: wrote results/{case}/{fname}.csv")
-    fig_path = (
-        root / "case_studies" / CASES[case] / "figures" / "fig4_operating_characteristics.png"
-    )
+        print(f"{case}: wrote {out.relative_to(root).as_posix()}/{fname}.csv")
+    figures = out if trial else root / "case_studies" / CASES[case] / "figures"
+    fig_path = figures / "fig4_operating_characteristics.png"
     plot_operating_characteristics(loss_table, fig_path, b, lift)
     meta = {
         "case": case,
@@ -579,7 +615,7 @@ def _cmd_oc_case02(
     )
     for name in ("oc_truths.csv", "oc_scenarios.csv", "oc_rule.csv", "oc_meta.json"):
         print(out_dir / name)
-    return 0
+    return 1 if verdict == "FAIL" else 0
 
 
 def _cmd_oc_case02_sweeps(root, case, *, seed, jobs):
@@ -621,7 +657,7 @@ def _cmd_oc_case02_sweeps(root, case, *, seed, jobs):
     ):
         print(out_dir / name)
     print(fig_path)
-    return 0
+    return 1 if verdict == "FAIL" else 0
 
 
 def plot_operating_characteristics(loss, path: Path, b: int, lift: float) -> None:
@@ -739,9 +775,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--only",
-        choices=("all", "L1", "L2", "L4", "L6", "L12", "L24", "robustness"),
         default=None,
-        help="oc case03: compute one group of units (default all)",
+        help="oc case03: one group of units; oc case04: one unit (default all)",
+    )
+    parser.add_argument(
+        "--pilot",
+        action="store_true",
+        help="oc case04: time the full run and print the projection; writes nothing",
     )
     parser.add_argument(
         "--sweeps",
@@ -754,8 +794,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.only is not None and (args.command != "oc" or args.case != "case03"):
-        print("--only is supported only by abf oc case03", file=sys.stderr)
+    if args.only is not None and (args.command != "oc" or args.case not in ("case03", "case04")):
+        print("--only is supported only by abf oc case03 and case04", file=sys.stderr)
+        return 2
+    if args.pilot and (args.command != "oc" or args.case != "case04"):
+        print("--pilot is supported only by abf oc case04", file=sys.stderr)
         return 2
     if args.synthetic and not (
         args.case == "case03" or (args.command, args.case) == ("simulate", "case02")
@@ -802,6 +845,7 @@ def main(argv: list[str] | None = None) -> int:
             sweeps=args.sweeps,
             synthetic=args.synthetic,
             only=args.only,
+            pilot=args.pilot,
         )
     print(f"abf {args.command} {args.case}: unknown command", file=sys.stderr)
     return 2

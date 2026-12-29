@@ -4,6 +4,8 @@ All entries precede the first release (0.1.0). Dates are commit dates.
 
 ## 29 December 2026
 
+- Case 04 operating characteristics: a resumable harness for the simulated daily panel, a timing pilot, and abf oc case04 and abf run case04 (no matching commit).
+- Fixes: trial runs of abf oc case01 write outside the results folder, abf run case02 refuses when its data are missing, a Case 02 run over its time limit exits 1, and the rollout config rejects supply line C (no matching commit).
 - Docs: the Case 03 design specification is published as v2, reworded after the results with an unchanged method; the Case 04 design specification v2 fixes the settings v1 left open before any rate is read; each has its own row in PREREGISTRATION.md; the case READMEs and memos state the design behind each headline rate and lose repeated passages; the root README lists what CI skips and links the glossary; the Case 01 p-value description matches the code; internal ids and a pointer to a missing release tag are removed (no matching commit).
 
 ## 28 December 2026

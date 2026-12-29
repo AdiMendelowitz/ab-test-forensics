@@ -88,6 +88,17 @@ def validate_rollout_config(config: Mapping[str, Any]) -> RolloutParameters:
     if not all(0.0 < p < 1.0 for p in stage_p):
         raise ValueError(f"routing probabilities must lie in (0, 1); got {stage_p}")
     incident = config["incident"]
+    if incident["supply_line"] not in ai.SUPPLY_LINES or incident["supply_line"] == "C":
+        raise ValueError(
+            f"incident.supply_line must be one of {ai.SUPPLY_LINES[: ai._WEB_INDEX]} (C has no "
+            f"component batch); got {incident['supply_line']!r}"
+        )
+    threshold = incident["batch_below"]
+    if not isinstance(threshold, str) or not ai._VERSION_PATTERN.match(threshold):
+        raise ValueError(
+            "incident.batch_below must be a quoted batch number such as "
+            f'"4" (quoting keeps it a label, as in the data); got {threshold!r}'
+        )
     prm = RolloutParameters(
         days=days,
         per_day=per_day,

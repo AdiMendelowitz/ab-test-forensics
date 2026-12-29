@@ -300,3 +300,18 @@ def test_supply_line_comes_from_the_config(prm):
     se = np.sqrt(other.affected_share * (1 - other.affected_share) / older.size)
     assert abs(older.mean() - other.affected_share) < 5 * se
     assert not np.array_equal(older, committed)
+
+
+@pytest.mark.parametrize(
+    "key,value,message",
+    [
+        ("supply_line", "C", "incident.supply_line must be one of"),
+        ("supply_line", "Z", "incident.supply_line must be one of"),
+        ("batch_below", "v3", "incident.batch_below must be a quoted batch number"),
+    ],
+)
+def test_supply_line_and_threshold_are_checked(key, value, message):
+    config = copy.deepcopy(CFG)
+    config["incident"][key] = value
+    with pytest.raises(ValueError, match=message):
+        ar.validate_rollout_config(config)

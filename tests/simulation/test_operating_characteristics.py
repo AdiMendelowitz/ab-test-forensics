@@ -226,7 +226,10 @@ def test_abf_oc_writes_outputs_and_never_reuses_a_stale_cache(tmp_path, monkeypa
 
     # A changed seed, on the command line or in the config, must recompute.
     assert main(["oc", "case01", "--jobs", "1", "--seed", "99"]) == 0
-    assert not first["mean_estimate"].equals(pd.read_csv(out / "oc_scenarios.csv")["mean_estimate"])
+    trial = tmp_path / "data" / "generated" / "case01_trial"
+    assert not first["mean_estimate"].equals(
+        pd.read_csv(trial / "oc_scenarios.csv")["mean_estimate"]
+    )
     _tiny_repo(tmp_path, scenario_lift=0.2)
     assert main(["oc", "case01", "--jobs", "1"]) == 0
     changed = pd.read_csv(out / "oc_scenarios.csv")
@@ -415,3 +418,17 @@ def test_scenario_claims_hold_at_the_case_regime() -> None:
         reps, [("c", ("C", "scanned_complete"), ("C", "itt_routed"), "rejected")]
     ).iloc[0]
     assert _within(c["difference"], 0.261 - 0.229, c["paired_mc_se"])
+
+
+def test_abf_oc_trial_run_writes_outside_the_results_folder(tmp_path, monkeypatch, capsys) -> None:
+    from abforensics.cli import main
+
+    _tiny_repo(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    assert main(["oc", "case01", "--jobs", "1", "--seed", "99"]) == 0
+    trial = tmp_path / "data" / "generated" / "case01_trial"
+    assert (trial / "oc_meta.json").exists()
+    assert (trial / "fig4_operating_characteristics.png").exists()
+    assert not (tmp_path / "results" / "case01").exists()
+    assert not (tmp_path / "case_studies/01_lost_logs_found_lift/figures").exists()
+    assert "data/generated/case01_trial" in capsys.readouterr().out
