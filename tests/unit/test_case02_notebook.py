@@ -27,6 +27,8 @@ def test_run_case02_executes_the_notebook_in_place(monkeypatch) -> None:
         return subprocess.CompletedProcess(cmd, 0)
 
     monkeypatch.setattr(subprocess, "run", fake_run)
+    # the generated data is untracked; the refusal without it is tested in test_cli_case02_guards
+    monkeypatch.setattr(cli, "_missing_case02_data", lambda root: None)
     assert cli.cmd_run(REPO, "case02") == 0
     ((cmd, kwargs),) = calls
     assert cmd[-1] == str(NB)
