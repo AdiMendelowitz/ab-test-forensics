@@ -1,0 +1,5 @@
+# Case 04 configuration. All data are simulated. Values are those of the pre-registered specification.
+case: case04
+seed: 4112286184
+panel: {users: 1000, sigma_u2: 1.0, sigma_e2: 1.0, phi: 0.52, weekly_amplitude: 0.5, buckets: 50}
+operating_characteristics: {seed: 805709341}

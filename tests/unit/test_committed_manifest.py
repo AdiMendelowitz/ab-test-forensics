@@ -8,7 +8,7 @@ import pytest
 from abforensics.cli import load_config
 
 ROOT = Path(__file__).resolve().parents[2]
-CASES = ("case01", "case02")
+CASES = ("case01", "case02", "case04")
 
 
 def _real_config(config, case):

@@ -530,6 +530,17 @@ def test_ship_rule_and_rectangle():
     assert not tb.rectangle_covers(rect, -0.02, 0.004 + 0.01)
 
 
+def test_ship_rule_benefit_direction():
+    def rule(lower, upper):
+        return tb.ship_rule(lower, upper, 0.0, direction="benefit")
+
+    assert rule(0.0, 0.1) == "ship"
+    assert rule(-0.1, 0.0) == "continue"
+    assert rule(-0.2, -0.1) == "hold"
+    assert rule(-0.1, 0.1) == "continue"
+    assert rule(float("nan"), float("nan")) == "continue"
+
+
 def _exact_rows(seed_sequence, n_rows, n_epochs):
     return np.random.default_rng(seed_sequence).random((n_rows, n_epochs)) < 0.5
 

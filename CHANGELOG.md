@@ -4,6 +4,7 @@ All entries precede the first release (0.1.0). Dates are commit dates.
 
 ## 28 December 2026
 
+- Case 04 build: a simulated daily panel generator, OLS on daily effects, jackknives by user and by bucket, a randomisation test for a monotone trend, a benefit direction for the ship rule and abf simulate case04 (no matching commit).
 - Harness safety: a partial Case 03 run no longer overwrites a complete record, the Case 02 run prints the count of undefined replicates, a slow test checks Case 02 truths and rows across worker counts, the assembly rollout sweep test compares rows, the rollout reads its batch threshold and supply line from the configuration, and the command-line docstring states when the configured offset reuses scenario D's replicates (no matching commit).
 
 ## 23 December 2026

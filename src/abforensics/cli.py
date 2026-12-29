@@ -19,6 +19,7 @@ CASES = {
     "case01-rollout": "01_lost_logs_found_lift/rollout",
     "case02": "02_metric_that_told_two_stories",
     "case03": "03_when_time_becomes_the_unit",
+    "case04": "04_effect_that_changed_every_day",
 }
 
 
@@ -52,6 +53,10 @@ def cmd_simulate(root: Path, case: str, seed: int | None, *, synthetic: bool = F
         from abforensics.simulation import switchback_load
 
         return switchback_load.cmd_simulate(root, seed, synthetic=synthetic)
+    if case == "case04":
+        from abforensics.simulation import daily_panel
+
+        return daily_panel.cmd_simulate(root, seed)
     if case == "case02":
         return _cmd_simulate_case02(root, case, seed, synthetic=synthetic)
     if case == "case01-rollout":
@@ -78,6 +83,9 @@ def cmd_simulate(root: Path, case: str, seed: int | None, *, synthetic: bool = F
 
 def cmd_run(root: Path, case: str, *, synthetic: bool = False) -> int:
     """Execute the case notebook headless, in place, so the committed copy carries outputs."""
+    if case == "case04":
+        print("abf run case04 is not built yet", file=sys.stderr)
+        return 2
     if case == "case03":
         from abforensics.simulation import oc_case03
 
@@ -260,6 +268,9 @@ def cmd_oc(
     is checked between units, after at least one unit has been computed in the invocation, so
     every invocation makes progress and a run can overshoot the budget by one unit.
     """
+    if case == "case04":
+        print("abf oc case04 is not built yet", file=sys.stderr)
+        return 2
     if case == "case03":
         from abforensics.simulation import oc_case03
 
