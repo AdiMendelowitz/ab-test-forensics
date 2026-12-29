@@ -2,6 +2,10 @@
 
 All entries precede the first release (0.1.0). Dates are commit dates.
 
+## 30 December 2026
+
+- Case 04 record: the operating-characteristics tables for all 44 cells of the grid in results/case04, from abf oc case04 at the configured seed and replicate counts (no matching commit).
+
 ## 29 December 2026
 
 - Case 04 operating characteristics: a resumable harness for the simulated daily panel, a timing pilot, and abf oc case04 and abf run case04 (no matching commit).
