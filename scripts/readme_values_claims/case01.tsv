@@ -14,6 +14,8 @@ case01	+1.9%	17	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ip
 case01	−2.2%	17	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
 case01	+6.1%	17	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
 case01	0.36	17	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 21 output 1 line 3	matched	ITT, complete data : routed population, product level: treatment 3.2409% vs control 3.1806
+case01	22.4%	20	csv-cell	results/case01/oc_loss_sweep.csv	row 15 column rule_ship_rate_itt_scale	matched	0.2242
+case01	0.6	20	csv-cell	results/case01/oc_story.csv	row 2 column story_rate_mc_se	matched	0.005894294869
 case01	5,000	20	csv-cell	results/case01/rollout/oc_rollout_scenarios.csv	row 2 column replicates	matched	5000
 case01	20260928	20	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 code line 11	matched	def p95_ratio_interval(frame, n_boot=2000, seed=20260928):
 case01	50	22	csv-cell	results/case01/rollout/oc_rollout_s1_distribution.csv	row 300 column percentile	matched	50
@@ -582,7 +584,7 @@ case01	0.1	298	csv-cell	results/case01/oc_loss_sweep.csv	row 15 column scan_srm_
 case01	25%	298	csv-cell	results/case01/oc_loss_sweep.csv	row 15 column rule_ship_rate	matched	0.249
 case01	10%	299	csv-cell	results/case01/oc_loss_sweep.csv	row 41 column rule_ship_rate_ci_low	matched	0.1022288005
 case01	80.6%	299	allow-list	scripts/readme_values_allow/case01.txt	line 64	allowed	scan-level SRM power at a 10% loss, results/case01 power tables
-case01	0.6	299	csv-cell	results/case01/oc_scenarios.csv	row 10 column rejection_rate_mc_se	matched	0.006001543801
+case01	0.6	299	csv-cell	results/case01/oc_story.csv	row 2 column story_rate_mc_se	matched	0.005894294869
 case01	0.50	299	csv-cell	results/case01/oc_loss_sweep.csv	row 41 column value	matched	0.5
 case01	0.95	299	csv-cell	results/case01/oc_loss_sweep.csv	row 41 column coverage	matched	0.947
 case01	−0.6	300	csv-cell	results/case01/oc_deficit_sweep.csv	row 2 column value	matched	-0.6
@@ -603,8 +605,6 @@ case01	+2.55%	338	csv-cell	results/case01/oc_loss_sweep.csv	row 8 column true_ef
 case01	3908578	340	allow-list	scripts/readme_values_allow/case01.txt	line 47	allowed	git commit identifier in the repository history
 case01	14	346	allow-list	scripts/readme_values_allow/case01.txt	line 19	allowed	design: day-14 dashboard reading (config.yaml key days)
 case01	20260928	346	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 code line 11	matched	def p95_ratio_interval(frame, n_boot=2000, seed=20260928):
-case01	22.4%	346	csv-cell	results/case01/oc_story.csv	row 2 column story_rate	matched	0.2238
-case01	0.6	346	csv-cell	results/case01/oc_story.csv	row 2 column story_rate_mc_se	matched	0.005894294869
 case01	20260928	346	notebook-output	case_studies/01_lost_logs_found_lift/analysis.ipynb	cell 24 code line 11	matched	def p95_ratio_interval(frame, n_boot=2000, seed=20260928):
 case01	1	358	allow-list	scripts/readme_values_allow/case01.txt	line 9	allowed	batch labels 1 to 6 in the data contract
 case01	6	358	allow-list	scripts/readme_values_allow/case01.txt	line 51	allowed	batch labels 1 to 6 in the data contract

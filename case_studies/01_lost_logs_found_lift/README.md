@@ -13,11 +13,11 @@ Read the [decision memo](decision_memo.md), the [data contract](data_contract.md
 > **Do not ship.** Stop the experiment, repair the redesigned station's scanner, check the repaired scan logging against the routing records, and rerun with the fix in place under a pre-declared design sized for an effect the production lead approves.
 >
 > - The team's dashboard comparison on day 14 showed a +6.4% relative lift in 7-day yield (95% interval +1.6% to +11.5%, p = 0.009), whose lower bound clears the +1.0% floor of the ship rule.
-> - The redesigned station's scanner loses the scan for 35% of the new-station products from the older component batch (supply line A, batches 1 to 3), the lowest-yielding batch. The routing-level sample-ratio check does not flag (chi-square 0.38), and the scan-level check does (chi-square 85.6).
+> - The redesigned station's scanner loses the scan for 35% of the new-station products from the older component batch (supply line A, batches 1 to 3), which the simulation sets to yield least. The routing-level sample-ratio check does not flag (chi-square 0.38), and the scan-level check does (chi-square 85.6).
 > - The intent-to-treat (ITT) lift on the routed population is the valid estimate, +1.9% (interval −2.2% to +6.1%, p = 0.36), inside the rule's continue zone. The rule returns no decision while the scan and cycle-time blockers are open.
 
 > [!NOTE]
-> Simulated case; no real production event is involved. Single-run figures use seed 20260928, chosen by a stated rule to show this story, and rates come from 5,000 simulated replicates per scenario.
+> Simulated case; no real production event is involved. Single-run figures use seed 20260928, chosen by a stated rule to show this story, as 22.4% of random seeds do (MC SE 0.6 points). Rates come from 5,000 simulated replicates per scenario.
 
 A redesigned assembly station is on a 50/50 product-randomised test planned for 21 days of intake. This interim look reads the 280,000 eligible products taken in during the first 14 days.
 
@@ -72,7 +72,7 @@ flowchart LR
 - The secondary estimand (the dashboard's) is the same difference among products that reach the scanner. The ITT effect is this effect diluted by the legacy-route products (+2.55% against +3.0% relative lift).
   - In this generator, assignment cannot change whether a product reaches the scanner, so with intact logging the triggered comparison is valid and more powerful against zero than ITT (scenario C below). In production the trigger must be checked separately to confirm it does not respond to the treatment.
   - Here the scan is lost differentially, so the logged-scan population targets neither estimand. Removing the older batch from both arms restores a valid triggered comparison on the triggered scale (about 76% of eligible products), and the exclusion is pre-specified because the batch is a pre-treatment attribute.
-- The metric is 7-day yield per eligible product, counting finished products received by the analysis clock. The estimator is the difference in arm-level proportions with an unpooled Wald interval and a delta-method interval on the log ratio, exponentiated for the relative lift (`difference_in_proportions`), with two-sided z-test p-values on the log ratio.
+- The metric is 7-day yield per eligible product, counting finished products received by the analysis clock. The estimator is the difference in arm-level proportions with an unpooled Wald interval and a delta-method interval on the log ratio, exponentiated for the relative lift (`difference_in_proportions`), with two-sided pooled z-test p-values on the difference.
 - The production lead supplies the +1.0% floor (the smallest relative lift that justifies the new station's maintenance cost) and the three guardrail margins.
 - Timeline:
   - Intake runs for 21 days. The interim look reads days 1 to 14 (24 March, 12:00) and the final look all 21 days (31 March, 12:00), each once its outcomes are complete.
@@ -343,7 +343,7 @@ uv run abf oc case01
 <details>
 <summary><b>The seed was chosen by a stated rule, so the committed run illustrates the mechanism and carries no rate</b></summary>
 
-The rule is recorded in `config.yaml` and re-checked by `tests/simulation/test_case_seed.py`. It takes the first seed from 20260928 upwards whose single run shows the case's story (day-14 dashboard reading clears the ship rule, complete-data ITT interval in the continue zone, routing SRM check does not flag), and under the final generator 20260928, the first candidate, meets it. A random seed shows the story 22.4% of the time (MC SE 0.6), so every rate and bias claim comes from the operating characteristics above.
+The rule is recorded in `config.yaml` and re-checked by `tests/simulation/test_case_seed.py`. It takes the first seed from 20260928 upwards whose single run shows the case's story (day-14 dashboard reading clears the ship rule, complete-data ITT interval in the continue zone, routing SRM check does not flag), and under the final generator 20260928, the first candidate, meets it. Because the seed was selected, every rate and bias claim comes from the operating characteristics above.
 
 </details>
 

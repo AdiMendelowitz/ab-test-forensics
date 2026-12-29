@@ -40,7 +40,7 @@
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/readme/dark/stats-narrow.svg">
 <source media="(max-width: 600px)" srcset=".github/readme/light/stats-narrow.svg">
 <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/stats.svg">
-<img src=".github/readme/light/stats.svg" width="100%" alt="Case 01 dashboard 10.7% false positives; Case 02 per impression 16.8%; Case 03 per hour 53.0%; all at nominal 5%. Case 01 SRM on scans chi-square 85.6; routing chi-square 0.38.">
+<img src=".github/readme/light/stats.svg" width="100%" alt="Case 01 dashboard 10.7% false positives; Case 02 per impression 16.8%; Case 03 with 24-hour epochs 53.0%; all at nominal 5%. Case 01 SRM on scans chi-square 85.6; routing chi-square 0.38.">
 </picture>
 </p>
 
@@ -87,7 +87,7 @@ Reproducible case studies in how online experiments produce the wrong decision, 
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/readme/dark/row-03-narrow.svg">
 <source media="(max-width: 600px)" srcset=".github/readme/light/row-03-narrow.svg">
 <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/row-03.svg">
-<img src=".github/readme/light/row-03.svg" width="100%" alt="Case 03, When time becomes the treatment unit: hours in one epoch share a coin. Hour-level test rejects 53.0%; epoch jackknife rejects 4.8%.">
+<img src=".github/readme/light/row-03.svg" width="100%" alt="Case 03, When time becomes the treatment unit: hours in a 24-hour epoch share a coin. Hour-level test rejects 53.0%; epoch jackknife rejects 4.8%.">
 </picture></a><br>
 <picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/readme/dark/row-04-narrow.svg">
@@ -118,6 +118,8 @@ Reproducible case studies in how online experiments produce the wrong decision, 
 <img src=".github/readme/light/chain.svg" width="100%" alt="The cases follow one chain of questions. Can we trust the data? Case 01, lost scans. Are we estimating the right quantity? Case 02, ratio metrics. Is the design valid for the system? Case 03, time as the unit.">
 </picture>
 </p>
+
+The [glossary](https://blog.adimendelowitz.dev/ab-test-forensics/glossary.html) defines the terms used in the cases and posts.
 
 <p align="center">
 <a href="case_studies/01_lost_logs_found_lift/README.md"><picture>
@@ -204,7 +206,7 @@ Read the [investigation](case_studies/02_metric_that_told_two_stories/README.md)
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/readme/dark/case-03-narrow.svg">
 <source media="(max-width: 600px)" srcset=".github/readme/light/case-03-narrow.svg">
 <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/case-03.svg">
-<img src=".github/readme/light/case-03.svg" width="100%" alt="Case 03, When time becomes the treatment unit. Hour-level reads rejected a true null in 53.0% of draws. Setup: epoch-randomised, with carryover. Data: real 2019 load, simulated incentive. Randomised unit: epoch of consecutive hours. Decision: continue; do not ship on this evidence and do not hold.">
+<img src=".github/readme/light/case-03.svg" width="100%" alt="Case 03, When time becomes the treatment unit. Hourly reads of 24-hour epochs gave 53.0% false positives. Setup: epoch-randomised, with carryover. Data: real 2019 load, simulated incentive. Randomised unit: epoch of consecutive hours. Decision: continue; do not ship on this evidence and do not hold.">
 </picture></a>
 </p>
 
@@ -214,7 +216,7 @@ Read the [investigation](case_studies/03_when_time_becomes_the_unit/README.md) o
 <summary><strong>More on Case 03</strong></summary>
 
 - An epoch-randomised experiment on real hourly German load data from 2019, with a simulated and disclosed incentive and carryover. No operator ran it.
-- An hour-level analysis that ignores the shared coin inside each epoch is compared with an epoch-level jackknife and a washout, and with three further variance strategies. Predictions were frozen before any operating-characteristic rate was read (B = 2,000 assignment draws per cell).
+- An hour-level analysis that ignores the shared coin inside each epoch is compared with an epoch-level jackknife and a washout, and with three further variance strategies. Predictions were frozen before any operating-characteristic rate was read (B = 2,000 assignment draws per cell, 200 for the exact tests).
 - The committed tables are the author's record run. A CI workflow re-ran the same command and its tables agreed under the declared tolerance (details in the Case 03 README).
 
 </details>
@@ -275,8 +277,6 @@ uv run abf run case01         # execute the notebook headless
 uv run abf oc case01          # operating characteristics, tables in results/case01/ (a long run; resumes if interrupted)
 ```
 
-To reproduce the numbers quoted here exactly, check out the release tag named in the changelog before running.
-
 > [!IMPORTANT]
 > - Case 01 runs on a fresh clone with no download.
 > - Case 02 needs the EB-NeRD small dataset under `data/raw/ebnerd_small` before `uv run abf simulate case02` (source and licence terms in `case_studies/02_metric_that_told_two_stories/README.md`). `uv run abf simulate case02 --synthetic` runs without it.
@@ -292,6 +292,15 @@ Python 3.14 is the development version, and CI tests 3.12, 3.13, 3.14 and 3.15.
 - Every case declares whether its data are simulated, semi-synthetic or real randomised data, and why.
 - SRM is a diagnostic, and a validity verdict needs more than a passing check.
 - Incidents are described as plausible mechanisms.
+
+</details>
+
+<details>
+<summary><strong>What CI skips and why</strong></summary>
+
+- CI skips tests that need raw or generated data, because the repository does not hold those files.
+- The golden tests compare one small unit of each case with stored results. They run on Windows only, because the last digits differ on Linux.
+- The slow simulation tests run on pull requests, weekly and on demand, but a push to main skips them.
 
 </details>
 

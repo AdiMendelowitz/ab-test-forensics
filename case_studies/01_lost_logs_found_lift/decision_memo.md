@@ -9,7 +9,7 @@ Date: 24 March 2026, the interim look
 > [!IMPORTANT]
 > **Do not ship.** Two gates come before any ship. First, stop the experiment, repair the scan instrumentation and check the repaired scan logging against the routing records by arm and batch. Then rerun under a pre-declared design sized for an effect you approve, because at the simulated lift this design would rarely clear the +1.0% floor.
 
-Simulated case. Single-run figures use seed 20260928, chosen by a stated rule to show this pattern, and rates come from 5,000 simulated replicates. See the [README](README.md).
+Simulated case. Single-run figures use seed 20260928, chosen by a stated rule to show this pattern, as 22.4% of random seeds do (MC SE 0.6 points). Rates come from 5,000 simulated replicates. See the [README](README.md).
 
 ## The decision
 
@@ -17,6 +17,7 @@ Does the redesigned station raise 7-day yield enough to justify its maintenance 
 
 - The pre-declared rule ships if the lower bound on the relative intent-to-treat (ITT) lift exceeds +1.0%, the packing-step and cycle-time guardrails pass, the return guardrail shows no breach and no blocker is open.
 - The rule returns no decision for this run, and stopping is the analyst's step on top of it.
+- Parts of the rule were finalised after this run was inspected, but no version changes its verdicts (README, Decision rule).
 
 ## What went wrong
 

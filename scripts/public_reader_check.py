@@ -13,7 +13,6 @@ PATTERNS = (
     "Users/adime",
     "Users\\adime",
     "handoff-v",
-    "codex-report",
     "plan-2026-",
     "retro",
     "C:\\\\Users",

@@ -483,7 +483,7 @@ def test_exit_one_dependent_hand_case(flat):
     zeros = np.zeros(96)
     assert run(zeros, "exit", "one_dependent").status == "fallback"
     assert run(zeros, "hajek", "one_dependent").status == "no_variance"
-    # E-F: u_e of the M26-B brief, hours counted in their own epoch, then V by plain loops
+    # E-F: u_e per epoch, hours counted in their own epoch, then V by plain loops
     y = noisy(96, 32)
     a, k = flat.a, 4
     g1 = [t for t in range(k, 96) if all(a[t - k : t + 1] == 1)]
