@@ -129,24 +129,15 @@ def curve(shape, t):
 def check_truths(manifest):
     t = np.arange(1.0, 15.0)
     x = np.column_stack([np.ones(14), t - 7.5])
-    sizes = {"null": 0.0, "constant": 0.2, "ushape": 0.2}
-    names = [
-        "null",
-        "linear",
-        "concave2",
-        "concave3",
-        "changepoint",
-        "decay",
-        "weekday",
-        "constant",
-        "ushape",
-    ]
-    assert list(manifest["truths"]) == names
-    for shape, truth in manifest["truths"].items():
-        size = sizes.get(shape, 1.0)
+    shapes = "linear concave2 concave3 changepoint decay constant weekday ushape".split()
+    cells = [("null", "null", 0.0)]
+    cells += [(f"effect_{sh}_s{s}", sh, s) for sh in shapes for s in (0.1, 0.2, 0.4)]
+    assert list(manifest["truths"]) == [name for name, _, _ in cells]
+    for name, shape, size in cells:
+        truth = manifest["truths"][name]
         delta = size * curve(shape, t)
         b0, b1 = np.linalg.lstsq(x, delta, rcond=None)[0]
-        assert truth["size"] == size
+        assert (truth["shape"], truth["size"]) == (shape, size)
         for key, value in zip(("b0", "b1", "l8"), (b0, b1, delta[7:].mean()), strict=True):
             if abs(value) < 1e-12:
                 assert truth[key] == 0.0, (shape, key)
@@ -173,9 +164,3 @@ def test_t17_simulate_writes_manifest(tmp_path):
 def test_t17_committed_manifest_truths():
     path = ROOT / "data" / "manifests" / "case04.json"
     check_truths(json.loads(path.read_text(encoding="utf-8")))
-
-
-@pytest.mark.parametrize("command", ["run", "oc"])
-def test_t18_unbuilt_commands_refuse(command, capsys):
-    assert cli.main([command, "case04"]) == 2
-    assert f"abf {command} case04 is not built yet" in capsys.readouterr().err

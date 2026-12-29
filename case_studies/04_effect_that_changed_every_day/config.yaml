@@ -2,4 +2,16 @@
 case: case04
 seed: 4112286184
 panel: {users: 1000, sigma_u2: 1.0, sigma_e2: 1.0, phi: 0.52, weekly_amplitude: 0.5, buckets: 50}
-operating_characteristics: {seed: 805709341}
+operating_characteristics:
+  seed: 805709341
+  replicates: 5000
+  e_d_replicates: 5000
+  relabellings: 999
+  flag_mc_se: 3.0
+  wall_ceiling_seconds: 28800
+  effect_sizes: [0.1, 0.2, 0.4]
+  log_sd: 1.0
+  phi: [-0.3, 0.0, 0.3, 0.7]
+  weekly_amplitude: [1.0]
+  sigma_h2: [0.001, 0.004]
+  sweep_users: [20, 50, 100, 200, 500, 1000]
