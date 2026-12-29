@@ -1,0 +1,98 @@
+{
+  "case": "case04",
+  "source": "simulated",
+  "seed": 4112286184,
+  "config": {
+    "case": "case04",
+    "seed": 4112286184,
+    "panel": {
+      "users": 1000,
+      "sigma_u2": 1.0,
+      "sigma_e2": 1.0,
+      "phi": 0.52,
+      "weekly_amplitude": 0.5,
+      "buckets": 50
+    },
+    "operating_characteristics": {
+      "seed": 805709341
+    }
+  },
+  "shape": "null",
+  "arm_counts": {
+    "control": 500,
+    "treated": 500
+  },
+  "buckets_occupied": 50,
+  "row_counts": {
+    "panel": 14000
+  },
+  "columns": [
+    "user_id",
+    "bucket",
+    "day",
+    "a",
+    "y"
+  ],
+  "files": {
+    "panel": "data/generated/case04/panel.parquet"
+  },
+  "content_sha256": {
+    "panel": "c03fa2bd8f311870286f6c6a531a58d21a2e988ea8398401faca60f128a36bc6"
+  },
+  "truths": {
+    "null": {
+      "size": 0.0,
+      "b0": 0.0,
+      "b1": 0.0,
+      "l8": 0.0
+    },
+    "linear": {
+      "size": 1.0,
+      "b0": 0.5,
+      "b1": 0.07692307692,
+      "l8": 0.7692307692
+    },
+    "concave2": {
+      "size": 1.0,
+      "b0": 0.6508724495,
+      "b1": 0.06588370044,
+      "l8": 0.872572482
+    },
+    "concave3": {
+      "size": 1.0,
+      "b0": 0.7238703708,
+      "b1": 0.05780414741,
+      "l8": 0.9120773003
+    },
+    "changepoint": {
+      "size": 1.0,
+      "b0": 0.5,
+      "b1": 0.1076923077,
+      "l8": 1.0
+    },
+    "decay": {
+      "size": 1.0,
+      "b0": 0.2496109483,
+      "b1": -0.06305822515,
+      "l8": 0.04413105452
+    },
+    "weekday": {
+      "size": 1.0,
+      "b0": 0.0,
+      "b1": -0.06389296605,
+      "l8": 0.0
+    },
+    "constant": {
+      "size": 0.2,
+      "b0": 0.2,
+      "b1": 0.0,
+      "l8": 0.2
+    },
+    "ushape": {
+      "size": 0.2,
+      "b0": 0.0,
+      "b1": 0.0,
+      "l8": 0.0
+    }
+  }
+}

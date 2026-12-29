@@ -552,8 +552,20 @@ def exposure_contrast(
     )
 
 
-def ship_rule(lower, upper, floor=SHIP_FLOOR) -> str:
-    """Return ship when the upper bound is at or below the floor, hold when the lower is above."""
+def ship_rule(lower, upper, floor=SHIP_FLOOR, *, direction="reduction") -> str:
+    """Return ship, hold or continue from an interval and a floor.
+
+    With ``direction="reduction"`` (a fall is the benefit): ship when the upper bound is at or
+    below the floor, hold when the lower bound is above it. With ``"benefit"`` (a rise is the
+    benefit): ship when the lower bound is at or above the floor, hold when the upper bound is
+    below it. Otherwise continue.
+    """
+    if direction == "benefit":
+        if lower >= floor:
+            return "ship"
+        return "hold" if upper < floor else "continue"
+    if direction != "reduction":
+        raise ValueError("direction must be 'reduction' or 'benefit'")
     if upper <= floor:
         return "ship"
     return "hold" if lower > floor else "continue"
