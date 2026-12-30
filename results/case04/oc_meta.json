@@ -1,0 +1,548 @@
+{
+  "abforensics_version": "0.1.0",
+  "case": "case04",
+  "case_seed": 4112286184,
+  "code_sha256": "822e97292d7633f64706ef20967b8ea776f69387c688266e36146664d83dc97e",
+  "complete": true,
+  "config_sha256": "e36d84dadd91a124c1a37625474933360c50bdab3ccfb77cb5597e267eca75b4",
+  "e_d_replicates": 5000,
+  "jackknife_min_users": 50,
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  },
+  "oc_seed": 805709341,
+  "only": "all",
+  "relabellings": 999,
+  "replicates": 5000,
+  "run": {
+    "cached_units": 0,
+    "computed_units": 44,
+    "jobs": 4,
+    "machine": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "seconds": 8703.4,
+    "units": {
+      "aa": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 355.1
+      },
+      "aa_amp_1.0": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 193.4
+      },
+      "aa_phi_-0.3": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 200.6
+      },
+      "aa_phi_0.0": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 200.2
+      },
+      "aa_phi_0.3": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 194.0
+      },
+      "aa_phi_0.7": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 194.4
+      },
+      "armday_0.001": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 191.2
+      },
+      "armday_0.004": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 193.9
+      },
+      "effect_changepoint_s0.1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 268.6
+      },
+      "effect_changepoint_s0.2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 249.0
+      },
+      "effect_changepoint_s0.4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 213.0
+      },
+      "effect_concave2_s0.1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 425.5
+      },
+      "effect_concave2_s0.2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 402.7
+      },
+      "effect_concave2_s0.4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 345.3
+      },
+      "effect_concave3_s0.1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 291.5
+      },
+      "effect_concave3_s0.2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 271.0
+      },
+      "effect_concave3_s0.4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 237.9
+      },
+      "effect_constant_s0.1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 207.2
+      },
+      "effect_constant_s0.2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 212.1
+      },
+      "effect_constant_s0.4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 210.2
+      },
+      "effect_decay_s0.1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 212.7
+      },
+      "effect_decay_s0.2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 207.4
+      },
+      "effect_decay_s0.4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 211.7
+      },
+      "effect_linear_s0.1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 337.7
+      },
+      "effect_linear_s0.2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 358.3
+      },
+      "effect_linear_s0.4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 413.9
+      },
+      "effect_ushape_s0.1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 210.4
+      },
+      "effect_ushape_s0.2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 208.0
+      },
+      "effect_ushape_s0.4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 211.3
+      },
+      "effect_weekday_s0.1": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 207.9
+      },
+      "effect_weekday_s0.2": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 210.5
+      },
+      "effect_weekday_s0.4": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 208.5
+      },
+      "heavy_n100": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 28.8
+      },
+      "heavy_n1000": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 68.5
+      },
+      "heavy_n20": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 29.1
+      },
+      "heavy_n200": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 29.8
+      },
+      "heavy_n50": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 28.2
+      },
+      "heavy_n500": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 61.7
+      },
+      "sweep_n100": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 30.7
+      },
+      "sweep_n20": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 28.4
+      },
+      "sweep_n200": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 31.2
+      },
+      "sweep_n50": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 29.6
+      },
+      "sweep_n500": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 61.7
+      },
+      "userweekday": {
+        "jobs": 4,
+        "machine": "Windows-11-10.0.26300-SP0",
+        "python": "3.14.0",
+        "seconds": 191.1
+      }
+    }
+  },
+  "source": "simulated",
+  "sweep_points": [
+    20,
+    50,
+    100,
+    200,
+    500,
+    1000
+  ],
+  "tables": {
+    "oc_cells.csv": 1973,
+    "oc_counts.csv": 485,
+    "oc_daily_contrasts.csv": 280,
+    "oc_daily_cov.csv": 196,
+    "oc_paired.csv": 396,
+    "oc_scores.csv": 19,
+    "oc_truths.csv": 132
+  },
+  "timing": {
+    "ceiling_seconds": 28800,
+    "projected_seconds": 10832.542,
+    "seconds": {
+      "e_d_n1000": 0.3201966,
+      "n100": 0.0718468,
+      "n1000": 0.174524,
+      "n20": 0.06104489999,
+      "n200": 0.0742762,
+      "n50": 0.07632190001,
+      "n500": 0.1323919
+    }
+  },
+  "unit_ids": [
+    "aa",
+    "effect_linear_s0.1",
+    "effect_linear_s0.2",
+    "effect_linear_s0.4",
+    "effect_concave2_s0.1",
+    "effect_concave2_s0.2",
+    "effect_concave2_s0.4",
+    "effect_concave3_s0.1",
+    "effect_concave3_s0.2",
+    "effect_concave3_s0.4",
+    "effect_changepoint_s0.1",
+    "effect_changepoint_s0.2",
+    "effect_changepoint_s0.4",
+    "effect_decay_s0.1",
+    "effect_decay_s0.2",
+    "effect_decay_s0.4",
+    "effect_constant_s0.1",
+    "effect_constant_s0.2",
+    "effect_constant_s0.4",
+    "effect_weekday_s0.1",
+    "effect_weekday_s0.2",
+    "effect_weekday_s0.4",
+    "effect_ushape_s0.1",
+    "effect_ushape_s0.2",
+    "effect_ushape_s0.4",
+    "aa_phi_-0.3",
+    "aa_phi_0.0",
+    "aa_phi_0.3",
+    "aa_phi_0.7",
+    "aa_amp_1.0",
+    "armday_0.001",
+    "armday_0.004",
+    "userweekday",
+    "sweep_n20",
+    "sweep_n50",
+    "sweep_n100",
+    "sweep_n200",
+    "sweep_n500",
+    "heavy_n20",
+    "heavy_n50",
+    "heavy_n100",
+    "heavy_n200",
+    "heavy_n500",
+    "heavy_n1000"
+  ],
+  "units": {
+    "aa": {
+      "file": "aa_7506cc739f852daa.parquet",
+      "key": "7506cc739f852daa0d98d24697790dae4c938d9ba5f97c5b26a54e78899b1dbb"
+    },
+    "aa_amp_1.0": {
+      "file": "aa_amp_1.0_e64ff5c0f9efd745.parquet",
+      "key": "e64ff5c0f9efd74501259e7175d31d2a03387c4660b2a41b3934a2a51e10445a"
+    },
+    "aa_phi_-0.3": {
+      "file": "aa_phi_-0.3_6e9be073ae36c1a2.parquet",
+      "key": "6e9be073ae36c1a2d8af3b684d17d396da305cb4859024cd24674f45b949a25e"
+    },
+    "aa_phi_0.0": {
+      "file": "aa_phi_0.0_c5059d72973bfa55.parquet",
+      "key": "c5059d72973bfa55dad1b7031550bd39cc563fa681b8f231860c5766a5a35150"
+    },
+    "aa_phi_0.3": {
+      "file": "aa_phi_0.3_38c3030515effa7a.parquet",
+      "key": "38c3030515effa7a6b348b3202a8dbe3d964fdd47509d097bfe26db7f8dac8f4"
+    },
+    "aa_phi_0.7": {
+      "file": "aa_phi_0.7_28b87c45ea5ebf79.parquet",
+      "key": "28b87c45ea5ebf7948248ed576d2d47c41f75e1aab176ace1403e740d0b38f3e"
+    },
+    "armday_0.001": {
+      "file": "armday_0.001_5f66f5e233af4f51.parquet",
+      "key": "5f66f5e233af4f51ed6730730e08ff72760384691cf443ba38b7893f7b44d13f"
+    },
+    "armday_0.004": {
+      "file": "armday_0.004_b3cb35c2af3bcee3.parquet",
+      "key": "b3cb35c2af3bcee336862b984e029612606dece921f3c5fc993dccedcb28b591"
+    },
+    "effect_changepoint_s0.1": {
+      "file": "effect_changepoint_s0.1_8892b937b6e9a58d.parquet",
+      "key": "8892b937b6e9a58db3bc89526d737a2df94444d76eb6bf23bd0b1a1199c764a9"
+    },
+    "effect_changepoint_s0.2": {
+      "file": "effect_changepoint_s0.2_56096fe363b6878f.parquet",
+      "key": "56096fe363b6878f9297244cecd61d4f5aea34fa930fb6e0c49222675677febc"
+    },
+    "effect_changepoint_s0.4": {
+      "file": "effect_changepoint_s0.4_d241594142c23f96.parquet",
+      "key": "d241594142c23f96249f8622f94f9fbd27ebec13490ad90e0caac5f38faefe41"
+    },
+    "effect_concave2_s0.1": {
+      "file": "effect_concave2_s0.1_619ed22c2d2f3c61.parquet",
+      "key": "619ed22c2d2f3c6100e65be1144ddfbd529e2670fcb88cce7ed49567912d0a8b"
+    },
+    "effect_concave2_s0.2": {
+      "file": "effect_concave2_s0.2_e323dfaa490ce9cd.parquet",
+      "key": "e323dfaa490ce9cd3ec19d3e6af0d954d15ba8653524d52b4c91ee2aad8c7a8a"
+    },
+    "effect_concave2_s0.4": {
+      "file": "effect_concave2_s0.4_a431d72136d59dca.parquet",
+      "key": "a431d72136d59dca4b4527083a4985ab7bad56b7229da3d555a5564ff60fb139"
+    },
+    "effect_concave3_s0.1": {
+      "file": "effect_concave3_s0.1_5e612cad1dce598e.parquet",
+      "key": "5e612cad1dce598eb0f6abd58fd7bd1c06f5691e1f0d1cb850a79c61ee99887e"
+    },
+    "effect_concave3_s0.2": {
+      "file": "effect_concave3_s0.2_f8b97ea2f0a69f4f.parquet",
+      "key": "f8b97ea2f0a69f4fb5e2bfcba6c9d354dd3313355f9bd713184276c2b8f17627"
+    },
+    "effect_concave3_s0.4": {
+      "file": "effect_concave3_s0.4_41b52f80dc62bbb9.parquet",
+      "key": "41b52f80dc62bbb9c86c38113c8e2f39aaa16dd953ecd4f8881ff80c48fcf5f4"
+    },
+    "effect_constant_s0.1": {
+      "file": "effect_constant_s0.1_5a7bac9124ab3e84.parquet",
+      "key": "5a7bac9124ab3e843fb6b8a63b82bc695b86781101e7582d1576788572fa4021"
+    },
+    "effect_constant_s0.2": {
+      "file": "effect_constant_s0.2_b82bb40c854009b3.parquet",
+      "key": "b82bb40c854009b328f2f25abd0f45e09758ec40f38aa3984c86463b705b2a41"
+    },
+    "effect_constant_s0.4": {
+      "file": "effect_constant_s0.4_75f577ac742f122b.parquet",
+      "key": "75f577ac742f122b3b5482dc2618b09e7dcb940206e512e0a6a2ed2a309718a2"
+    },
+    "effect_decay_s0.1": {
+      "file": "effect_decay_s0.1_52e292c1f70c988d.parquet",
+      "key": "52e292c1f70c988dc38cb331cf07744e78c4e7f5dbd9af148f9e00eb04222c17"
+    },
+    "effect_decay_s0.2": {
+      "file": "effect_decay_s0.2_7da5153bd35db055.parquet",
+      "key": "7da5153bd35db055765e125b698613627dd59954e4a3974fcdd0a3a3e3f739b4"
+    },
+    "effect_decay_s0.4": {
+      "file": "effect_decay_s0.4_52a27d276c779c5e.parquet",
+      "key": "52a27d276c779c5e2b84af1b573da6f4b71566bb5c1bde777631054126b9d427"
+    },
+    "effect_linear_s0.1": {
+      "file": "effect_linear_s0.1_68718c954f071ec9.parquet",
+      "key": "68718c954f071ec9602857362f751b6ee01be0a535fcb4d5b3d2d067e60115fa"
+    },
+    "effect_linear_s0.2": {
+      "file": "effect_linear_s0.2_3e48cc338834a854.parquet",
+      "key": "3e48cc338834a854550d9640df47a0a292953e13d148de519e93609c22f3a5a4"
+    },
+    "effect_linear_s0.4": {
+      "file": "effect_linear_s0.4_22fcb0115732e996.parquet",
+      "key": "22fcb0115732e9967894b5c7d53562d955bceb062fcec23885a0a72de51e456c"
+    },
+    "effect_ushape_s0.1": {
+      "file": "effect_ushape_s0.1_7a53845df4c4fb1c.parquet",
+      "key": "7a53845df4c4fb1ce46fee8c14fcb88cc5e3dcf50da25ebaee73224eef289617"
+    },
+    "effect_ushape_s0.2": {
+      "file": "effect_ushape_s0.2_11445b002ecf3c24.parquet",
+      "key": "11445b002ecf3c24590e5bc5695fdfa8a167cbb69ebd9da4e509b5eb0b29411e"
+    },
+    "effect_ushape_s0.4": {
+      "file": "effect_ushape_s0.4_7843ca9f16867ada.parquet",
+      "key": "7843ca9f16867ada011e9ced310074b8b5c26493cbf571029890cf257f609f4f"
+    },
+    "effect_weekday_s0.1": {
+      "file": "effect_weekday_s0.1_8b341003668174f2.parquet",
+      "key": "8b341003668174f237eb8985198574c5a3a21340bc30d0adff09ab3543700b19"
+    },
+    "effect_weekday_s0.2": {
+      "file": "effect_weekday_s0.2_36173f9cd17126b5.parquet",
+      "key": "36173f9cd17126b588805cf081da31c337178e4396c600dc067409774258bcbf"
+    },
+    "effect_weekday_s0.4": {
+      "file": "effect_weekday_s0.4_f883d24d74063393.parquet",
+      "key": "f883d24d74063393fe2dfb6cc06897ba6be8102edf6bb8f7964c7a306cffe1a4"
+    },
+    "heavy_n100": {
+      "file": "heavy_n100_1c20f51f421e66cd.parquet",
+      "key": "1c20f51f421e66cd31dae25b6838aa72ad52109ef3c4aba7fa406785ca80f70f"
+    },
+    "heavy_n1000": {
+      "file": "heavy_n1000_9a9727d214e8a6fe.parquet",
+      "key": "9a9727d214e8a6fe1839b0d5ecdf48ac7fa5d3db086cf35b64c36579c86dd4f6"
+    },
+    "heavy_n20": {
+      "file": "heavy_n20_9a27b5e89ab2a53a.parquet",
+      "key": "9a27b5e89ab2a53a9cacc259b7fd3212c95208404ed25c7faedc3b78b418b47d"
+    },
+    "heavy_n200": {
+      "file": "heavy_n200_df28f1e57045005a.parquet",
+      "key": "df28f1e57045005a357d065277663f1804fd71f78b592cd50a412e0068117e62"
+    },
+    "heavy_n50": {
+      "file": "heavy_n50_1f2b4b00d78800a8.parquet",
+      "key": "1f2b4b00d78800a8919c7a44e64a2f6184c3e6a9c9916c1575fcde20864ce7e4"
+    },
+    "heavy_n500": {
+      "file": "heavy_n500_12faf4cf10fa2954.parquet",
+      "key": "12faf4cf10fa2954446afa049615d09c98c3ad29def9e52ca20d1ffd5a19d39f"
+    },
+    "sweep_n100": {
+      "file": "sweep_n100_118a4d6ec7f08824.parquet",
+      "key": "118a4d6ec7f088249e0a8e926827d7b06b3acb29c6edc7a48c93ae6987f14dd1"
+    },
+    "sweep_n20": {
+      "file": "sweep_n20_7c25f6c1eaca2bbf.parquet",
+      "key": "7c25f6c1eaca2bbfde86e16b2eb7faeb5850e203559199289aba8fd3b43e748c"
+    },
+    "sweep_n200": {
+      "file": "sweep_n200_78c1f36d062922d5.parquet",
+      "key": "78c1f36d062922d5cd808bebf738e69f71d814bc444726a27f04898622a76ddf"
+    },
+    "sweep_n50": {
+      "file": "sweep_n50_ecd78901b8675c56.parquet",
+      "key": "ecd78901b8675c563807b7f799e14044a4388c59e5c0a24d283a77246435cf9e"
+    },
+    "sweep_n500": {
+      "file": "sweep_n500_40d0c04fa5e96ddf.parquet",
+      "key": "40d0c04fa5e96ddf4127c65ee6375bac20b330c2ee85ce4067c00cda2a87dc22"
+    },
+    "userweekday": {
+      "file": "userweekday_539ad4c37db115c9.parquet",
+      "key": "539ad4c37db115c99d5dea3c5051c5f576267fad578b54729d6786e53d107a30"
+    }
+  }
+}
