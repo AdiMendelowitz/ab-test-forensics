@@ -96,6 +96,7 @@ def _allowed_large_table(relative):
         relative == Path("data/manifests/case02.json")
         or (relative.parent == Path("results/case02") and relative.suffix == ".csv")
         or (relative.parent == Path("results/case03") and relative.suffix == ".csv")
+        or (relative.parent == Path("results/case04") and relative.suffix == ".csv")
         or "figures" in relative.parts[:-1]
     )
 
@@ -279,7 +280,9 @@ def test_other_table_row_limits(tmp_path, kind):
     assert check_tracked_files(tmp_path, [path.name]) == [(path.name, 1001)]
 
 
-@pytest.mark.parametrize("name", ["results/case02/table.csv", "figures/table.csv"])
+@pytest.mark.parametrize(
+    "name", ["results/case02/table.csv", "results/case04/table.csv", "figures/table.csv"]
+)
 def test_row_allowlist_does_not_allow_identifiers(tmp_path, name):
     path = tmp_path / name
     path.parent.mkdir(parents=True)
